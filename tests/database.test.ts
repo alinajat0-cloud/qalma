@@ -1,0 +1,155 @@
+import { PGlite } from "@electric-sql/pglite";
+import { readFileSync } from "node:fs";
+import { beforeAll, afterAll, describe, it, expect } from "vitest";
+let db: PGlite;
+const alice = "10000000-0000-4000-8000-000000000001";
+const bob = "10000000-0000-4000-8000-000000000002";
+async function asUser<T>(id: string, sql: string) {
+  await db.exec(
+    `set role authenticated; select set_config('request.jwt.claim.sub','${id}',false);`,
+  );
+  try {
+    return await db.query<T>(sql);
+  } finally {
+    await db.exec("reset role");
+  }
+}
+beforeAll(async () => {
+  db = new PGlite();
+  // Minimal Supabase Auth contract, with PostgreSQL executing the real migration.
+  await db.exec(`create role anon nologin; create role authenticated nologin; create schema auth;
+    create table auth.users(id uuid primary key, raw_user_meta_data jsonb not null default '{}');
+    create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;
+    grant usage on schema public,auth to anon,authenticated; grant execute on function auth.uid() to anon,authenticated;`);
+  await db.exec(
+    readFileSync("supabase/migrations/202610050001_foundation.sql", "utf8"),
+  );
+  await db.exec(
+    `insert into auth.users(id,raw_user_meta_data) values ('${alice}','{"display_name":"Alice"}'),('${bob}','{"display_name":"Bob","role":"admin"}');`,
+  );
+});
+afterAll(async () => {
+  await db?.close();
+});
+describe("Real PostgreSQL migration and row-level security", () => {
+  it("loads development seeds repeatably without scripture text", async () => {
+    const seed = readFileSync("supabase/seed.sql", "utf8");
+    await db.exec(seed);
+    await db.exec(seed);
+    expect(
+      (
+        await db.query<{ count: number }>(
+          "select count(*)::int as count from public.topics where is_development_seed",
+        )
+      ).rows[0].count,
+    ).toBe(9);
+    expect(
+      (
+        await db.query(
+          "select arabic from public.quran_verses where arabic is not null",
+        )
+      ).rows,
+    ).toEqual([]);
+  });
+  it("enables RLS on every public table", async () => {
+    const rows = await db.query<{ relname: string }>(
+      "select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity",
+    );
+    expect(rows.rows).toEqual([]);
+  });
+  it("creates private profiles and beta membership without trusting user role metadata", async () => {
+    const user = await asUser<{ role: string }>(
+      bob,
+      "select role from public.user_roles",
+    );
+    expect(user.rows).toEqual([{ role: "member" }]);
+    const membership = await asUser<{ status: string }>(
+      alice,
+      "select status from public.subscriptions",
+    );
+    expect(membership.rows).toEqual([{ status: "beta_unlocked" }]);
+  });
+  it("blocks cross-user profile reads and edits", async () => {
+    const visible = await asUser<{ id: string }>(
+      alice,
+      "select id from public.profiles",
+    );
+    expect(visible.rows).toEqual([{ id: alice }]);
+    const changed = await asUser(
+      alice,
+      `update public.profiles set display_name='Intruder' where id='${bob}' returning id`,
+    );
+    expect(changed.rows).toEqual([]);
+  });
+  it("allows the owner to edit a profile", async () => {
+    const result = await asUser<{ display_name: string }>(
+      alice,
+      `update public.profiles set display_name='Alice Reader' where id='${alice}' returning display_name`,
+    );
+    expect(result.rows[0].display_name).toBe("Alice Reader");
+  });
+  it("blocks role and membership self-escalation", async () => {
+    expect(
+      (
+        await asUser(
+          bob,
+          `update public.user_roles set role='admin' where user_id='${bob}' returning user_id`,
+        )
+      ).rows,
+    ).toEqual([]);
+    expect(
+      (
+        await asUser(
+          bob,
+          `update public.subscriptions set status='plus' where user_id='${bob}' returning user_id`,
+        )
+      ).rows,
+    ).toEqual([]);
+  });
+  it("isolates libraries and rejects cross-user collection ownership", async () => {
+    await asUser(
+      alice,
+      `insert into public.collections(id,user_id,name) values('20000000-0000-4000-8000-000000000001','${alice}','Research')`,
+    );
+    expect(
+      (await asUser(bob, "select * from public.collections")).rows,
+    ).toEqual([]);
+    await expect(
+      asUser(
+        bob,
+        `insert into public.collections(user_id,name) values('${alice}','Intruder')`,
+      ),
+    ).rejects.toThrow();
+  });
+  it("does not expose unpublished topics to anonymous readers", async () => {
+    await db.exec(
+      "insert into public.topics(slug,title,category) values('unpublished','Private draft','History'); set role anon;",
+    );
+    try {
+      expect(
+        (await db.query("select * from public.topics where slug='unpublished'"))
+          .rows,
+      ).toEqual([]);
+    } finally {
+      await db.exec("reset role");
+    }
+  });
+  it("rejects scripture content lacking provider verification", async () => {
+    await db.exec(
+      "insert into public.sources(id,category,title,reference) values('30000000-0000-4000-8000-000000000001','QURAN','Reference','54:49')",
+    );
+    await expect(
+      db.exec(
+        "insert into public.quran_verses(source_id,surah,ayah,arabic) values('30000000-0000-4000-8000-000000000001',54,49,'unverified')",
+      ),
+    ).rejects.toThrow();
+  });
+  it("blocks direct community publishing before moderation services exist", async () => {
+    await expect(
+      asUser(
+        alice,
+        `insert into public.posts(author_id,type,title,body,status) values('${alice}','discussion','A question','A thoughtful question for discussion','approved')`,
+      ),
+    ).rejects.toThrow();
+  });
+});

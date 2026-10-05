@@ -1,0 +1,19 @@
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+*.tsbuildinfo
+coverage/
+.DS_Store
+
+# Deployment state and local tooling
+.vercel/
+.turbo/
+*.log
+*.pem
+*.key
+*.p12
+*.pfx
+# Locally generated review captures
+docs/*-preview.jpg

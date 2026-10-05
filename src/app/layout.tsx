@@ -1,0 +1,54 @@
+import type { Metadata } from "next";
+import "./globals.css";
+import { siteUrl } from "@/lib/config";
+export const metadata: Metadata = {
+  title: {
+    default: "Qalma — Islamic knowledge, deeply connected",
+    template: "%s · Qalma",
+  },
+  description:
+    "Explore Islamic knowledge through sources, connected ideas, thoughtful discussion, and active learning.",
+  metadataBase: new URL(siteUrl()),
+  applicationName: "Qalma",
+  icons: {
+    icon: [{ url: "/favicon-32.png", sizes: "32x32", type: "image/png" }],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
+  openGraph: {
+    siteName: "Qalma",
+    title: "Qalma — Islamic knowledge, deeply connected",
+    description:
+      "Explore Islamic knowledge through sources, connected ideas, and thoughtful learning.",
+    images: [
+      {
+        url: "/brand/qalma-share.png",
+        width: 501,
+        height: 250,
+        alt: "Official Qalma wordmark",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Qalma — Islamic knowledge, deeply connected",
+    images: ["/brand/qalma-share.png"],
+  },
+};
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en" data-scroll-behavior="smooth">
+      <body>
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
+        {children}
+      </body>
+    </html>
+  );
+}

@@ -35,19 +35,16 @@ export default function About() {
         evidence is missing, we say so. Complex personal rulings may need the
         guidance of a qualified scholar.
       </p>
-      <h2>The first chapter</h2>
+      <h2>About this preview</h2>
       <p>
-        This is the Phase 1 foundation. The reading room, topic previews,
-        navigation, and authentication integration are in place. Sourced AI,
-        learning tools, personal libraries, and community publishing will follow
-        in separate phases.
+        This is a read-only community design preview. Profiles, writing, stories, activity and counts are fictional examples. Saves, follows and learning reviews are browser-local demonstrations. There is no live AI, publishing, payment processing or required sign-in.
       </p>
       <p>
         Topic records in this preview are development examples. No scripture or
         hadith text has been generated.
       </p>
       <Link className="button primary" href="/home">
-        Explore the reading room
+        Explore Qalma
       </Link>
     </main>
   );

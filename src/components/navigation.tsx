@@ -3,6 +3,7 @@ import Link from "next/link";
 import { isActiveRoute } from "@/lib/navigation/routes";
 import { usePathname } from "next/navigation";
 import {
+  HeartHandshake,
   House,
   Compass,
   BookOpen,
@@ -17,8 +18,8 @@ const items = [
   { href: "/ask", name: "Ask", icon: Sparkles },
   { href: "/explore", name: "Explore", icon: Compass },
   { href: "/learn", name: "Learn", icon: BookOpen },
-  { href: "/discuss", name: "Discuss", icon: MessageSquare },
-  { href: "/library", name: "Library", icon: Library },
+  { href: "/community", name: "Community", icon: MessageSquare },
+  { href: "/give", name: "Give", icon: HeartHandshake },
 ];
 export function Navigation({
   secondary = false,
@@ -30,10 +31,13 @@ export function Navigation({
   const pathname = usePathname();
   const links = secondary
     ? [
+        { href: "/library", name: "Library", icon: Library },
         { href: "/profile", name: "Profile", icon: UserRound },
         { href: "/settings", name: "Settings", icon: Settings },
       ]
-    : items;
+    : mobile
+      ? [items[0], items[2], items[1], items[4], items[3]]
+      : items;
   return (
     <nav
       aria-label={

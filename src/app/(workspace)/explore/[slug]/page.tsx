@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Byline } from "@/components/community-ui";
+import { DemoToggle } from "@/components/demo-actions";
 import { notFound } from "next/navigation";
 import { topics } from "@/lib/catalog";
 import { SourceCard } from "@/components/source-card";
@@ -22,9 +24,35 @@ export default async function Topic({
           <p>{topic.description}</p>
         </div>
       </div>
-      <div className="notice">
-        This is a development topic record. Source linking, interpretation
-        summaries, and learning will arrive in the Explore phase.
+      <div className="topic-social">
+        <Byline
+          id={slug === "al-andalus" ? "sara" : "yusuf"}
+          detail="Exploring this topic · Demo activity"
+        />
+        <DemoToggle id={`topic-${slug}`} />
+      </div>
+      <div className="context-panel">
+        <h2>Explore the connections</h2>
+        <p>
+          Start with a question, follow a reader’s collection, or make time to
+          learn.
+        </p>
+        <div className="button-row">
+          <Link
+            className="text-link"
+            href={
+              slug === "free-will-qadr" ? "/ask?demo=free-will" : "/community"
+            }
+          >
+            Read a conversation →
+          </Link>
+          <Link className="text-link" href="/collections">
+            Explore collections →
+          </Link>
+          <Link className="text-link" href="/learn">
+            Continue learning →
+          </Link>
+        </div>
       </div>
       <section className="home-section">
         <h2>Primary sources</h2>
@@ -40,8 +68,11 @@ export default async function Topic({
           />
         ) : (
           <div className="empty-panel">
-            <h3>Make room for the evidence.</h3>
-            <p>Verified sources have not yet been linked to this topic.</p>
+            <h3>Source reading list</h3>
+            <p>
+              This topic’s source list is not yet curated. Community demo
+              writing is not a substitute for verified evidence.
+            </p>
           </div>
         )}
       </section>

@@ -1,24 +1,14 @@
-import { PageHeading } from "@/components/ui/page-heading";
-import { EmptyState } from "@/components/ui/empty-state";
-import { ButtonLink } from "@/components/ui/button";
-export const metadata = { title: "Library" };
-export default function Page() {
+import { LibraryDemo } from "@/components/library-demo";
+export const metadata = { title: "Your library" };
+export default function Library() {
   return (
     <>
-      <PageHeading
-        eyebrow="YOUR LIBRARY"
-        title="Keep what stays with you."
-        description="A home for sources, ideas, and notes you want to return to."
-      />
-      <EmptyState
-        eyebrow="IN THE CHAPTERS AHEAD"
-        title="Every library begins with one idea."
-        description="Saving sources, organising collections, and adding notes are not available in this foundation release. Explore the topic catalog while these tools take shape."
-      >
-        <ButtonLink href="/explore" variant="secondary">
-          Explore topic previews
-        </ButtonLink>
-      </EmptyState>
+      <div className="page-heading">
+        <span className="eyebrow">YOUR LIBRARY</span>
+        <h1>Worth returning to.</h1>
+        <p>Your collections and the things you want to read again.</p>
+      </div>
+      <LibraryDemo />
     </>
   );
 }

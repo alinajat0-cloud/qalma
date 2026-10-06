@@ -45,7 +45,7 @@ The repository should be named `qalma`. Prefer a private source repository unles
 
 ## Review scope
 
-Branding, navigation, source taxonomy, topic previews and layout are available. AI answers, library persistence, learning exercises, community publishing and live authentication are intentionally not operational in this foundation preview. This is a design/product-review deployment, not a production service launch.
+The community design preview includes fictional profiles, sample writing and stories, public collections, browser-local saves/follows, a curated Ask demonstration, learning recall interactions and an outbound giving directory. Live AI, real accounts, community publishing, server-side persistence and payment processing remain disabled. See `community-preview.md` for the scope and verification.
 
 The existing development-only ESLint dependency advisory is documented in `docs/verification.md`; no forced downgrade is part of deployment preparation.
 

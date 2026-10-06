@@ -1,24 +1,23 @@
-import { PageHeading } from "@/components/ui/page-heading";
-import { EmptyState } from "@/components/ui/empty-state";
-import { ButtonLink } from "@/components/ui/button";
+import { LearnDemo } from "@/components/learn-demo";
+import { DemoNote } from "@/components/demo-actions";
 export const metadata = { title: "Learn" };
-export default function Page() {
+export default async function Learn({
+  searchParams,
+}: {
+  searchParams: Promise<{ view?: string }>;
+}) {
+  const { view } = await searchParams;
   return (
     <>
-      <PageHeading
-        eyebrow="LEARN"
-        title="Read. Recall. Return."
-        description="Make understanding a practice, one idea at a time."
+      <div className="page-heading">
+        <span className="eyebrow">LEARN AT YOUR OWN PACE</span>
+        <h1>Read. Recall. Return.</h1>
+        <p>Keep building understanding, one thoughtful session at a time.</p>
+      </div>
+      <DemoNote />
+      <LearnDemo
+        initial={view === "review" || view === "lesson" ? view : "dashboard"}
       />
-      <EmptyState
-        eyebrow="IN THE CHAPTERS AHEAD"
-        title="Your next chapter starts here."
-        description="Lessons, recall exercises, and review reminders are not available in this foundation release. Begin by discovering a topic that interests you."
-      >
-        <ButtonLink href="/explore" variant="secondary">
-          Explore topic previews
-        </ButtonLink>
-      </EmptyState>
     </>
   );
 }

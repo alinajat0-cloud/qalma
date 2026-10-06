@@ -11,7 +11,7 @@ export default async function WorkspaceLayout({
   children: React.ReactNode;
 }) {
   const viewer = await requireViewer();
-  const name = viewer.profile?.display_name || "Your reading room";
+  const name = viewer.profile?.display_name || "Ali";
   return (
     <div className="workspace">
       <aside className="sidebar">
@@ -20,11 +20,8 @@ export default async function WorkspaceLayout({
         <Navigation />
         <div className="sidebar-bottom">
           <div className="beta-note">
-            <span className="eyebrow">THE EARLY CHAPTER</span>
-            <p>
-              A space to question.
-              <br />A place to understand.
-            </p>
+            <span className="eyebrow">COMMUNITY PREVIEW</span>
+            <p>Browse freely. Nothing is published.</p>
             <Link href="/about">
               About Qalma <ArrowUpRight size={15} />
             </Link>
@@ -35,10 +32,10 @@ export default async function WorkspaceLayout({
               {viewer.user ? name.slice(0, 1) : "Q"}
             </span>
             <div>
-              <strong>{viewer.user ? name : "Welcome, reader"}</strong>
+              <strong>{viewer.user ? name : "Ali · demo profile"}</strong>
               <small>
                 {viewer.mode === "preview"
-                  ? "Foundation preview"
+                  ? "Community preview"
                   : "Beta member"}
               </small>
             </div>
@@ -55,22 +52,27 @@ export default async function WorkspaceLayout({
       <div className="workspace-body">
         <header className="workspace-header">
           <div className="mobile-brand">
-            <Brand compact />
+            <Brand />
           </div>
           <span className="header-context">
             <PanelLeft size={17} />
-            <span>A little curiosity, every day.</span>
+            <span>Learn. Explore. Connect.</span>
           </span>
           <div>
+            <details className="mobile-menu">
+              <summary>Menu</summary>
+              <nav aria-label="More navigation">
+                <Link href="/library">Library</Link>
+                <Link href="/profile">Profile</Link>
+                <Link href="/give">Give</Link>
+                <Link href="/settings">Settings</Link>
+              </nav>
+            </details>
             <span className="beta-pill">
               {viewer.mode === "preview" ? "READ-ONLY PREVIEW" : "EARLY ACCESS"}
             </span>
-            <Link
-              href={viewer.user ? "/profile" : "/login"}
-              className="header-account"
-            >
-              {viewer.user ? "My account" : "Sign in"}{" "}
-              <ArrowUpRight size={15} />
+            <Link href="/profile" className="header-account">
+              My profile <ArrowUpRight size={15} />
             </Link>
           </div>
         </header>
@@ -80,6 +82,8 @@ export default async function WorkspaceLayout({
         <footer className="workspace-footer">
           <span>Qalma · Knowledge, with context.</span>
           <div>
+            <Link href="/library">Library</Link>
+            <Link href="/give">Give</Link>
             <Link href="/profile">Profile</Link>
             <Link href="/settings">Settings</Link>
             <Link href="/about">Our approach</Link>

@@ -1,5 +1,7 @@
 export const dynamic = "force-dynamic";
 import Link from "next/link";
+import { posts, collections } from "@/lib/demo";
+import { PostCard, CollectionCard, Byline } from "@/components/community-ui";
 import { Brand } from "@/components/brand";
 import {
   BookOpen,
@@ -20,7 +22,7 @@ export default async function Landing() {
         <Brand />
         <nav aria-label="Public navigation">
           <Link href="/explore">Explore</Link>
-          <Link href="/about">Our approach</Link>
+          <Link href="/community">Community</Link>
           <Link href="/pricing">Membership</Link>
         </nav>
         <Link href="/login" className="button small secondary">
@@ -153,19 +155,45 @@ export default async function Landing() {
             </article>
           ))}
         </section>
+        <section className="landing-community">
+          <span className="eyebrow">THE PEOPLE MAKE THE DIFFERENCE</span>
+          <h2>Knowledge is better shared.</h2>
+          <p>
+            Learn from sources, writers and conversations across the Qalma
+            community.
+          </p>
+          <p className="demo-note">
+            A glimpse of the community · Fictional readers and sample writing
+          </p>
+          <div className="landing-people">
+            <Byline id="mariam" />
+            <Byline id="yusuf" />
+            <Byline id="sara" />
+          </div>
+          <div className="editorial-columns">
+            <div>
+              <PostCard post={posts[0]} />
+              <PostCard post={posts[1]} />
+            </div>
+            <CollectionCard collection={collections[2]} />
+          </div>
+          <Link href="/community" className="button secondary">
+            Explore the community →
+          </Link>
+        </section>
         <section className="landing-closing">
-          <span className="eyebrow">THE FIRST CHAPTER</span>
+          <span className="eyebrow">EXPLORE THE PREVIEW</span>
           <h2>
             A considered space.
             <br />
             <em>Built one layer at a time.</em>
           </h2>
           <p>
-            The foundation preview is open. Explore the reading room and the
-            ideas behind Qalma.
+            Meet the demo community, explore connected topics, and try a little
+            learning.
           </p>
           <Link href="/home" className="button secondary">
-            Enter the reading room
+            Explore Qalma
           </Link>
         </section>
       </main>

@@ -21,7 +21,7 @@ export function TopicBrowser() {
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Find an idea, follow a connection…"
+          placeholder="Search topics…"
         />
       </label>
       <div className="filter-row" aria-label="Topic categories">
@@ -48,7 +48,7 @@ export function TopicBrowser() {
             <h3>{t.title}</h3>
             <p>{t.description}</p>
             <div className="topic-bottom">
-              <span>Open preview</span>
+              <span>{t.category === "History" ? "From Sara’s collection" : t.category === "Theology" ? "Discussed by Yusuf" : "Explore topic"}</span>
               <ArrowUpRight size={17} />
             </div>
           </Link>

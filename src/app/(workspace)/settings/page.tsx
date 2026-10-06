@@ -7,7 +7,7 @@ export default function Settings() {
     <>
       <PageHeading
         eyebrow="SETTINGS"
-        title="Your space, considered."
+        title="Settings"
         description="Account and membership information."
       />
       <div className="settings-panel">

@@ -38,7 +38,7 @@ export function DemoToggle({
   kind = "Save",
 }: {
   id: string;
-  kind?: "Save" | "Follow";
+  kind?: "Save" | "Follow" | "Useful";
 }) {
   const value = useDemoValue(`${kind}:${id}`);
   const [error, setError] = useState(false);
@@ -52,7 +52,13 @@ export function DemoToggle({
           setError(!setDemoValue(`${kind}:${id}`, active ? "" : "yes"))
         }
       >
-        {active ? (kind === "Save" ? "Saved" : "Following") : kind}
+        {active
+          ? kind === "Save"
+            ? "Saved"
+            : kind === "Follow"
+              ? "Following"
+              : "Useful"
+          : kind}
         {active ? " ✓" : " +"}
       </button>
       {error && <small role="status">Browser storage unavailable.</small>}

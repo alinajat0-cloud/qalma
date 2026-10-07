@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CollectionAdditions } from "@/components/collection-additions";
 import { notFound } from "next/navigation";
 import { collections } from "@/lib/demo";
 import { Byline } from "@/components/community-ui";
@@ -43,6 +44,7 @@ export default async function Collection({
           <span>Read →</span>
         </Link>
       ))}
+      <CollectionAdditions id={c.id} />
     </div>
   );
 }

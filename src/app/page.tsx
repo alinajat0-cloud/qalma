@@ -3,14 +3,7 @@ import Link from "next/link";
 import { posts, collections } from "@/lib/demo";
 import { PostCard, CollectionCard, Byline } from "@/components/community-ui";
 import { Brand } from "@/components/brand";
-import {
-  BookOpen,
-  Network,
-  Feather,
-  Layers,
-  Check,
-  ArrowUpRight,
-} from "lucide-react";
+import { BookOpen, Feather, Layers, Check, ArrowUpRight } from "lucide-react";
 import { getViewer } from "@/lib/auth/session";
 import { redirect } from "next/navigation";
 export default async function Landing() {
@@ -38,7 +31,7 @@ export default async function Landing() {
             <h1>
               Islamic knowledge,
               <br />
-              <em>deeply connected.</em>
+              <em>through people and sources.</em>
             </h1>
             <p>
               Follow a question beyond its first answer. Explore the sources,
@@ -118,43 +111,6 @@ export default async function Landing() {
             It deserves a source, a context, and room to think.
           </span>
         </section>
-        <section className="landing-features">
-          {[
-            {
-              icon: BookOpen,
-              n: "01",
-              title: "Research with sources",
-              text: "See what comes from the text, what comes from interpretation, and where questions remain.",
-            },
-            {
-              icon: Network,
-              n: "02",
-              title: "Explore connected ideas",
-              text: "Move between topics, scholars, traditions, and the histories that connect them.",
-            },
-            {
-              icon: Layers,
-              n: "03",
-              title: "Learn actively",
-              text: "Turn careful reading into lasting understanding through recall and reflection.",
-            },
-            {
-              icon: Feather,
-              n: "04",
-              title: "Discuss thoughtfully",
-              text: "A place for considered questions, long-form writing, and disagreement with care.",
-            },
-          ].map(({ icon: Icon, n, title, text }) => (
-            <article key={n}>
-              <div>
-                <Icon size={23} strokeWidth={1.4} />
-                <span>{n}</span>
-              </div>
-              <h2>{title}</h2>
-              <p>{text}</p>
-            </article>
-          ))}
-        </section>
         <section className="landing-community">
           <span className="eyebrow">THE PEOPLE MAKE THE DIFFERENCE</span>
           <h2>Knowledge is better shared.</h2>
@@ -179,6 +135,14 @@ export default async function Landing() {
           </div>
           <Link href="/community" className="button secondary">
             Explore the community →
+          </Link>
+        </section>
+        <section className="compact-learning landing-learning">
+          <span className="eyebrow">A LITTLE LEARNING, AT YOUR PACE</span>
+          <h2>Free Will &amp; Qadr</h2>
+          <p>Read a perspective. Recall an idea. Return when you’re ready.</p>
+          <Link href="/learn?view=lesson" className="text-link">
+            Try a sample lesson →
           </Link>
         </section>
         <section className="landing-closing">

@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import { CollectionPicker } from "./content-tools";
 import { DemoToggle } from "./demo-actions";
 const question = "How do Ash’ari and Mu’tazili approaches to free will differ?";
 const modes = ["Quick answer", "Go deeper", "Compare views", "Primary sources"];
@@ -173,6 +174,15 @@ export function AskDemo({ open = false }: { open?: boolean }) {
               religious ruling.
             </p>
           </section>
+          <div className="answer-connections">
+            <Link href="/explore/free-will-qadr" className="text-link">
+              Explore this topic →
+            </Link>
+            <Link href="/search?q=theology" className="text-link">
+              Related writing →
+            </Link>
+            <CollectionPicker item="free-will-answer" />
+          </div>
           <div className="post-footer">
             <Link href="/learn?view=lesson" className="text-link">
               Learn this topic →

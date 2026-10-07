@@ -1,10 +1,10 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { people, posts } from "@/lib/demo";
-import { Byline, PostCard } from "./community-ui";
+import { people, posts, collections } from "@/lib/demo";
+import { Byline, PostCard, CollectionCard } from "./community-ui";
 import { DemoToggle, useDemoValue } from "./demo-actions";
-const tabs = ["For You", "Following", "Discussions", "Essays", "Stories"];
+const tabs = ["For You", "Following", "Essays", "Discussions", "Stories"];
 function FollowedPost({ post }: { post: (typeof posts)[number] }) {
   const following = useDemoValue(`Follow:${post.author}`);
   return following === "yes" ? <PostCard post={post} /> : null;
@@ -57,6 +57,7 @@ export function CommunityFeed({ initial = "For You" }: { initial?: string }) {
             </div>
           ))}
           <hr />
+          <CollectionCard collection={collections[3]} />
           <h3>A conversation, with care.</h3>
           <p>
             Ask in good faith. Distinguish a source from an opinion. Leave room

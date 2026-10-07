@@ -92,18 +92,34 @@ export function PostCard({
         </Link>
       )}
       <div className="post-content">
-        <Byline id={post.author} detail={`${post.category} · ${post.time}`} />
-        <span className="post-type">{post.type}</span>
+        <div className="post-author">
+          <Byline id={post.author} detail={`${post.category} · ${post.time}`} />
+          <DemoToggle id={post.author} kind="Follow" />
+        </div>
+        <span className="post-type">
+          {post.type}
+          {post.type === "story" && post.place ? ` · ${post.place}` : ""}
+        </span>
         <h2>
           <Link href={`/community/${post.id}`}>{post.title}</Link>
         </h2>
         <p>{post.excerpt}</p>
+        <div className="source-status">
+          Community {post.type === "discussion" ? "question" : "reflection"} ·{" "}
+          {post.id === "understanding-kasb"
+            ? "1 linked reading"
+            : "0 cited sources"}
+        </div>
         <div className="post-footer">
           <span>
             {post.type === "discussion"
               ? `${post.replies} replies · demo`
               : `${post.minutes} min read`}
           </span>
+          <DemoToggle id={post.id} kind="Useful" />
+          <Link href={`/community/${post.id}#replies`} className="text-link">
+            Reply
+          </Link>
           <DemoToggle id={post.id} />
           <Link href={`/community/${post.id}`} className="text-link">
             {post.type === "discussion"
@@ -131,11 +147,16 @@ export function CollectionCard({
       </h3>
       <p>{collection.description}</p>
       <Byline id={collection.author} />
+      <small className="social-count">
+        {collection.id === "andalus" ? 24 : 18} saves · illustrative, not a
+        source rating
+      </small>
       <div className="post-footer">
         <Link className="text-link" href={`/collections/${collection.id}`}>
           Open collection →
         </Link>
         <DemoToggle id={`collection-${collection.id}`} />
+        <DemoToggle id={collection.author} kind="Follow" />
       </div>
     </article>
   );

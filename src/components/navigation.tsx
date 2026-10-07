@@ -10,16 +10,14 @@ import {
   MessageSquare,
   Library,
   Sparkles,
-  Settings,
   UserRound,
 } from "lucide-react";
 const items = [
   { href: "/home", name: "Home", icon: House },
-  { href: "/ask", name: "Ask", icon: Sparkles },
   { href: "/explore", name: "Explore", icon: Compass },
-  { href: "/learn", name: "Learn", icon: BookOpen },
+  { href: "/ask", name: "Ask", icon: Sparkles },
   { href: "/community", name: "Community", icon: MessageSquare },
-  { href: "/give", name: "Give", icon: HeartHandshake },
+  { href: "/learn", name: "Learn", icon: BookOpen },
 ];
 export function Navigation({
   secondary = false,
@@ -32,12 +30,10 @@ export function Navigation({
   const links = secondary
     ? [
         { href: "/library", name: "Library", icon: Library },
+        { href: "/give", name: "Give", icon: HeartHandshake },
         { href: "/profile", name: "Profile", icon: UserRound },
-        { href: "/settings", name: "Settings", icon: Settings },
       ]
-    : mobile
-      ? [items[0], items[2], items[1], items[4], items[3]]
-      : items;
+    : items;
   return (
     <nav
       aria-label={

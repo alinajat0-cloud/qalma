@@ -1,4 +1,5 @@
 "use client";
+import { TopicArt } from "./topic-art";
 import { useState } from "react";
 import Link from "next/link";
 import { Search, ArrowUpRight } from "lucide-react";
@@ -41,6 +42,7 @@ export function TopicBrowser() {
       <div className="topic-grid">
         {results.map((t) => (
           <Link href={`/explore/${t.slug}`} className="topic-card" key={t.slug}>
+            <TopicArt slug={t.slug} />
             <div className="topic-top">
               <span>{t.category}</span>
               <span>{t.number}</span>
@@ -48,7 +50,13 @@ export function TopicBrowser() {
             <h3>{t.title}</h3>
             <p>{t.description}</p>
             <div className="topic-bottom">
-              <span>{t.category === "History" ? "From Sara’s collection" : t.category === "Theology" ? "Discussed by Yusuf" : "Explore topic"}</span>
+              <span>
+                {t.category === "History"
+                  ? "From Sara’s collection"
+                  : t.category === "Theology"
+                    ? "Discussed by Yusuf"
+                    : "Explore topic"}
+              </span>
               <ArrowUpRight size={17} />
             </div>
           </Link>

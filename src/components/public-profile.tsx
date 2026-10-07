@@ -1,8 +1,8 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { collections, person, posts } from "@/lib/demo";
-import { Avatar, CollectionCard, PostCard } from "./community-ui";
+import { collections, person, posts, people } from "@/lib/demo";
+import { Avatar, CollectionCard, PostCard, Byline } from "./community-ui";
 import { DemoNote, DemoToggle } from "./demo-actions";
 export function PublicProfile({ id = "ali" }: { id?: string }) {
   const p = person(id);
@@ -38,6 +38,11 @@ export function PublicProfile({ id = "ali" }: { id?: string }) {
           <DemoToggle id={id} kind="Follow" />
         )}
       </section>
+      {id === "ali" && (
+        <Link href="/settings" className="text-link">
+          Account settings →
+        </Link>
+      )}
       <DemoNote />
       <div className="recent-topics">
         <span>Recently explored</span>
@@ -45,6 +50,27 @@ export function PublicProfile({ id = "ali" }: { id?: string }) {
         <Link href="/explore/al-andalus">Al-Andalus</Link>
         <Link href="/explore/islamic-finance">Riba</Link>
       </div>
+      <details className="profile-discovery">
+        <summary>Topics followed & recommended people</summary>
+        <div className="recent-topics">
+          <Link href="/explore/free-will-qadr">Theology</Link>
+          <Link href="/explore/al-andalus">Islamic history</Link>
+          <Link href="/explore/prophethood">Qur’an</Link>
+        </div>
+        <p className="demo-note">
+          Public interests and recommendations are seeded; private reading
+          history is not published.
+        </p>
+        {people
+          .filter((other) => other.id !== id)
+          .slice(1, 3)
+          .map((other) => (
+            <div className="rail-writer" key={other.id}>
+              <Byline id={other.id} />
+              <DemoToggle id={other.id} kind="Follow" />
+            </div>
+          ))}
+      </details>
       <div className="feed-tabs">
         {["Activity", "Essays", "Discussions", "Collections"].map((t) => (
           <button aria-pressed={tab === t} onClick={() => setTab(t)} key={t}>

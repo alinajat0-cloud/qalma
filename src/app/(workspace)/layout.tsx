@@ -1,10 +1,11 @@
 export const dynamic = "force-dynamic";
 import { Brand } from "@/components/brand";
+import { CreateFlow } from "@/components/create-flow";
 import { Navigation } from "@/components/navigation";
 import { requireViewer } from "@/lib/auth/session";
 import { signOut } from "@/app/auth/actions";
 import Link from "next/link";
-import { ArrowUpRight, PanelLeft, LogOut } from "lucide-react";
+import { LogOut } from "lucide-react";
 export default async function WorkspaceLayout({
   children,
 }: {
@@ -16,16 +17,10 @@ export default async function WorkspaceLayout({
     <div className="workspace">
       <aside className="sidebar">
         <Brand />
-        <div className="sidebar-label">YOUR WORKSPACE</div>
+        <div className="nav-spacer" />
         <Navigation />
+        <CreateFlow />
         <div className="sidebar-bottom">
-          <div className="beta-note">
-            <span className="eyebrow">COMMUNITY PREVIEW</span>
-            <p>Browse freely. Nothing is published.</p>
-            <Link href="/about">
-              About Qalma <ArrowUpRight size={15} />
-            </Link>
-          </div>
           <Navigation secondary />
           <div className="sidebar-user">
             <span className="avatar">
@@ -35,7 +30,7 @@ export default async function WorkspaceLayout({
               <strong>{viewer.user ? name : "Ali · demo profile"}</strong>
               <small>
                 {viewer.mode === "preview"
-                  ? "Community preview"
+                  ? "Read-only preview"
                   : "Beta member"}
               </small>
             </div>
@@ -54,11 +49,8 @@ export default async function WorkspaceLayout({
           <div className="mobile-brand">
             <Brand />
           </div>
-          <span className="header-context">
-            <PanelLeft size={17} />
-            <span>Learn. Explore. Connect.</span>
-          </span>
           <div>
+            <CreateFlow compact />
             <details className="mobile-menu">
               <summary>Menu</summary>
               <nav aria-label="More navigation">
@@ -71,9 +63,6 @@ export default async function WorkspaceLayout({
             <span className="beta-pill">
               {viewer.mode === "preview" ? "READ-ONLY PREVIEW" : "EARLY ACCESS"}
             </span>
-            <Link href="/profile" className="header-account">
-              My profile <ArrowUpRight size={15} />
-            </Link>
           </div>
         </header>
         <main id="main" className="workspace-main">
@@ -81,13 +70,7 @@ export default async function WorkspaceLayout({
         </main>
         <footer className="workspace-footer">
           <span>Qalma · Knowledge, with context.</span>
-          <div>
-            <Link href="/library">Library</Link>
-            <Link href="/give">Give</Link>
-            <Link href="/profile">Profile</Link>
-            <Link href="/settings">Settings</Link>
-            <Link href="/about">Our approach</Link>
-          </div>
+          <Link href="/about">Approach & community principles</Link>
         </footer>
       </div>
       <Navigation mobile />

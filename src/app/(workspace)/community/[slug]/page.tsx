@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ReportControl, CollectionPicker } from "@/components/content-tools";
 import { notFound } from "next/navigation";
 import { posts } from "@/lib/demo";
 import { Byline, StoryArt } from "@/components/community-ui";
@@ -27,6 +28,10 @@ export default async function Post({
         <p>{p.excerpt}</p>
         <Byline id={p.author} detail={`${p.minutes} min read · ${p.time}`} />
       </header>
+      <div className="source-status">
+        Community {p.type === "discussion" ? "question" : "reflection"} · Sample
+        content, not verified scholarship
+      </div>
       <DemoNote />
       {p.type === "story" && (
         <>
@@ -45,6 +50,21 @@ export default async function Post({
         <DemoToggle id={p.id} />
         <DemoToggle id={p.author} kind="Follow" />
       </div>
+      <div className="post-footer">
+        <CollectionPicker item={p.id} />
+        <ReportControl />
+      </div>
+      <details className="moderation-details">
+        <summary>Source status, reply controls & corrections</summary>
+        <p>
+          Sample editorial content · No expert verification. Replies are
+          read-only. A live post would require moderation review before
+          publication. No takfir, harassment or coordinated targeting.
+          Corrections should name the claim and source, with a visible revision
+          history.
+        </p>
+        <p>No corrections have been submitted in this demo.</p>
+      </details>
       <section className="context-panel">
         <span className="eyebrow">UNDERSTAND THE CONTEXT</span>
         <h2>Take the question further.</h2>
@@ -60,7 +80,7 @@ export default async function Post({
           </Link>
         )}
       </section>
-      <section className="discussion-replies">
+      <section className="discussion-replies" id="replies">
         <h2>In conversation</h2>
         <p className="demo-note">
           Two illustrative replies · Publishing is unavailable in this read-only

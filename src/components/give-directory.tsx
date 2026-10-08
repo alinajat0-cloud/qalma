@@ -35,8 +35,8 @@ export function GiveDirectory({ initial }: { initial?: string }) {
                 <strong>Islamic Relief UK</strong>
                 <span>Official organisation link checked</span>
               </div>
-              <Link href={`/community/${c.story}`} className="text-link">
-                Related story →
+              <Link href={`/explore/${c.story}`} className="text-link">
+                Explore the ethics of giving →
               </Link>
               <a
                 href={charityUrl}
@@ -44,7 +44,7 @@ export function GiveDirectory({ initial }: { initial?: string }) {
                 rel="noopener noreferrer"
                 className="button secondary small"
               >
-                Donate externally ↗
+                Visit giving directory ↗
               </a>
             </article>
           ))}

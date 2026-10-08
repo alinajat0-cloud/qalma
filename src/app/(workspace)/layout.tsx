@@ -12,7 +12,7 @@ export default async function WorkspaceLayout({
   children: React.ReactNode;
 }) {
   const viewer = await requireViewer();
-  const name = viewer.profile?.display_name || "Ali";
+  const name = viewer.profile?.display_name || "Reader";
   return (
     <div className="workspace">
       <aside className="sidebar">
@@ -27,7 +27,7 @@ export default async function WorkspaceLayout({
               {viewer.user ? name.slice(0, 1) : "Q"}
             </span>
             <div>
-              <strong>{viewer.user ? name : "Ali · demo profile"}</strong>
+              <strong>{viewer.user ? name : "Your reading space"}</strong>
               <small>
                 {viewer.mode === "preview"
                   ? "Read-only preview"
@@ -69,7 +69,7 @@ export default async function WorkspaceLayout({
           {children}
         </main>
         <footer className="workspace-footer">
-          <span>Qalma · Knowledge, with context.</span>
+          <span>Qalma · Research preview 04</span>
           <Link href="/about">Approach & community principles</Link>
         </footer>
       </div>

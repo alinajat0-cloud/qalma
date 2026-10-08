@@ -37,7 +37,12 @@ export default function About() {
       </p>
       <h2>About this preview</h2>
       <p>
-        This is a read-only community design preview. Profiles, writing, stories, activity and counts are fictional examples. Saves, follows and learning reviews are browser-local demonstrations. There is no live AI, publishing, payment processing or required sign-in.
+        This is a source-linked editorial preview. Original Qalma reading maps
+        connect real sources and explicitly labelled perspectives. Specialist
+        review is pending. No invented community activity is shown. Saves,
+        follows, notes and learning progress stay in your browser. Ask retrieves
+        from the curated corpus without live AI. Publishing and payments are
+        disabled.
       </p>
       <p>
         Topic records in this preview are development examples. No scripture or

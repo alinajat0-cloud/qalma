@@ -10,8 +10,7 @@ function subscribe(cb: () => void) {
   };
 }
 export function useDemoValue(key: string) {
-  const fallback =
-    key === "Follow:mariam" || key === "Follow:yusuf" ? "yes" : "";
+  const fallback = "";
   return useSyncExternalStore(
     subscribe,
     () => {
@@ -68,16 +67,15 @@ export function DemoToggle({
 export function DemoNote() {
   return (
     <p className="demo-note">
-      Design preview · People, activity and counts are fictional. Your demo
-      saves and follows stay in this browser.
+      Source-linked editorial preview · Specialist review pending. Saves, notes,
+      interests and follows stay in this browser. No community activity is
+      simulated.
     </p>
   );
 }
 export function DemoEditor() {
-  const [name, setName] = useState("Ali");
-  const [bio, setBio] = useState(
-    "Following the connections between the books we read and the lives we lead.",
-  );
+  const [name, setName] = useState("");
+  const [bio, setBio] = useState("");
   const [done, setDone] = useState(false);
   return (
     <form
@@ -121,4 +119,21 @@ export function DemoEditor() {
       )}
     </form>
   );
+}
+
+function snapshot() {
+  try {
+    const values: Record<string, string> = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k?.startsWith("qalma-demo:"))
+        values[k.slice(11)] = localStorage.getItem(k) ?? "";
+    }
+    return JSON.stringify(values);
+  } catch {
+    return "{}";
+  }
+}
+export function useLocalState(): Record<string, string> {
+  return JSON.parse(useSyncExternalStore(subscribe, snapshot, () => "{}"));
 }

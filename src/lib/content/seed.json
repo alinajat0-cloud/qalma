@@ -1,0 +1,3365 @@
+{
+  "sources": [
+    {
+      "id": "sep-arabic-islamic-causation",
+      "title": "Causation in Arabic and Islamic Thought",
+      "url": "https://plato.stanford.edu/entries/arabic-islamic-causation/",
+      "author": "Kara Richardson",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "source_type": "ACADEMIC_SCHOLARSHIP",
+      "published_at": "2015-10-26",
+      "license_type": "all-rights-reserved",
+      "license_url": null,
+      "perspective_label": "Academic historical analysis",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 3,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": null,
+      "topics": ["free-will-qadr", "ashari", "mutazila"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "publisher_metadata",
+        "retrieved_at": "2026-10-08",
+        "note": "Title and attribution checked against the linked publisher. Reference metadata only; no full text copied. Not a specialist validation of every claim."
+      }
+    },
+    {
+      "id": "sep-arabic-islamic-religion",
+      "title": "Arabic and Islamic Philosophy of Religion",
+      "url": "https://plato.stanford.edu/entries/arabic-islamic-religion/",
+      "author": "Jon McGinnis; Rahim Acar",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "source_type": "ACADEMIC_SCHOLARSHIP",
+      "published_at": "2023-05-31",
+      "license_type": "all-rights-reserved",
+      "license_url": null,
+      "perspective_label": "Academic historical analysis",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 3,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": null,
+      "topics": [
+        "divine-attributes",
+        "islamic-philosophy",
+        "problem-of-evil",
+        "prophethood"
+      ],
+      "state": "pending_review",
+      "provenance": {
+        "method": "publisher_metadata",
+        "retrieved_at": "2026-10-08",
+        "note": "Title and attribution checked against the linked publisher. Reference metadata only; no full text copied. Not a specialist validation of every claim."
+      }
+    },
+    {
+      "id": "sep-al-ghazali",
+      "title": "al-Ghazali",
+      "url": "https://plato.stanford.edu/entries/al-ghazali/",
+      "author": "Frank Griffel",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "source_type": "ACADEMIC_SCHOLARSHIP",
+      "published_at": "2007-08-14",
+      "license_type": "all-rights-reserved",
+      "license_url": null,
+      "perspective_label": "Academic historical analysis",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 3,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": null,
+      "topics": ["islamic-philosophy", "al-ghazali"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "publisher_metadata",
+        "retrieved_at": "2026-10-08",
+        "note": "Title and attribution checked against the linked publisher. Reference metadata only; no full text copied. Not a specialist validation of every claim."
+      }
+    },
+    {
+      "id": "sep-ibn-rushd",
+      "title": "Ibn Rushd [Averroes]",
+      "url": "https://plato.stanford.edu/entries/ibn-rushd/",
+      "author": "Fouad Ben Ahmed; Robert Pasnau",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "source_type": "ACADEMIC_SCHOLARSHIP",
+      "published_at": "2021-06-23",
+      "license_type": "all-rights-reserved",
+      "license_url": null,
+      "perspective_label": "Academic historical analysis",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 3,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": null,
+      "topics": ["islamic-philosophy", "ibn-rushd", "al-andalus"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "publisher_metadata",
+        "retrieved_at": "2026-10-08",
+        "note": "Title and attribution checked against the linked publisher. Reference metadata only; no full text copied. Not a specialist validation of every claim."
+      }
+    },
+    {
+      "id": "sep-ibn-sina",
+      "title": "Ibn Sina [Avicenna]",
+      "url": "https://plato.stanford.edu/entries/ibn-sina/",
+      "author": "Dimitri Gutas",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "source_type": "ACADEMIC_SCHOLARSHIP",
+      "published_at": "2016-09-15",
+      "license_type": "all-rights-reserved",
+      "license_url": null,
+      "perspective_label": "Academic historical analysis",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 3,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": null,
+      "topics": ["ibn-sina"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "publisher_metadata",
+        "retrieved_at": "2026-10-08",
+        "note": "Title and attribution checked against the linked publisher. Reference metadata only; no full text copied. Not a specialist validation of every claim."
+      }
+    },
+    {
+      "id": "sep-arabic-islamic-greek",
+      "title": "Greek Sources in Arabic and Islamic Philosophy",
+      "url": "https://plato.stanford.edu/entries/arabic-islamic-greek/",
+      "author": "Cristina D’Ancona",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "source_type": "ACADEMIC_SCHOLARSHIP",
+      "published_at": "2009-02-23",
+      "license_type": "all-rights-reserved",
+      "license_url": null,
+      "perspective_label": "Academic historical analysis",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 3,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": null,
+      "topics": ["islamic-golden-age", "abbasid-translation"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "publisher_metadata",
+        "retrieved_at": "2026-10-08",
+        "note": "Title and attribution checked against the linked publisher. Reference metadata only; no full text copied. Not a specialist validation of every claim."
+      }
+    },
+    {
+      "id": "sep-arabic-islamic-influence",
+      "title": "Influence of Arabic and Islamic Philosophy on the Latin West",
+      "url": "https://plato.stanford.edu/entries/arabic-islamic-influence/",
+      "author": "Dag Nikolaus Hasse",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "source_type": "ACADEMIC_SCHOLARSHIP",
+      "published_at": "2008-09-19",
+      "license_type": "all-rights-reserved",
+      "license_url": null,
+      "perspective_label": "Academic historical analysis",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 3,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": null,
+      "topics": ["islamic-golden-age", "ibn-rushd", "al-andalus"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "publisher_metadata",
+        "retrieved_at": "2026-10-08",
+        "note": "Title and attribution checked against the linked publisher. Reference metadata only; no full text copied. Not a specialist validation of every claim."
+      }
+    },
+    {
+      "id": "sep-arabic-islamic-metaphysics",
+      "title": "Arabic and Islamic Metaphysics",
+      "url": "https://plato.stanford.edu/entries/arabic-islamic-metaphysics/",
+      "author": "Amos Bertolacci",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "source_type": "ACADEMIC_SCHOLARSHIP",
+      "published_at": "2012-07-05",
+      "license_type": "all-rights-reserved",
+      "license_url": null,
+      "perspective_label": "Academic historical analysis",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 3,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": null,
+      "topics": ["ibn-sina"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "publisher_metadata",
+        "retrieved_at": "2026-10-08",
+        "note": "Title and attribution checked against the linked publisher. Reference metadata only; no full text copied. Not a specialist validation of every claim."
+      }
+    },
+    {
+      "id": "sep-arabic-islamic-natural",
+      "title": "Arabic and Islamic Natural Philosophy and Natural Science",
+      "url": "https://plato.stanford.edu/entries/arabic-islamic-natural/",
+      "author": "Jon McGinnis",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "source_type": "ACADEMIC_SCHOLARSHIP",
+      "published_at": "2006-12-19",
+      "license_type": "all-rights-reserved",
+      "license_url": null,
+      "perspective_label": "Academic historical analysis",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 3,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": null,
+      "topics": ["islam-science"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "publisher_metadata",
+        "retrieved_at": "2026-10-08",
+        "note": "Title and attribution checked against the linked publisher. Reference metadata only; no full text copied. Not a specialist validation of every claim."
+      }
+    },
+    {
+      "id": "sep-arabic-islamic-language",
+      "title": "Arabic and Islamic Philosophy of Language and Logic",
+      "url": "https://plato.stanford.edu/entries/arabic-islamic-language/",
+      "author": "Tony Street; Nadja Germann",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "source_type": "ACADEMIC_SCHOLARSHIP",
+      "published_at": "2008-07-23",
+      "license_type": "all-rights-reserved",
+      "license_url": null,
+      "perspective_label": "Academic historical analysis",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 3,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": null,
+      "topics": ["epistemology"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "publisher_metadata",
+        "retrieved_at": "2026-10-08",
+        "note": "Title and attribution checked against the linked publisher. Reference metadata only; no full text copied. Not a specialist validation of every claim."
+      }
+    },
+    {
+      "id": "sep-arabic-islamic-mind",
+      "title": "Arabic and Islamic Psychology and Philosophy of Mind",
+      "url": "https://plato.stanford.edu/entries/arabic-islamic-mind/",
+      "author": "Alfred Ivry",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "source_type": "ACADEMIC_SCHOLARSHIP",
+      "published_at": "2008-04-18",
+      "license_type": "all-rights-reserved",
+      "license_url": null,
+      "perspective_label": "Academic historical analysis",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 3,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": null,
+      "topics": ["epistemology", "ai-ethics"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "publisher_metadata",
+        "retrieved_at": "2026-10-08",
+        "note": "Title and attribution checked against the linked publisher. Reference metadata only; no full text copied. Not a specialist validation of every claim."
+      }
+    },
+    {
+      "id": "sep-al-farabi",
+      "title": "al-Farabi",
+      "url": "https://plato.stanford.edu/entries/al-farabi/",
+      "author": "Therese-Anne Druart",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "source_type": "ACADEMIC_SCHOLARSHIP",
+      "published_at": "2016-07-15",
+      "license_type": "all-rights-reserved",
+      "license_url": null,
+      "perspective_label": "Academic historical analysis",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 3,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": null,
+      "topics": ["abbasid-translation"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "publisher_metadata",
+        "retrieved_at": "2026-10-08",
+        "note": "Title and attribution checked against the linked publisher. Reference metadata only; no full text copied. Not a specialist validation of every claim."
+      }
+    },
+    {
+      "id": "sep-al-kindi",
+      "title": "al-Kindi",
+      "url": "https://plato.stanford.edu/entries/al-kindi/",
+      "author": "Peter Adamson",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "source_type": "ACADEMIC_SCHOLARSHIP",
+      "published_at": "2006-12-01",
+      "license_type": "all-rights-reserved",
+      "license_url": null,
+      "perspective_label": "Academic historical analysis",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 3,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": null,
+      "topics": ["abbasid-translation"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "publisher_metadata",
+        "retrieved_at": "2026-10-08",
+        "note": "Title and attribution checked against the linked publisher. Reference metadata only; no full text copied. Not a specialist validation of every claim."
+      }
+    },
+    {
+      "id": "sep-ibn-taymiyya",
+      "title": "Ibn Taymiyya",
+      "url": "https://plato.stanford.edu/entries/ibn-taymiyya/",
+      "author": "Jon Hoover",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "source_type": "ACADEMIC_SCHOLARSHIP",
+      "published_at": "2024-05-22",
+      "license_type": "all-rights-reserved",
+      "license_url": null,
+      "perspective_label": "Academic historical analysis",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 3,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": null,
+      "topics": ["free-will-qadr", "athari", "divine-attributes"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "publisher_metadata",
+        "retrieved_at": "2026-10-08",
+        "note": "Title and attribution checked against the linked publisher. Reference metadata only; no full text copied. Not a specialist validation of every claim."
+      }
+    },
+    {
+      "id": "sep-mulla-sadra",
+      "title": "Mulla Sadra",
+      "url": "https://plato.stanford.edu/entries/mulla-sadra/",
+      "author": "Sajjad Rizvi",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "source_type": "ACADEMIC_SCHOLARSHIP",
+      "published_at": "2009-06-09",
+      "license_type": "all-rights-reserved",
+      "license_url": null,
+      "perspective_label": "Academic study of Twelver Shia philosophy",
+      "tradition_label": "Twelver Shia (subject of study)",
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 3,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": null,
+      "topics": ["islamic-golden-age", "al-ghazali"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "publisher_metadata",
+        "retrieved_at": "2026-10-08",
+        "note": "Title and attribution checked against the linked publisher. Reference metadata only; no full text copied. Not a specialist validation of every claim."
+      }
+    },
+    {
+      "id": "sep-suhrawardi",
+      "title": "Suhrawardi",
+      "url": "https://plato.stanford.edu/entries/suhrawardi/",
+      "author": "Roxanne Marcotte",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "source_type": "ACADEMIC_SCHOLARSHIP",
+      "published_at": "2007-12-26",
+      "license_type": "all-rights-reserved",
+      "license_url": null,
+      "perspective_label": "Academic historical analysis",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 3,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": null,
+      "topics": ["epistemology"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "publisher_metadata",
+        "retrieved_at": "2026-10-08",
+        "note": "Title and attribution checked against the linked publisher. Reference metadata only; no full text copied. Not a specialist validation of every claim."
+      }
+    },
+    {
+      "id": "sep-arabic-islamic-phil-math",
+      "title": "Arabic and Islamic Philosophy of Mathematics",
+      "url": "https://plato.stanford.edu/entries/arabic-islamic-phil-math/",
+      "author": "Mohammad Saleh Zarepour",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "source_type": "ACADEMIC_SCHOLARSHIP",
+      "published_at": "2022-04-09",
+      "license_type": "all-rights-reserved",
+      "license_url": null,
+      "perspective_label": "Academic historical analysis",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 3,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": null,
+      "topics": ["islam-science"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "publisher_metadata",
+        "retrieved_at": "2026-10-08",
+        "note": "Title and attribution checked against the linked publisher. Reference metadata only; no full text copied. Not a specialist validation of every claim."
+      }
+    },
+    {
+      "id": "yaqeen-women",
+      "title": "Female Scholars in Islamic History: Revisiting Their Pivotal Role",
+      "url": "https://yaqeeninstitute.ca/read/paper/female-scholars-in-islamic-history-revisiting-their-pivotal-role",
+      "author": "Jude Elziq",
+      "institution": "Yaqeen Institute for Islamic Research",
+      "source_type": "CONTEMPORARY_ISLAMIC_RESEARCH",
+      "published_at": "2026-04-30",
+      "license_type": "unknown",
+      "license_url": null,
+      "perspective_label": "Contemporary Sunni research",
+      "tradition_label": "Sunni",
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 4,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": null,
+      "topics": ["women-in-islam", "waqf"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "publisher_metadata",
+        "retrieved_at": "2026-10-08",
+        "note": "Title and attribution checked against the linked publisher. Reference metadata only; no full text copied. Not a specialist validation of every claim."
+      }
+    },
+    {
+      "id": "yaqeen-qadr",
+      "title": "Predestination vs. Free Will in Islam: Understanding Allah’s Qadr",
+      "url": "https://yaqeeninstitute.org/read/paper/predestination-vs-free-will-in-islam-understanding-allahs-qadr",
+      "author": "Anonymous Guest Author (current publisher attribution)",
+      "institution": "Yaqeen Institute for Islamic Research",
+      "source_type": "CONTEMPORARY_ISLAMIC_RESEARCH",
+      "published_at": "2017-07-31",
+      "license_type": "unknown",
+      "license_url": null,
+      "perspective_label": "Contemporary Sunni research",
+      "tradition_label": "Sunni",
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 4,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": null,
+      "topics": ["free-will-qadr", "problem-of-evil"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "publisher_metadata",
+        "retrieved_at": "2026-10-08",
+        "note": "Title and attribution checked against the linked publisher. Reference metadata only; no full text copied. Not a specialist validation of every claim."
+      }
+    },
+    {
+      "id": "yaqeen-hadith",
+      "title": "Can We Trust Hadith Literature? Understanding the Processes of Transmission and Preservation",
+      "url": "https://yaqeeninstitute.org/read/paper/can-we-trust-hadith-literature-understanding-the-process-of-transmission-and-preservation",
+      "author": "Muntasir Zaman",
+      "institution": "Yaqeen Institute for Islamic Research",
+      "source_type": "CONTEMPORARY_ISLAMIC_RESEARCH",
+      "published_at": "2018-10-30",
+      "license_type": "unknown",
+      "license_url": null,
+      "perspective_label": "Contemporary Sunni research",
+      "tradition_label": "Sunni",
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 4,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": null,
+      "topics": ["hadith-preservation", "hadith-grading"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "publisher_metadata",
+        "retrieved_at": "2026-10-08",
+        "note": "Title and attribution checked against the linked publisher. Reference metadata only; no full text copied. Not a specialist validation of every claim."
+      }
+    },
+    {
+      "id": "yaqeen-environment",
+      "title": "When the Earth Speaks Against Us: Environmental Ethics in Islam",
+      "url": "https://yaqeeninstitute.org/read/paper/when-the-earth-speaks-against-us-environmental-ethics-in-islam",
+      "author": "Afsan Redwan",
+      "institution": "Yaqeen Institute for Islamic Research",
+      "source_type": "CONTEMPORARY_ISLAMIC_RESEARCH",
+      "published_at": "2018-09-20",
+      "license_type": "unknown",
+      "license_url": null,
+      "perspective_label": "Contemporary Sunni research",
+      "tradition_label": "Sunni",
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 4,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": null,
+      "topics": ["environment"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "publisher_metadata",
+        "retrieved_at": "2026-10-08",
+        "note": "Title and attribution checked against the linked publisher. Reference metadata only; no full text copied. Not a specialist validation of every claim."
+      }
+    },
+    {
+      "id": "yaqeen-quran",
+      "title": "An Introduction to ‘Ulum-al-Qur’an: The Field of Qur’anic Studies",
+      "url": "https://yaqeeninstitute.org/read/paper/an-introduction-to-ulum-al-quran-the-field-of-quranic-studies",
+      "author": "Yousef Wahb",
+      "institution": "Yaqeen Institute for Islamic Research",
+      "source_type": "CONTEMPORARY_ISLAMIC_RESEARCH",
+      "published_at": "2022-03-30",
+      "license_type": "unknown",
+      "license_url": null,
+      "perspective_label": "Contemporary Sunni research",
+      "tradition_label": "Sunni",
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 4,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": null,
+      "topics": ["tafsir", "quran-translations", "meccan-medinan"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "publisher_metadata",
+        "retrieved_at": "2026-10-08",
+        "note": "Title and attribution checked against the linked publisher. Reference metadata only; no full text copied. Not a specialist validation of every claim."
+      }
+    },
+    {
+      "id": "sg-causes",
+      "title": "What Do We Believe About Causes and Their Effects?",
+      "url": "https://seekersguidance.org/answers/islamic-belief/what-do-we-believe-about-causes-and-their-effects/",
+      "author": "Abdul-Rahim Reasat",
+      "institution": "SeekersGuidance",
+      "source_type": "TRADITIONAL_SCHOLARSHIP",
+      "published_at": "2021-03-03",
+      "license_type": "unknown",
+      "license_url": null,
+      "perspective_label": "Ash’ari / Maturidi teaching",
+      "tradition_label": "Sunni",
+      "school_label": "Ash’ari / Maturidi",
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 2,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": null,
+      "topics": ["free-will-qadr", "ashari", "maturidi"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "publisher_metadata",
+        "retrieved_at": "2026-10-08",
+        "note": "Title and attribution checked against the linked publisher. Reference metadata only; no full text copied. Not a specialist validation of every claim."
+      }
+    },
+    {
+      "id": "sg-madhhab",
+      "title": "As a Convert How Do I Choose a School of Thought?",
+      "url": "https://seekersguidance.org/answers/general-counsel/as-a-convert-how-do-i-choose-a-school-of-thought/",
+      "author": "SeekersGuidance Answers Service",
+      "institution": "SeekersGuidance",
+      "source_type": "TRADITIONAL_SCHOLARSHIP",
+      "published_at": "2015-03-26",
+      "license_type": "unknown",
+      "license_url": null,
+      "perspective_label": "Sunni legal-school guidance",
+      "tradition_label": "Sunni",
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 2,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": null,
+      "topics": ["madhhab"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "publisher_metadata",
+        "retrieved_at": "2026-10-08",
+        "note": "Title and attribution checked against the linked publisher. Reference metadata only; no full text copied. Not a specialist validation of every claim."
+      }
+    },
+    {
+      "id": "sg-grading",
+      "title": "What Is the Difference Between a Sahih, Hasan, and Da’if Hadith?",
+      "url": "https://seekersguidance.org/answers/hadith/difference-sahih-hasan-daif-hadith/",
+      "author": "Jamir Meah",
+      "institution": "SeekersGuidance",
+      "source_type": "TRADITIONAL_SCHOLARSHIP",
+      "published_at": "2018-02-19",
+      "license_type": "unknown",
+      "license_url": null,
+      "perspective_label": "Sunni hadith methodology",
+      "tradition_label": "Sunni",
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 2,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": null,
+      "topics": ["hadith-preservation", "hadith-grading"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "publisher_metadata",
+        "retrieved_at": "2026-10-08",
+        "note": "Title and attribution checked against the linked publisher. Reference metadata only; no full text copied. Not a specialist validation of every claim."
+      }
+    },
+    {
+      "id": "sg-approach",
+      "title": "What Is the Belief and Approach of SeekersGuidance?",
+      "url": "https://seekersguidance.org/answers/general-counsel/what-is-the-belief-and-approach-of-seekersguidance-and-its-online-islamic-courses/",
+      "author": "Faraz Rabbani",
+      "institution": "SeekersGuidance",
+      "source_type": "TRADITIONAL_SCHOLARSHIP",
+      "published_at": "2022-06-08",
+      "license_type": "unknown",
+      "license_url": null,
+      "perspective_label": "Institutional self-description",
+      "tradition_label": "Sunni",
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 2,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": null,
+      "topics": ["madhhab", "disagreement"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "publisher_metadata",
+        "retrieved_at": "2026-10-08",
+        "note": "Title and attribution checked against the linked publisher. Reference metadata only; no full text copied. Not a specialist validation of every claim."
+      }
+    },
+    {
+      "id": "sg-knowledge",
+      "title": "How Can We Trust Our Mind and Senses as Reliable Sources in Faith?",
+      "url": "https://seekersguidance.org/answers/islamic-belief/how-can-we-trust-our-mind-and-senses-as-reliable-sources-in-faith/",
+      "author": "Ilyas Patel",
+      "institution": "SeekersGuidance",
+      "source_type": "TRADITIONAL_SCHOLARSHIP",
+      "published_at": "2025-04-11",
+      "license_type": "unknown",
+      "license_url": null,
+      "perspective_label": "Maturidi theology",
+      "tradition_label": "Sunni",
+      "school_label": "Maturidi",
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 2,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": null,
+      "topics": ["maturidi"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "publisher_metadata",
+        "retrieved_at": "2026-10-08",
+        "note": "Title and attribution checked against the linked publisher. Reference metadata only; no full text copied. Not a specialist validation of every claim."
+      }
+    },
+    {
+      "id": "sapience-ai",
+      "title": "Does Artificial Intelligence Undermine Religion?",
+      "url": "https://www.sapienceinstitute.org/does-artificial-intelligence-undermine-religion/",
+      "author": "Hamza Andreas Tzortzis",
+      "institution": "Sapience Institute",
+      "source_type": "CONTEMPORARY_ISLAMIC_RESEARCH",
+      "published_at": null,
+      "license_type": "unknown",
+      "license_url": null,
+      "perspective_label": "Islamic apologetics · philosophy of mind",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 4,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": null,
+      "topics": ["ai-ethics"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "publisher_metadata",
+        "retrieved_at": "2026-10-08",
+        "note": "Title and attribution checked against the linked publisher. Reference metadata only; no full text copied. Not a specialist validation of every claim."
+      }
+    },
+    {
+      "id": "cambridge-waqf",
+      "title": "Women and Waqf: Toward a Reconsideration of Women’s Place in the Mamluk Household",
+      "url": "https://www.cambridge.org/core/journals/international-journal-of-middle-east-studies/article/abs/women-and-waqf-toward-a-reconsideration-of-womens-place-in-the-mamluk-household/0D7434BACBB8ED10F7DFE5FCDE6E53EB",
+      "author": "Mary Ann Fay",
+      "institution": "Cambridge University Press · International Journal of Middle East Studies",
+      "source_type": "ACADEMIC_SCHOLARSHIP",
+      "published_at": "1997-02",
+      "license_type": "all-rights-reserved",
+      "license_url": null,
+      "perspective_label": "Academic historical analysis",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": false,
+      "authority_level": 3,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": "10.1017/S002074380006414X",
+      "verse": null,
+      "topics": ["women-in-islam", "waqf", "ottoman-law", "charity"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "publisher_metadata",
+        "retrieved_at": "2026-10-08",
+        "note": "Title and attribution checked against the linked publisher. Reference metadata only; no full text copied. Not a specialist validation of every claim."
+      }
+    },
+    {
+      "id": "cambridge-ottoman",
+      "title": "Legacies of Legal Reform: Muftis, the State, and Gendered Law in the Arab Lands in the Late Ottoman Empire",
+      "url": "https://www.cambridge.org/core/journals/new-perspectives-on-turkey/article/abs/legacies-of-legal-reform-muftis-the-state-and-gendered-law-in-the-arab-lands-in-the-late-ottoman-empire/310C04C4C89F9DF7A58B35467CA794FD",
+      "author": "Judith E. Tucker",
+      "institution": "Cambridge University Press · New Perspectives on Turkey",
+      "source_type": "ACADEMIC_SCHOLARSHIP",
+      "published_at": "2015-07-21",
+      "license_type": "all-rights-reserved",
+      "license_url": null,
+      "perspective_label": "Academic historical analysis",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": false,
+      "authority_level": 3,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": null,
+      "topics": ["ottoman-law"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "publisher_metadata",
+        "retrieved_at": "2026-10-08",
+        "note": "Title and attribution checked against the linked publisher. Reference metadata only; no full text copied. Not a specialist validation of every claim."
+      }
+    },
+    {
+      "id": "iiit-maqasid",
+      "title": "Maqasid al-Shariah: A Beginner’s Guide",
+      "url": "https://iiit.org/wp-content/uploads/Maqasid-Al-Sharia-Beginners-2023.pdf-content.pdf",
+      "author": "Jasser Auda",
+      "institution": "International Institute of Islamic Thought",
+      "source_type": "CONTEMPORARY_ISLAMIC_RESEARCH",
+      "published_at": null,
+      "license_type": "unknown",
+      "license_url": null,
+      "perspective_label": "Contemporary maqasid approach",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 4,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": null,
+      "topics": ["maqasid", "islamic-finance"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "publisher_metadata",
+        "retrieved_at": "2026-10-08",
+        "note": "Title and attribution checked against the linked publisher. Reference metadata only; no full text copied. Not a specialist validation of every claim."
+      }
+    },
+    {
+      "id": "quran-54-49",
+      "title": "Qur’an 54:49",
+      "url": "https://quran.com/54/49",
+      "author": "Qur’an · verse reference",
+      "institution": "Quran.com",
+      "source_type": "PRIMARY",
+      "published_at": null,
+      "license_type": "unknown",
+      "license_url": null,
+      "perspective_label": "Primary text · reference only",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 1,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": "54:49",
+      "topics": ["free-will-qadr"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "curator_reference",
+        "retrieved_at": "2026-10-08",
+        "note": "Canonical verse identifier; no Arabic or copyrighted translation stored. Read with attributed translation and tafsir at Quran.com."
+      }
+    },
+    {
+      "id": "quran-76-29",
+      "title": "Qur’an 76:29",
+      "url": "https://quran.com/76/29",
+      "author": "Qur’an · verse reference",
+      "institution": "Quran.com",
+      "source_type": "PRIMARY",
+      "published_at": null,
+      "license_type": "unknown",
+      "license_url": null,
+      "perspective_label": "Primary text · reference only",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 1,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": "76:29",
+      "topics": ["free-will-qadr"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "curator_reference",
+        "retrieved_at": "2026-10-08",
+        "note": "Canonical verse identifier; no Arabic or copyrighted translation stored. Read with attributed translation and tafsir at Quran.com."
+      }
+    },
+    {
+      "id": "quran-76-30",
+      "title": "Qur’an 76:30",
+      "url": "https://quran.com/76/30",
+      "author": "Qur’an · verse reference",
+      "institution": "Quran.com",
+      "source_type": "PRIMARY",
+      "published_at": null,
+      "license_type": "unknown",
+      "license_url": null,
+      "perspective_label": "Primary text · reference only",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 1,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": "76:30",
+      "topics": ["free-will-qadr"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "curator_reference",
+        "retrieved_at": "2026-10-08",
+        "note": "Canonical verse identifier; no Arabic or copyrighted translation stored. Read with attributed translation and tafsir at Quran.com."
+      }
+    },
+    {
+      "id": "quran-18-29",
+      "title": "Qur’an 18:29",
+      "url": "https://quran.com/18/29",
+      "author": "Qur’an · verse reference",
+      "institution": "Quran.com",
+      "source_type": "PRIMARY",
+      "published_at": null,
+      "license_type": "unknown",
+      "license_url": null,
+      "perspective_label": "Primary text · reference only",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 1,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": "18:29",
+      "topics": ["mutazila"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "curator_reference",
+        "retrieved_at": "2026-10-08",
+        "note": "Canonical verse identifier; no Arabic or copyrighted translation stored. Read with attributed translation and tafsir at Quran.com."
+      }
+    },
+    {
+      "id": "quran-13-11",
+      "title": "Qur’an 13:11",
+      "url": "https://quran.com/13/11",
+      "author": "Qur’an · verse reference",
+      "institution": "Quran.com",
+      "source_type": "PRIMARY",
+      "published_at": null,
+      "license_type": "unknown",
+      "license_url": null,
+      "perspective_label": "Primary text · reference only",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 1,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": "13:11",
+      "topics": ["free-will-qadr"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "curator_reference",
+        "retrieved_at": "2026-10-08",
+        "note": "Canonical verse identifier; no Arabic or copyrighted translation stored. Read with attributed translation and tafsir at Quran.com."
+      }
+    },
+    {
+      "id": "quran-4-82",
+      "title": "Qur’an 4:82",
+      "url": "https://quran.com/4/82",
+      "author": "Qur’an · verse reference",
+      "institution": "Quran.com",
+      "source_type": "PRIMARY",
+      "published_at": null,
+      "license_type": "unknown",
+      "license_url": null,
+      "perspective_label": "Primary text · reference only",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 1,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": "4:82",
+      "topics": ["tafsir"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "curator_reference",
+        "retrieved_at": "2026-10-08",
+        "note": "Canonical verse identifier; no Arabic or copyrighted translation stored. Read with attributed translation and tafsir at Quran.com."
+      }
+    },
+    {
+      "id": "quran-16-44",
+      "title": "Qur’an 16:44",
+      "url": "https://quran.com/16/44",
+      "author": "Qur’an · verse reference",
+      "institution": "Quran.com",
+      "source_type": "PRIMARY",
+      "published_at": null,
+      "license_type": "unknown",
+      "license_url": null,
+      "perspective_label": "Primary text · reference only",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 1,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": "16:44",
+      "topics": ["tafsir", "meccan-medinan", "prophethood"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "curator_reference",
+        "retrieved_at": "2026-10-08",
+        "note": "Canonical verse identifier; no Arabic or copyrighted translation stored. Read with attributed translation and tafsir at Quran.com."
+      }
+    },
+    {
+      "id": "quran-3-7",
+      "title": "Qur’an 3:7",
+      "url": "https://quran.com/3/7",
+      "author": "Qur’an · verse reference",
+      "institution": "Quran.com",
+      "source_type": "PRIMARY",
+      "published_at": null,
+      "license_type": "unknown",
+      "license_url": null,
+      "perspective_label": "Primary text · reference only",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 1,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": "3:7",
+      "topics": ["quran-translations"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "curator_reference",
+        "retrieved_at": "2026-10-08",
+        "note": "Canonical verse identifier; no Arabic or copyrighted translation stored. Read with attributed translation and tafsir at Quran.com."
+      }
+    },
+    {
+      "id": "quran-49-13",
+      "title": "Qur’an 49:13",
+      "url": "https://quran.com/49/13",
+      "author": "Qur’an · verse reference",
+      "institution": "Quran.com",
+      "source_type": "PRIMARY",
+      "published_at": null,
+      "license_type": "unknown",
+      "license_url": null,
+      "perspective_label": "Primary text · reference only",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 1,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": "49:13",
+      "topics": ["maqasid"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "curator_reference",
+        "retrieved_at": "2026-10-08",
+        "note": "Canonical verse identifier; no Arabic or copyrighted translation stored. Read with attributed translation and tafsir at Quran.com."
+      }
+    },
+    {
+      "id": "quran-49-11",
+      "title": "Qur’an 49:11",
+      "url": "https://quran.com/49/11",
+      "author": "Qur’an · verse reference",
+      "institution": "Quran.com",
+      "source_type": "PRIMARY",
+      "published_at": null,
+      "license_type": "unknown",
+      "license_url": null,
+      "perspective_label": "Primary text · reference only",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 1,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": "49:11",
+      "topics": ["disagreement"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "curator_reference",
+        "retrieved_at": "2026-10-08",
+        "note": "Canonical verse identifier; no Arabic or copyrighted translation stored. Read with attributed translation and tafsir at Quran.com."
+      }
+    },
+    {
+      "id": "quran-49-12",
+      "title": "Qur’an 49:12",
+      "url": "https://quran.com/49/12",
+      "author": "Qur’an · verse reference",
+      "institution": "Quran.com",
+      "source_type": "PRIMARY",
+      "published_at": null,
+      "license_type": "unknown",
+      "license_url": null,
+      "perspective_label": "Primary text · reference only",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 1,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": "49:12",
+      "topics": ["disagreement"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "curator_reference",
+        "retrieved_at": "2026-10-08",
+        "note": "Canonical verse identifier; no Arabic or copyrighted translation stored. Read with attributed translation and tafsir at Quran.com."
+      }
+    },
+    {
+      "id": "quran-2-261",
+      "title": "Qur’an 2:261",
+      "url": "https://quran.com/2/261",
+      "author": "Qur’an · verse reference",
+      "institution": "Quran.com",
+      "source_type": "PRIMARY",
+      "published_at": null,
+      "license_type": "unknown",
+      "license_url": null,
+      "perspective_label": "Primary text · reference only",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 1,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": "2:261",
+      "topics": ["charity"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "curator_reference",
+        "retrieved_at": "2026-10-08",
+        "note": "Canonical verse identifier; no Arabic or copyrighted translation stored. Read with attributed translation and tafsir at Quran.com."
+      }
+    },
+    {
+      "id": "quran-2-275",
+      "title": "Qur’an 2:275",
+      "url": "https://quran.com/2/275",
+      "author": "Qur’an · verse reference",
+      "institution": "Quran.com",
+      "source_type": "PRIMARY",
+      "published_at": null,
+      "license_type": "unknown",
+      "license_url": null,
+      "perspective_label": "Primary text · reference only",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 1,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": "2:275",
+      "topics": ["islamic-finance"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "curator_reference",
+        "retrieved_at": "2026-10-08",
+        "note": "Canonical verse identifier; no Arabic or copyrighted translation stored. Read with attributed translation and tafsir at Quran.com."
+      }
+    },
+    {
+      "id": "quran-7-31",
+      "title": "Qur’an 7:31",
+      "url": "https://quran.com/7/31",
+      "author": "Qur’an · verse reference",
+      "institution": "Quran.com",
+      "source_type": "PRIMARY",
+      "published_at": null,
+      "license_type": "unknown",
+      "license_url": null,
+      "perspective_label": "Primary text · reference only",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 1,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": "7:31",
+      "topics": ["environment"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "curator_reference",
+        "retrieved_at": "2026-10-08",
+        "note": "Canonical verse identifier; no Arabic or copyrighted translation stored. Read with attributed translation and tafsir at Quran.com."
+      }
+    },
+    {
+      "id": "quran-30-41",
+      "title": "Qur’an 30:41",
+      "url": "https://quran.com/30/41",
+      "author": "Qur’an · verse reference",
+      "institution": "Quran.com",
+      "source_type": "PRIMARY",
+      "published_at": null,
+      "license_type": "unknown",
+      "license_url": null,
+      "perspective_label": "Primary text · reference only",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 1,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": "30:41",
+      "topics": ["environment"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "curator_reference",
+        "retrieved_at": "2026-10-08",
+        "note": "Canonical verse identifier; no Arabic or copyrighted translation stored. Read with attributed translation and tafsir at Quran.com."
+      }
+    },
+    {
+      "id": "external-qadr",
+      "title": "How do you, as a Muslim, reconcile free will and predestination?",
+      "url": "https://www.reddit.com/r/islam/comments/j2iteo",
+      "author": "Public contributors (usernames omitted)",
+      "institution": "Reddit · r/islam",
+      "source_type": "PUBLIC_DISCUSSION",
+      "published_at": null,
+      "license_type": "unknown",
+      "license_url": null,
+      "perspective_label": "External public question · not religious authority",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 6,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": null,
+      "topics": ["free-will-qadr"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "publisher_metadata",
+        "retrieved_at": "2026-10-08",
+        "note": "Title and attribution checked against the linked publisher. Reference metadata only; no full text copied. Not a specialist validation of every claim."
+      }
+    },
+    {
+      "id": "external-women",
+      "title": "Has there ever been a female Islamic scholar?",
+      "url": "https://www.reddit.com/r/MuslimLounge/comments/nmuh7w",
+      "author": "Public contributors (usernames omitted)",
+      "institution": "Reddit · r/MuslimLounge",
+      "source_type": "PUBLIC_DISCUSSION",
+      "published_at": null,
+      "license_type": "unknown",
+      "license_url": null,
+      "perspective_label": "External public question · not religious authority",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 6,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-08",
+      "doi": null,
+      "verse": null,
+      "topics": ["women-in-islam"],
+      "state": "pending_review",
+      "provenance": {
+        "method": "publisher_metadata",
+        "retrieved_at": "2026-10-08",
+        "note": "Title and attribution checked against the linked publisher. Reference metadata only; no full text copied. Not a specialist validation of every claim."
+      }
+    }
+  ],
+  "topics": [
+    {
+      "slug": "free-will-qadr",
+      "title": "Free Will & Qadr",
+      "category": "Theology",
+      "description": "A question about agency is also a question about responsibility.",
+      "number": "01",
+      "aliases": [
+        "qadr",
+        "qadar",
+        "predestination",
+        "free will",
+        "agency",
+        "kasb",
+        "ashari",
+        "maturidi",
+        "mutazila"
+      ],
+      "sourceIds": [
+        "quran-54-49",
+        "quran-76-29",
+        "quran-76-30",
+        "sep-arabic-islamic-causation",
+        "sg-causes",
+        "sep-ibn-taymiyya",
+        "yaqeen-qadr",
+        "external-qadr",
+        "quran-13-11"
+      ],
+      "perspectives": [
+        {
+          "label": "Mu’tazili approaches",
+          "text": "Human causal power matters to accounts of divine justice. Kara Richardson discusses how ʿAbd al-Jabbar connects responsibility to choice.",
+          "sourceIds": ["sep-arabic-islamic-causation"]
+        },
+        {
+          "label": "Ash’ari approaches",
+          "text": "Creation and acquisition (kasb) are distinguished. Richardson also records differences among interpreters of al-Ash’ari; the school is not a single unchanging formula.",
+          "sourceIds": ["sep-arabic-islamic-causation"]
+        },
+        {
+          "label": "Maturidi teaching",
+          "text": "The linked SeekersGuidance answer presents causes as dependent on God, alongside Ash’ari teaching. It does not establish every difference between the schools on human agency. A detailed comparison needs additional primary-text work.",
+          "sourceIds": ["sg-causes"]
+        },
+        {
+          "label": "Athari / traditionalist thought",
+          "text": "Jon Hoover’s study of Ibn Taymiyya examines reason and revelation together. Read this named thinker in context rather than using him as a substitute for every traditionalist position.",
+          "sourceIds": ["sep-ibn-taymiyya"]
+        }
+      ]
+    },
+    {
+      "slug": "women-in-islam",
+      "title": "Women in scholarship",
+      "category": "History",
+      "description": "Ask who taught a text, not only who wrote it.",
+      "number": "02",
+      "aliases": ["female scholars", "women", "transmission"],
+      "sourceIds": ["yaqeen-women", "cambridge-waqf", "external-women"],
+      "perspectives": [
+        {
+          "label": "Contemporary Sunni research",
+          "text": "Elziq argues that women’s scholarly participation is recoverable within traditional sources. This is the author’s historical argument, not a claim that access was equal in every period.",
+          "sourceIds": ["yaqeen-women"]
+        },
+        {
+          "label": "Academic social history",
+          "text": "Mary Ann Fay’s article turns to women and endowments in the Mamluk household. Property and institutional records open a different line of inquiry from scholarly biographies.",
+          "sourceIds": ["cambridge-waqf"]
+        }
+      ]
+    },
+    {
+      "slug": "islamic-golden-age",
+      "title": "Cultures of knowledge",
+      "category": "Civilisation",
+      "description": "Follow texts and institutions across time instead of assuming one universal rise and fall.",
+      "number": "03",
+      "aliases": ["golden age", "decline", "civilisation"],
+      "sourceIds": [
+        "sep-arabic-islamic-greek",
+        "sep-arabic-islamic-influence",
+        "sep-mulla-sadra"
+      ],
+      "perspectives": [
+        {
+          "label": "Translation history",
+          "text": "Cristina D’Ancona traces successive stages of Greek-to-Arabic philosophical translation. The movement was a changing intellectual encounter.",
+          "sourceIds": ["sep-arabic-islamic-greek"]
+        },
+        {
+          "label": "Later philosophical history",
+          "text": "Sajjad Rizvi’s study of Mulla Sadra offers a seventeenth-century case of philosophical synthesis. It complicates a narrative that philosophical creativity simply ended in the medieval period.",
+          "sourceIds": ["sep-mulla-sadra"]
+        }
+      ]
+    },
+    {
+      "slug": "tafsir",
+      "title": "Reading with tafsir",
+      "category": "Qur’an",
+      "description": "Context changes the questions we bring to a verse.",
+      "number": "04",
+      "aliases": ["tafsir", "interpretation"],
+      "sourceIds": ["yaqeen-quran", "quran-16-44", "quran-4-82"],
+      "perspectives": [
+        {
+          "label": "Contemporary Sunni introduction",
+          "text": "Wahb presents Qur’anic studies as several connected disciplines. Tafsir is one part of that landscape, not merely a translation with extra words.",
+          "sourceIds": ["yaqeen-quran"]
+        }
+      ]
+    },
+    {
+      "slug": "quran-translations",
+      "title": "Translation & interpretation",
+      "category": "Qur’an",
+      "description": "A translation is a reading aid whose attribution should remain visible.",
+      "number": "05",
+      "aliases": ["translations", "translation", "quran"],
+      "sourceIds": ["quran-3-7", "yaqeen-quran"],
+      "perspectives": [
+        {
+          "label": "Reading practice",
+          "text": "Wahb’s map of linguistic and interpretive disciplines helps frame the questions to ask. This brief supplies a comparison method, not a verdict that one translation settles every ambiguity.",
+          "sourceIds": ["yaqeen-quran"]
+        }
+      ]
+    },
+    {
+      "slug": "meccan-medinan",
+      "title": "Revelation in context",
+      "category": "Qur’an",
+      "description": "Setting, audience, and interpretation belong in the same conversation.",
+      "number": "06",
+      "aliases": ["meccan", "medinan", "revelation"],
+      "sourceIds": ["yaqeen-quran", "quran-16-44"],
+      "perspectives": [
+        {
+          "label": "Qur’anic studies",
+          "text": "The survey describes subdivisions and exceptions within Meccan/Medinan classification. Avoid reducing a whole surah to a single thematic stereotype.",
+          "sourceIds": ["yaqeen-quran"]
+        }
+      ]
+    },
+    {
+      "slug": "hadith-preservation",
+      "title": "Hadith transmission",
+      "category": "Hadith",
+      "description": "Book transmission and report authentication are connected but different investigations.",
+      "number": "07",
+      "aliases": ["hadith", "transmission", "isnad", "collections"],
+      "sourceIds": ["yaqeen-hadith", "sg-grading"],
+      "perspectives": [
+        {
+          "label": "Contemporary Sunni research",
+          "text": "Zaman discusses oral/aural sessions and textual preservation together. His account resists treating memory and writing as mutually exclusive mechanisms.",
+          "sourceIds": ["yaqeen-hadith"]
+        },
+        {
+          "label": "Traditional hadith methodology",
+          "text": "The linked grading explanation concerns conditions for individual reports; it should not be substituted for a history of a particular manuscript.",
+          "sourceIds": ["sg-grading"]
+        }
+      ]
+    },
+    {
+      "slug": "hadith-grading",
+      "title": "Understanding hadith grades",
+      "category": "Hadith",
+      "description": "Learn the criteria before repeating a grading.",
+      "number": "08",
+      "aliases": ["sahih", "hasan", "daif", "grading"],
+      "sourceIds": ["sg-grading", "yaqeen-hadith"],
+      "perspectives": [
+        {
+          "label": "Sunni hadith methodology",
+          "text": "SeekersGuidance distinguishes levels of reliability, including narrator precision and problems in transmission. A weak classification is not itself the assertion that a report was fabricated.",
+          "sourceIds": ["sg-grading"]
+        }
+      ]
+    },
+    {
+      "slug": "ashari",
+      "title": "Ash’ari approaches",
+      "category": "Theology",
+      "description": "Technical terms carry arguments, not just dictionary meanings.",
+      "number": "09",
+      "aliases": ["ashari", "asharite", "kasb"],
+      "sourceIds": ["sep-arabic-islamic-causation", "sg-causes"],
+      "perspectives": [
+        {
+          "label": "Academic account of Ash’ari theology",
+          "text": "Richardson explains how divine creation and human action are related in these accounts. Later writers and modern interpreters do not always explain that relationship identically.",
+          "sourceIds": ["sep-arabic-islamic-causation"]
+        }
+      ]
+    },
+    {
+      "slug": "maturidi",
+      "title": "Maturidi approaches",
+      "category": "Theology",
+      "description": "Compare precise arguments before assigning a whole school one position.",
+      "number": "10",
+      "aliases": ["maturidi", "maturidism"],
+      "sourceIds": ["sg-causes", "sg-knowledge"],
+      "perspectives": [
+        {
+          "label": "Maturidi teaching at SeekersGuidance",
+          "text": "The discussion of mind and senses addresses the grounds of knowledge within this teaching tradition. It should be read as an institutional explanation.",
+          "sourceIds": ["sg-knowledge"]
+        }
+      ]
+    },
+    {
+      "slug": "athari",
+      "title": "Traditionalist theology",
+      "category": "Theology",
+      "description": "Labels can obscure as much as they explain.",
+      "number": "11",
+      "aliases": ["athari", "traditionalist", "ibn taymiyya"],
+      "sourceIds": ["sep-ibn-taymiyya"],
+      "perspectives": [
+        {
+          "label": "Academic study of Ibn Taymiyya",
+          "text": "Hoover situates his arguments in the philosophical and theological literature of his time. This is a study of a named figure, not all Athari positions.",
+          "sourceIds": ["sep-ibn-taymiyya"]
+        }
+      ]
+    },
+    {
+      "slug": "mutazila",
+      "title": "Mu’tazili approaches",
+      "category": "Theology",
+      "description": "An account of justice implies an account of agency.",
+      "number": "12",
+      "aliases": ["mutazila", "mutazili", "justice"],
+      "sourceIds": ["sep-arabic-islamic-causation", "quran-18-29"],
+      "perspectives": [
+        {
+          "label": "Academic account of Mu’tazili theology",
+          "text": "The causation survey describes disagreements about the relation of motivation to action. Read the arguments of named authors rather than assuming uniformity.",
+          "sourceIds": ["sep-arabic-islamic-causation"]
+        }
+      ]
+    },
+    {
+      "slug": "divine-attributes",
+      "title": "Divine attributes",
+      "category": "Theology",
+      "description": "Identify the conceptual question before turning a difference into a slogan.",
+      "number": "13",
+      "aliases": ["attributes", "unity", "tawhid"],
+      "sourceIds": ["sep-arabic-islamic-religion", "sep-ibn-taymiyya"],
+      "perspectives": [
+        {
+          "label": "Academic comparison",
+          "text": "The survey contrasts philosophers and theologians over creation and divine simplicity. These are historically situated arguments, not Qalma’s theological verdict.",
+          "sourceIds": ["sep-arabic-islamic-religion"]
+        }
+      ]
+    },
+    {
+      "slug": "islamic-philosophy",
+      "title": "Reason & revelation",
+      "category": "Philosophy",
+      "description": "Read a claim alongside the method used to justify it.",
+      "number": "14",
+      "aliases": ["reason", "revelation", "philosophy"],
+      "sourceIds": [
+        "sep-arabic-islamic-religion",
+        "sep-ibn-rushd",
+        "sep-al-ghazali"
+      ],
+      "perspectives": [
+        {
+          "label": "Ibn Rushd in academic context",
+          "text": "The SEP study places philosophical demonstration inside Ibn Rushd’s religious inquiry. Philosophy is not simply framed as religion’s rival.",
+          "sourceIds": ["sep-ibn-rushd"]
+        },
+        {
+          "label": "Al-Ghazali in academic context",
+          "text": "Frank Griffel describes selective criticism and appropriation of philosophical methods. Opposition to particular conclusions is not rejection of every method.",
+          "sourceIds": ["sep-al-ghazali"]
+        }
+      ]
+    },
+    {
+      "slug": "problem-of-evil",
+      "title": "Suffering & divine wisdom",
+      "category": "Theology",
+      "description": "An intellectual explanation and a response to someone’s suffering have different tasks.",
+      "number": "15",
+      "aliases": ["evil", "suffering", "providence"],
+      "sourceIds": ["sep-arabic-islamic-religion", "yaqeen-qadr"],
+      "perspectives": [
+        {
+          "label": "Academic philosophy of religion",
+          "text": "McGinnis and Acar place the issue alongside arguments about divine goodness and the structure of the world. Read these connections before extracting a single proposed solution.",
+          "sourceIds": ["sep-arabic-islamic-religion"]
+        }
+      ]
+    },
+    {
+      "slug": "madhhab",
+      "title": "Schools of law",
+      "category": "Law",
+      "description": "Legal schools are traditions of interpretation, not popularity rankings.",
+      "number": "16",
+      "aliases": [
+        "madhhab",
+        "hanafi",
+        "maliki",
+        "shafii",
+        "hanbali",
+        "taqlid",
+        "ijtihad"
+      ],
+      "sourceIds": ["sg-madhhab", "sg-approach"],
+      "perspectives": [
+        {
+          "label": "Sunni legal-school guidance",
+          "text": "The linked answer discusses choosing among schools without declaring one universally best for every learner. The institution’s stated approach supplies further context.",
+          "sourceIds": ["sg-madhhab", "sg-approach"]
+        }
+      ]
+    },
+    {
+      "slug": "maqasid",
+      "title": "Purposes of law",
+      "category": "Law",
+      "description": "A purpose-based argument still needs a method and evidence.",
+      "number": "17",
+      "aliases": ["maqasid", "usul", "law"],
+      "sourceIds": ["iiit-maqasid", "quran-49-13"],
+      "perspectives": [
+        {
+          "label": "Contemporary maqasid approach",
+          "text": "The guide is an introduction by a named contemporary scholar. Read its definitions and examples before applying a general objective to a personal legal question.",
+          "sourceIds": ["iiit-maqasid"]
+        }
+      ]
+    },
+    {
+      "slug": "al-ghazali",
+      "title": "Al-Ghazali",
+      "category": "Philosophy",
+      "description": "Criticism can transform a tradition rather than erase it.",
+      "number": "18",
+      "aliases": ["ghazali", "decline"],
+      "sourceIds": ["sep-al-ghazali", "sep-mulla-sadra"],
+      "perspectives": [
+        {
+          "label": "Academic interpretation",
+          "text": "Griffel treats the adoption of philosophical methods in theology as a significant part of al-Ghazali’s legacy. Later philosophical work provides further reasons to question a simple ending.",
+          "sourceIds": ["sep-al-ghazali", "sep-mulla-sadra"]
+        }
+      ]
+    },
+    {
+      "slug": "ibn-rushd",
+      "title": "Ibn Rushd",
+      "category": "Philosophy",
+      "description": "A thinker’s work and its reception are distinct subjects.",
+      "number": "19",
+      "aliases": ["averroes", "rushd"],
+      "sourceIds": ["sep-ibn-rushd", "sep-arabic-islamic-influence"],
+      "perspectives": [
+        {
+          "label": "Academic intellectual history",
+          "text": "The study examines an Aristotelian project in its own intellectual setting. The separate account of Latin reception helps avoid equating later Averroism with everything Ibn Rushd wrote.",
+          "sourceIds": ["sep-ibn-rushd", "sep-arabic-islamic-influence"]
+        }
+      ]
+    },
+    {
+      "slug": "ibn-sina",
+      "title": "Ibn Sina",
+      "category": "Philosophy",
+      "description": "A system can shape even the thinkers who argue against it.",
+      "number": "20",
+      "aliases": ["avicenna", "sina", "existence"],
+      "sourceIds": ["sep-ibn-sina", "sep-arabic-islamic-metaphysics"],
+      "perspectives": [
+        {
+          "label": "Academic philosophy",
+          "text": "The metaphysics entry provides another route into questions of being and explanation. Compare its account of the discipline with the study of Ibn Sina’s whole project.",
+          "sourceIds": ["sep-ibn-sina", "sep-arabic-islamic-metaphysics"]
+        }
+      ]
+    },
+    {
+      "slug": "epistemology",
+      "title": "How do we know?",
+      "category": "Philosophy",
+      "description": "Ask both how an argument works and how its premises are known.",
+      "number": "21",
+      "aliases": ["epistemology", "knowledge", "logic"],
+      "sourceIds": [
+        "sep-arabic-islamic-language",
+        "sep-arabic-islamic-mind",
+        "sep-suhrawardi"
+      ],
+      "perspectives": [
+        {
+          "label": "Logic and language",
+          "text": "The survey follows discussions of valid reasoning in Arabic philosophy. A formal inference and the truth of its premises are different issues to investigate.",
+          "sourceIds": ["sep-arabic-islamic-language"]
+        },
+        {
+          "label": "Illuminationist philosophy",
+          "text": "Roxanne Marcotte describes Suhrawardi’s critique of Avicennan accounts and his approach to presential knowledge. This is another philosophical framework, not merely a change of terminology.",
+          "sourceIds": ["sep-suhrawardi"]
+        }
+      ]
+    },
+    {
+      "slug": "al-andalus",
+      "title": "Al-Andalus",
+      "category": "History",
+      "description": "Follow a text’s journey while keeping the people and place in view.",
+      "number": "22",
+      "aliases": ["andalus", "spain", "andalusia"],
+      "sourceIds": ["sep-ibn-rushd", "sep-arabic-islamic-influence"],
+      "perspectives": [
+        {
+          "label": "Intellectual biography",
+          "text": "The Ibn Rushd entry locates a philosophical project in an Andalusian life and career.",
+          "sourceIds": ["sep-ibn-rushd"]
+        },
+        {
+          "label": "Reception history",
+          "text": "Dag Nikolaus Hasse traces the impact of Arabic philosophy in Latin scholarship. Reception is a process of reinterpretation as well as transfer.",
+          "sourceIds": ["sep-arabic-islamic-influence"]
+        }
+      ]
+    },
+    {
+      "slug": "abbasid-translation",
+      "title": "The translation movement",
+      "category": "History",
+      "description": "Translation can be a form of intellectual construction.",
+      "number": "23",
+      "aliases": ["abbasid", "baghdad", "greek", "translation movement"],
+      "sourceIds": [
+        "sep-arabic-islamic-greek",
+        "sep-al-kindi",
+        "sep-al-farabi"
+      ],
+      "perspectives": [
+        {
+          "label": "Academic translation history",
+          "text": "The survey makes chronology important: different works became available at different moments. It is misleading to imagine one fixed Greek corpus arriving all at once.",
+          "sourceIds": ["sep-arabic-islamic-greek"]
+        },
+        {
+          "label": "Al-Kindi’s philosophical project",
+          "text": "Peter Adamson describes al-Kindi working with a translation circle and developing arguments of his own.",
+          "sourceIds": ["sep-al-kindi"]
+        }
+      ]
+    },
+    {
+      "slug": "waqf",
+      "title": "Waqf & institutions",
+      "category": "History",
+      "description": "Institutional documents can raise questions that narrative histories miss.",
+      "number": "24",
+      "aliases": ["waqf", "endowment"],
+      "sourceIds": ["cambridge-waqf", "yaqeen-women"],
+      "perspectives": [
+        {
+          "label": "Academic social history",
+          "text": "Use this article as a route into property, household, and institutional evidence. Qalma does not reproduce or claim to have assessed its paywalled full argument.",
+          "sourceIds": ["cambridge-waqf"]
+        }
+      ]
+    },
+    {
+      "slug": "ottoman-law",
+      "title": "Ottoman legal change",
+      "category": "History",
+      "description": "A reform’s stated aim and its historical effects need separate evidence.",
+      "number": "25",
+      "aliases": ["ottoman", "reform"],
+      "sourceIds": ["cambridge-ottoman", "cambridge-waqf"],
+      "perspectives": [
+        {
+          "label": "Academic legal history",
+          "text": "The article directs attention to legal actors and historical narratives. This brief is based on the public publisher extract and metadata, not the inaccessible full text.",
+          "sourceIds": ["cambridge-ottoman"]
+        }
+      ]
+    },
+    {
+      "slug": "islam-science",
+      "title": "Science & natural philosophy",
+      "category": "Islam & Science",
+      "description": "Comparison is more useful when it preserves historical differences.",
+      "number": "26",
+      "aliases": ["science", "mathematics", "causality"],
+      "sourceIds": [
+        "sep-arabic-islamic-natural",
+        "sep-arabic-islamic-phil-math"
+      ],
+      "perspectives": [
+        {
+          "label": "Academic history of natural philosophy",
+          "text": "Read the entry’s accounts of motion and nature as arguments in their own setting.",
+          "sourceIds": ["sep-arabic-islamic-natural"]
+        },
+        {
+          "label": "Philosophy of mathematics",
+          "text": "Mohammad Saleh Zarepour distinguishes questions about mathematical objects from questions about mathematical knowledge. Mathematical achievement and philosophy of mathematics are not the same subject.",
+          "sourceIds": ["sep-arabic-islamic-phil-math"]
+        }
+      ]
+    },
+    {
+      "slug": "ai-ethics",
+      "title": "Islam & artificial intelligence",
+      "category": "Contemporary Issues",
+      "description": "A machine’s performance and an explanation of experience are different claims.",
+      "number": "27",
+      "aliases": ["ai", "artificial intelligence", "technology"],
+      "sourceIds": ["sapience-ai", "sep-arabic-islamic-mind"],
+      "perspectives": [
+        {
+          "label": "Sapience Institute · Islamic apologetics",
+          "text": "The essay challenges the move from artificial intelligence to a materialist account of the person. Its assumptions about mind need to be evaluated as part of the argument.",
+          "sourceIds": ["sapience-ai"]
+        },
+        {
+          "label": "Historical philosophy of mind",
+          "text": "Alfred Ivry’s survey offers historical context for accounts of perception and intellect. It is not evidence about the capabilities of present-day AI.",
+          "sourceIds": ["sep-arabic-islamic-mind"]
+        }
+      ]
+    },
+    {
+      "slug": "environment",
+      "title": "Environment & responsibility",
+      "category": "Contemporary Issues",
+      "description": "An ethical principle becomes useful when we examine its application.",
+      "number": "28",
+      "aliases": ["environment", "climate", "ecology"],
+      "sourceIds": ["yaqeen-environment", "quran-7-31", "quran-30-41"],
+      "perspectives": [
+        {
+          "label": "Contemporary Muslim environmental ethics",
+          "text": "Redwan proposes a tradition-based framework. Its particular applications are the author’s contribution and should not be presented as the only possible Islamic environmental programme.",
+          "sourceIds": ["yaqeen-environment"]
+        }
+      ]
+    },
+    {
+      "slug": "islamic-finance",
+      "title": "Financial ethics",
+      "category": "Law",
+      "description": "The details of a contract matter; a topic label is not a ruling.",
+      "number": "29",
+      "aliases": ["finance", "riba", "interest", "mortgage"],
+      "sourceIds": ["quran-2-275", "iiit-maqasid"],
+      "perspectives": [
+        {
+          "label": "Primary reference and contemporary method",
+          "text": "Read Qur’an 2:275 at the source and consult the maqasid guide for a methodological introduction. A qualified adviser needs the actual circumstances of a financial question.",
+          "sourceIds": ["quran-2-275", "iiit-maqasid"]
+        }
+      ]
+    },
+    {
+      "slug": "charity",
+      "title": "Giving & the common good",
+      "category": "Spirituality",
+      "description": "Care and careful reading belong together.",
+      "number": "30",
+      "aliases": ["giving", "charity", "spirituality"],
+      "sourceIds": ["quran-2-261", "cambridge-waqf"],
+      "perspectives": [
+        {
+          "label": "Primary reference",
+          "text": "Qur’an 2:261 is offered as a reading reference. Translation and commentary remain attributed at the linked source.",
+          "sourceIds": ["quran-2-261"]
+        },
+        {
+          "label": "Historical institutions",
+          "text": "The study of waqf opens a historical route into giving and institutional life. Historical description does not settle the choices of a present-day donor.",
+          "sourceIds": ["cambridge-waqf"]
+        }
+      ]
+    },
+    {
+      "slug": "disagreement",
+      "title": "The ethics of disagreement",
+      "category": "Society",
+      "description": "Critique an argument without targeting the person.",
+      "number": "31",
+      "aliases": ["disagreement", "authority", "scholar", "identity"],
+      "sourceIds": ["quran-49-11", "quran-49-12", "sg-approach"],
+      "perspectives": [
+        {
+          "label": "Qalma reading practice",
+          "text": "An institution’s account of its own approach helps locate its perspective. Expertise should be identifiable without being treated as infallibility.",
+          "sourceIds": ["sg-approach"]
+        },
+        {
+          "label": "Primary references for reflection",
+          "text": "Read the linked verses with attributed translation and tafsir. A source reference is the beginning of interpretation, not a licence for harassment or targeted takfir.",
+          "sourceIds": ["quran-49-11", "quran-49-12"]
+        }
+      ]
+    },
+    {
+      "slug": "prophethood",
+      "title": "Prophethood",
+      "category": "Qur’an",
+      "description": "Ask what a theory is explaining before comparing its conclusions.",
+      "number": "32",
+      "aliases": ["prophecy", "prophets"],
+      "sourceIds": ["sep-arabic-islamic-religion", "quran-16-44"],
+      "perspectives": [
+        {
+          "label": "Academic philosophy of religion",
+          "text": "The survey locates prophecy in broader philosophical systems. This historical account is not a substitute for a tradition’s own statement of belief.",
+          "sourceIds": ["sep-arabic-islamic-religion"]
+        }
+      ]
+    }
+  ],
+  "briefs": [
+    {
+      "id": "free-will-qadr",
+      "topic": "free-will-qadr",
+      "title": "Did Muslims believe in free will?",
+      "type": "Qalma Brief",
+      "overview": "Islamic discussions of human agency are not a choice between two uniform camps. Divine knowledge, the creation of an act, and responsibility for choosing it are different questions. Keeping them separate makes the disagreement easier to understand.",
+      "why": "A question about agency is also a question about responsibility.",
+      "sections": [
+        {
+          "label": "Mu’tazili approaches",
+          "text": "Human causal power matters to accounts of divine justice. Kara Richardson discusses how ʿAbd al-Jabbar connects responsibility to choice.",
+          "sourceIds": ["sep-arabic-islamic-causation"]
+        },
+        {
+          "label": "Ash’ari approaches",
+          "text": "Creation and acquisition (kasb) are distinguished. Richardson also records differences among interpreters of al-Ash’ari; the school is not a single unchanging formula.",
+          "sourceIds": ["sep-arabic-islamic-causation"]
+        },
+        {
+          "label": "Maturidi teaching",
+          "text": "The linked SeekersGuidance answer presents causes as dependent on God, alongside Ash’ari teaching. It does not establish every difference between the schools on human agency. A detailed comparison needs additional primary-text work.",
+          "sourceIds": ["sg-causes"]
+        },
+        {
+          "label": "Athari / traditionalist thought",
+          "text": "Jon Hoover’s study of Ibn Taymiyya examines reason and revelation together. Read this named thinker in context rather than using him as a substitute for every traditionalist position.",
+          "sourceIds": ["sep-ibn-taymiyya"]
+        }
+      ],
+      "sourceIds": [
+        "quran-54-49",
+        "quran-76-29",
+        "quran-76-30",
+        "sep-arabic-islamic-causation",
+        "sg-causes",
+        "sep-ibn-taymiyya",
+        "yaqeen-qadr",
+        "external-qadr",
+        "quran-13-11"
+      ],
+      "prompt": "Which distinction matters most: knowing, choosing, or causing?",
+      "followUp": "Did Muslims believe in free will?",
+      "state": "pending_review",
+      "revision": [
+        {
+          "date": "2026-10-08",
+          "note": "Initial source-linked editorial preview; specialist review pending."
+        }
+      ]
+    },
+    {
+      "id": "women-in-islam",
+      "topic": "women-in-islam",
+      "title": "Where do we find the women who taught Islamic knowledge?",
+      "type": "Research Spotlight",
+      "overview": "Jude Elziq directs readers to biographical dictionaries and certificates of transmission. These records offer ways to investigate women’s teaching networks without substituting inspirational stories for evidence.",
+      "why": "Ask who taught a text, not only who wrote it.",
+      "sections": [
+        {
+          "label": "Contemporary Sunni research",
+          "text": "Elziq argues that women’s scholarly participation is recoverable within traditional sources. This is the author’s historical argument, not a claim that access was equal in every period.",
+          "sourceIds": ["yaqeen-women"]
+        },
+        {
+          "label": "Academic social history",
+          "text": "Mary Ann Fay’s article turns to women and endowments in the Mamluk household. Property and institutional records open a different line of inquiry from scholarly biographies.",
+          "sourceIds": ["cambridge-waqf"]
+        }
+      ],
+      "sourceIds": ["yaqeen-women", "cambridge-waqf", "external-women"],
+      "prompt": "What can a teaching certificate tell us that a list of famous authors cannot?",
+      "followUp": "Where do we find the women who taught Islamic knowledge?",
+      "state": "pending_review",
+      "revision": [
+        {
+          "date": "2026-10-08",
+          "note": "Initial source-linked editorial preview; specialist review pending."
+        }
+      ]
+    },
+    {
+      "id": "islamic-golden-age",
+      "topic": "islamic-golden-age",
+      "title": "Was there a single Islamic Golden Age?",
+      "type": "Historical Debate",
+      "overview": "A period label can orient a reader while hiding differences between places, disciplines, and languages. Translation history is one starting point; the later work of Mulla Sadra is a reminder to investigate beyond a simple endpoint.",
+      "why": "Follow texts and institutions across time instead of assuming one universal rise and fall.",
+      "sections": [
+        {
+          "label": "Translation history",
+          "text": "Cristina D’Ancona traces successive stages of Greek-to-Arabic philosophical translation. The movement was a changing intellectual encounter.",
+          "sourceIds": ["sep-arabic-islamic-greek"]
+        },
+        {
+          "label": "Later philosophical history",
+          "text": "Sajjad Rizvi’s study of Mulla Sadra offers a seventeenth-century case of philosophical synthesis. It complicates a narrative that philosophical creativity simply ended in the medieval period.",
+          "sourceIds": ["sep-mulla-sadra"]
+        }
+      ],
+      "sourceIds": [
+        "sep-arabic-islamic-greek",
+        "sep-arabic-islamic-influence",
+        "sep-mulla-sadra"
+      ],
+      "prompt": "What evidence would you choose to test a claim of intellectual decline?",
+      "followUp": "Was there a single Islamic Golden Age?",
+      "state": "pending_review",
+      "revision": [
+        {
+          "date": "2026-10-08",
+          "note": "Initial source-linked editorial preview; specialist review pending."
+        }
+      ]
+    },
+    {
+      "id": "tafsir",
+      "topic": "tafsir",
+      "title": "What does tafsir help a reader see?",
+      "type": "Qalma Brief",
+      "overview": "Tafsir belongs within a wider landscape of Qur’anic studies. Yousef Wahb’s introduction connects interpretation to language, transmission, and circumstances of revelation.",
+      "why": "Context changes the questions we bring to a verse.",
+      "sections": [
+        {
+          "label": "Contemporary Sunni introduction",
+          "text": "Wahb presents Qur’anic studies as several connected disciplines. Tafsir is one part of that landscape, not merely a translation with extra words.",
+          "sourceIds": ["yaqeen-quran"]
+        }
+      ],
+      "sourceIds": ["yaqeen-quran", "quran-16-44", "quran-4-82"],
+      "prompt": "Which kind of context would help you read a passage more carefully?",
+      "followUp": "What does tafsir help a reader see?",
+      "state": "pending_review",
+      "revision": [
+        {
+          "date": "2026-10-08",
+          "note": "Initial source-linked editorial preview; specialist review pending."
+        }
+      ]
+    },
+    {
+      "id": "quran-translations",
+      "topic": "quran-translations",
+      "title": "How should I compare Qur’an translations?",
+      "type": "Qalma Brief",
+      "overview": "Keep the verse identifier fixed while comparing editions. Read each translator’s introduction and notes; do not silently merge several renderings into an unnamed “translation”. Qalma links to the text rather than generating scripture.",
+      "why": "A translation is a reading aid whose attribution should remain visible.",
+      "sections": [
+        {
+          "label": "Reading practice",
+          "text": "Wahb’s map of linguistic and interpretive disciplines helps frame the questions to ask. This brief supplies a comparison method, not a verdict that one translation settles every ambiguity.",
+          "sourceIds": ["yaqeen-quran"]
+        }
+      ],
+      "sourceIds": ["quran-3-7", "yaqeen-quran"],
+      "prompt": "Where does a translator’s note clarify a choice that the translated line conceals?",
+      "followUp": "How should I compare Qur’an translations?",
+      "state": "pending_review",
+      "revision": [
+        {
+          "date": "2026-10-08",
+          "note": "Initial source-linked editorial preview; specialist review pending."
+        }
+      ]
+    },
+    {
+      "id": "meccan-medinan",
+      "topic": "meccan-medinan",
+      "title": "Why distinguish Meccan and Medinan revelation?",
+      "type": "Qalma Brief",
+      "overview": "Wahb’s survey treats the setting and sequence of revelation as an area with its own classifications. The labels are a starting point for study, not a complete explanation of every passage.",
+      "why": "Setting, audience, and interpretation belong in the same conversation.",
+      "sections": [
+        {
+          "label": "Qur’anic studies",
+          "text": "The survey describes subdivisions and exceptions within Meccan/Medinan classification. Avoid reducing a whole surah to a single thematic stereotype.",
+          "sourceIds": ["yaqeen-quran"]
+        }
+      ],
+      "sourceIds": ["yaqeen-quran", "quran-16-44"],
+      "prompt": "What would you want to know about the audience of a passage?",
+      "followUp": "Why distinguish Meccan and Medinan revelation?",
+      "state": "pending_review",
+      "revision": [
+        {
+          "date": "2026-10-08",
+          "note": "Initial source-linked editorial preview; specialist review pending."
+        }
+      ]
+    },
+    {
+      "id": "hadith-preservation",
+      "topic": "hadith-preservation",
+      "title": "How did hadith collections reach later readers?",
+      "type": "Research Spotlight",
+      "overview": "Muntasir Zaman examines the transmission of hadith books through reading, hearing, and manuscript practices. The question of how a collection travelled is distinct from assessing an individual report.",
+      "why": "Book transmission and report authentication are connected but different investigations.",
+      "sections": [
+        {
+          "label": "Contemporary Sunni research",
+          "text": "Zaman discusses oral/aural sessions and textual preservation together. His account resists treating memory and writing as mutually exclusive mechanisms.",
+          "sourceIds": ["yaqeen-hadith"]
+        },
+        {
+          "label": "Traditional hadith methodology",
+          "text": "The linked grading explanation concerns conditions for individual reports; it should not be substituted for a history of a particular manuscript.",
+          "sourceIds": ["sg-grading"]
+        }
+      ],
+      "sourceIds": ["yaqeen-hadith", "sg-grading"],
+      "prompt": "What evidence would establish the history of a book rather than a single report?",
+      "followUp": "How did hadith collections reach later readers?",
+      "state": "pending_review",
+      "revision": [
+        {
+          "date": "2026-10-08",
+          "note": "Initial source-linked editorial preview; specialist review pending."
+        }
+      ]
+    },
+    {
+      "id": "hadith-grading",
+      "topic": "hadith-grading",
+      "title": "What do sahih, hasan, and da’if mean?",
+      "type": "Qalma Brief",
+      "overview": "These are evaluative categories in hadith scholarship. A grade needs a source and an evaluator; a label encountered online is not enough to identify what was assessed.",
+      "why": "Learn the criteria before repeating a grading.",
+      "sections": [
+        {
+          "label": "Sunni hadith methodology",
+          "text": "SeekersGuidance distinguishes levels of reliability, including narrator precision and problems in transmission. A weak classification is not itself the assertion that a report was fabricated.",
+          "sourceIds": ["sg-grading"]
+        }
+      ],
+      "sourceIds": ["sg-grading", "yaqeen-hadith"],
+      "prompt": "What information should accompany a hadith grade?",
+      "followUp": "What do sahih, hasan, and da’if mean?",
+      "state": "pending_review",
+      "revision": [
+        {
+          "date": "2026-10-08",
+          "note": "Initial source-linked editorial preview; specialist review pending."
+        }
+      ]
+    },
+    {
+      "id": "ashari",
+      "topic": "ashari",
+      "title": "Why is acquisition central to Ash’ari accounts?",
+      "type": "Scholarly Perspective",
+      "overview": "Kasb is a technical term used to discuss human action under divine power. Translating it as “acquisition” starts the inquiry; it does not finish it.",
+      "why": "Technical terms carry arguments, not just dictionary meanings.",
+      "sections": [
+        {
+          "label": "Academic account of Ash’ari theology",
+          "text": "Richardson explains how divine creation and human action are related in these accounts. Later writers and modern interpreters do not always explain that relationship identically.",
+          "sourceIds": ["sep-arabic-islamic-causation"]
+        }
+      ],
+      "sourceIds": ["sep-arabic-islamic-causation", "sg-causes"],
+      "prompt": "When does translating a technical word create a misleading picture?",
+      "followUp": "Why is acquisition central to Ash’ari accounts?",
+      "state": "pending_review",
+      "revision": [
+        {
+          "date": "2026-10-08",
+          "note": "Initial source-linked editorial preview; specialist review pending."
+        }
+      ]
+    },
+    {
+      "id": "maturidi",
+      "topic": "maturidi",
+      "title": "How should we begin studying Maturidi thought?",
+      "type": "Scholarly Perspective",
+      "overview": "Start with a labelled account and identify the question it actually answers. The linked sources concern causes and knowledge; they are not a comprehensive primary-text presentation of the tradition.",
+      "why": "Compare precise arguments before assigning a whole school one position.",
+      "sections": [
+        {
+          "label": "Maturidi teaching at SeekersGuidance",
+          "text": "The discussion of mind and senses addresses the grounds of knowledge within this teaching tradition. It should be read as an institutional explanation.",
+          "sourceIds": ["sg-knowledge"]
+        }
+      ],
+      "sourceIds": ["sg-causes", "sg-knowledge"],
+      "prompt": "Which claim about knowledge would you want to trace to an original text?",
+      "followUp": "How should we begin studying Maturidi thought?",
+      "state": "pending_review",
+      "revision": [
+        {
+          "date": "2026-10-08",
+          "note": "Initial source-linked editorial preview; specialist review pending."
+        }
+      ]
+    },
+    {
+      "id": "athari",
+      "topic": "athari",
+      "title": "Does traditionalist theology reject reasoning?",
+      "type": "Scholarly Perspective",
+      "overview": "Jon Hoover’s study of Ibn Taymiyya describes an extensive engagement with rational argument in defence of revelation. Calling a thinker “traditionalist” does not remove the need to examine his reasoning.",
+      "why": "Labels can obscure as much as they explain.",
+      "sections": [
+        {
+          "label": "Academic study of Ibn Taymiyya",
+          "text": "Hoover situates his arguments in the philosophical and theological literature of his time. This is a study of a named figure, not all Athari positions.",
+          "sourceIds": ["sep-ibn-taymiyya"]
+        }
+      ],
+      "sourceIds": ["sep-ibn-taymiyya"],
+      "prompt": "How do an author’s chosen authorities shape the arguments he makes?",
+      "followUp": "Does traditionalist theology reject reasoning?",
+      "state": "pending_review",
+      "revision": [
+        {
+          "date": "2026-10-08",
+          "note": "Initial source-linked editorial preview; specialist review pending."
+        }
+      ]
+    },
+    {
+      "id": "mutazila",
+      "topic": "mutazila",
+      "title": "How does divine justice shape a theory of action?",
+      "type": "Scholarly Perspective",
+      "overview": "Mu’tazili discussions connect responsibility with a person’s capacity to act. Questions about motivation and choice matter inside this approach, not only between competing schools.",
+      "why": "An account of justice implies an account of agency.",
+      "sections": [
+        {
+          "label": "Academic account of Mu’tazili theology",
+          "text": "The causation survey describes disagreements about the relation of motivation to action. Read the arguments of named authors rather than assuming uniformity.",
+          "sourceIds": ["sep-arabic-islamic-causation"]
+        }
+      ],
+      "sourceIds": ["sep-arabic-islamic-causation", "quran-18-29"],
+      "prompt": "Is being motivated to act the same as being compelled?",
+      "followUp": "How does divine justice shape a theory of action?",
+      "state": "pending_review",
+      "revision": [
+        {
+          "date": "2026-10-08",
+          "note": "Initial source-linked editorial preview; specialist review pending."
+        }
+      ]
+    },
+    {
+      "id": "divine-attributes",
+      "topic": "divine-attributes",
+      "title": "How do thinkers discuss divine unity and attributes?",
+      "type": "Qalma Brief",
+      "overview": "The philosophy-of-religion survey maps questions about divine simplicity and the relation of God to the world. Terms such as knowledge, power, and will acquire different explanatory roles in different systems.",
+      "why": "Identify the conceptual question before turning a difference into a slogan.",
+      "sections": [
+        {
+          "label": "Academic comparison",
+          "text": "The survey contrasts philosophers and theologians over creation and divine simplicity. These are historically situated arguments, not Qalma’s theological verdict.",
+          "sourceIds": ["sep-arabic-islamic-religion"]
+        }
+      ],
+      "sourceIds": ["sep-arabic-islamic-religion", "sep-ibn-taymiyya"],
+      "prompt": "Which assumptions about language are at work when describing God?",
+      "followUp": "How do thinkers discuss divine unity and attributes?",
+      "state": "pending_review",
+      "revision": [
+        {
+          "date": "2026-10-08",
+          "note": "Initial source-linked editorial preview; specialist review pending."
+        }
+      ]
+    },
+    {
+      "id": "islamic-philosophy",
+      "topic": "islamic-philosophy",
+      "title": "Must reason and revelation compete?",
+      "type": "Qalma Brief",
+      "overview": "Arabic philosophical theology includes several accounts of what reason can establish and how revelation is understood. A shared vocabulary can conceal different standards of proof.",
+      "why": "Read a claim alongside the method used to justify it.",
+      "sections": [
+        {
+          "label": "Ibn Rushd in academic context",
+          "text": "The SEP study places philosophical demonstration inside Ibn Rushd’s religious inquiry. Philosophy is not simply framed as religion’s rival.",
+          "sourceIds": ["sep-ibn-rushd"]
+        },
+        {
+          "label": "Al-Ghazali in academic context",
+          "text": "Frank Griffel describes selective criticism and appropriation of philosophical methods. Opposition to particular conclusions is not rejection of every method.",
+          "sourceIds": ["sep-al-ghazali"]
+        }
+      ],
+      "sourceIds": [
+        "sep-arabic-islamic-religion",
+        "sep-ibn-rushd",
+        "sep-al-ghazali"
+      ],
+      "prompt": "What counts as a demonstration for the author you are reading?",
+      "followUp": "Must reason and revelation compete?",
+      "state": "pending_review",
+      "revision": [
+        {
+          "date": "2026-10-08",
+          "note": "Initial source-linked editorial preview; specialist review pending."
+        }
+      ]
+    },
+    {
+      "id": "problem-of-evil",
+      "topic": "problem-of-evil",
+      "title": "How have Muslim thinkers framed the problem of evil?",
+      "type": "Qalma Brief",
+      "overview": "The academic survey places questions of evil within wider accounts of God, providence, and the cosmos. The framing is not identical across thinkers or to every modern formulation.",
+      "why": "An intellectual explanation and a response to someone’s suffering have different tasks.",
+      "sections": [
+        {
+          "label": "Academic philosophy of religion",
+          "text": "McGinnis and Acar place the issue alongside arguments about divine goodness and the structure of the world. Read these connections before extracting a single proposed solution.",
+          "sourceIds": ["sep-arabic-islamic-religion"]
+        }
+      ],
+      "sourceIds": ["sep-arabic-islamic-religion", "yaqeen-qadr"],
+      "prompt": "What can a philosophical argument clarify, and what kind of care can it not provide?",
+      "followUp": "How have Muslim thinkers framed the problem of evil?",
+      "state": "pending_review",
+      "revision": [
+        {
+          "date": "2026-10-08",
+          "note": "Initial source-linked editorial preview; specialist review pending."
+        }
+      ]
+    },
+    {
+      "id": "madhhab",
+      "topic": "madhhab",
+      "title": "Why follow a madhhab?",
+      "type": "Qalma Brief",
+      "overview": "SeekersGuidance presents the four Sunni schools as valid legal traditions and places a beginner’s choice in the context of learning and circumstances. That is a labelled Sunni advisory approach, not a survey of all Muslim jurisprudence.",
+      "why": "Legal schools are traditions of interpretation, not popularity rankings.",
+      "sections": [
+        {
+          "label": "Sunni legal-school guidance",
+          "text": "The linked answer discusses choosing among schools without declaring one universally best for every learner. The institution’s stated approach supplies further context.",
+          "sourceIds": ["sg-madhhab", "sg-approach"]
+        }
+      ],
+      "sourceIds": ["sg-madhhab", "sg-approach"],
+      "prompt": "What does following a method add beyond looking up an isolated ruling?",
+      "followUp": "Why follow a madhhab?",
+      "state": "pending_review",
+      "revision": [
+        {
+          "date": "2026-10-08",
+          "note": "Initial source-linked editorial preview; specialist review pending."
+        }
+      ]
+    },
+    {
+      "id": "maqasid",
+      "topic": "maqasid",
+      "title": "What changes when we ask what a law is for?",
+      "type": "Qalma Brief",
+      "overview": "Jasser Auda’s introductory guide presents maqasid as an approach to the purposes of Islamic law. It offers a starting vocabulary for thinking about benefit and harm.",
+      "why": "A purpose-based argument still needs a method and evidence.",
+      "sections": [
+        {
+          "label": "Contemporary maqasid approach",
+          "text": "The guide is an introduction by a named contemporary scholar. Read its definitions and examples before applying a general objective to a personal legal question.",
+          "sourceIds": ["iiit-maqasid"]
+        }
+      ],
+      "sourceIds": ["iiit-maqasid", "quran-49-13"],
+      "prompt": "How would you distinguish an argued purpose from a preferred outcome?",
+      "followUp": "What changes when we ask what a law is for?",
+      "state": "pending_review",
+      "revision": [
+        {
+          "date": "2026-10-08",
+          "note": "Initial source-linked editorial preview; specialist review pending."
+        }
+      ]
+    },
+    {
+      "id": "al-ghazali",
+      "topic": "al-ghazali",
+      "title": "Did al-Ghazali bring philosophy to an end?",
+      "type": "Historical Debate",
+      "overview": "Frank Griffel’s account describes al-Ghazali as both a critic and a user of philosophical reasoning. The story is more complicated than a single work ending an intellectual tradition.",
+      "why": "Criticism can transform a tradition rather than erase it.",
+      "sections": [
+        {
+          "label": "Academic interpretation",
+          "text": "Griffel treats the adoption of philosophical methods in theology as a significant part of al-Ghazali’s legacy. Later philosophical work provides further reasons to question a simple ending.",
+          "sourceIds": ["sep-al-ghazali", "sep-mulla-sadra"]
+        }
+      ],
+      "sourceIds": ["sep-al-ghazali", "sep-mulla-sadra"],
+      "prompt": "Which kinds of writing disappear from view in a story of sudden decline?",
+      "followUp": "Did al-Ghazali bring philosophy to an end?",
+      "state": "pending_review",
+      "revision": [
+        {
+          "date": "2026-10-08",
+          "note": "Initial source-linked editorial preview; specialist review pending."
+        }
+      ]
+    },
+    {
+      "id": "ibn-rushd",
+      "topic": "ibn-rushd",
+      "title": "What did Ibn Rushd expect philosophy to do?",
+      "type": "Qalma Brief",
+      "overview": "The SEP account presents Ibn Rushd as a philosopher, physician, and judge for whom demonstration had a central place in religious inquiry. His later reception is another part of the story.",
+      "why": "A thinker’s work and its reception are distinct subjects.",
+      "sections": [
+        {
+          "label": "Academic intellectual history",
+          "text": "The study examines an Aristotelian project in its own intellectual setting. The separate account of Latin reception helps avoid equating later Averroism with everything Ibn Rushd wrote.",
+          "sourceIds": ["sep-ibn-rushd", "sep-arabic-islamic-influence"]
+        }
+      ],
+      "sourceIds": ["sep-ibn-rushd", "sep-arabic-islamic-influence"],
+      "prompt": "What changes when a work crosses languages and institutions?",
+      "followUp": "What did Ibn Rushd expect philosophy to do?",
+      "state": "pending_review",
+      "revision": [
+        {
+          "date": "2026-10-08",
+          "note": "Initial source-linked editorial preview; specialist review pending."
+        }
+      ]
+    },
+    {
+      "id": "ibn-sina",
+      "topic": "ibn-sina",
+      "title": "Why did Ibn Sina matter to later thinkers?",
+      "type": "Qalma Brief",
+      "overview": "Dimitri Gutas presents Ibn Sina’s work as a comprehensive philosophical and scientific system. Responses included adoption, revision, and rejection rather than one uniform legacy.",
+      "why": "A system can shape even the thinkers who argue against it.",
+      "sections": [
+        {
+          "label": "Academic philosophy",
+          "text": "The metaphysics entry provides another route into questions of being and explanation. Compare its account of the discipline with the study of Ibn Sina’s whole project.",
+          "sourceIds": ["sep-ibn-sina", "sep-arabic-islamic-metaphysics"]
+        }
+      ],
+      "sourceIds": ["sep-ibn-sina", "sep-arabic-islamic-metaphysics"],
+      "prompt": "Which part of a thinker’s system would you need to understand before assessing one conclusion?",
+      "followUp": "Why did Ibn Sina matter to later thinkers?",
+      "state": "pending_review",
+      "revision": [
+        {
+          "date": "2026-10-08",
+          "note": "Initial source-linked editorial preview; specialist review pending."
+        }
+      ]
+    },
+    {
+      "id": "epistemology",
+      "topic": "epistemology",
+      "title": "What connects logic, perception, and knowledge?",
+      "type": "Qalma Brief",
+      "overview": "The SEP surveys of language and mind distinguish questions about reasoning from questions about the faculties through which we perceive and think. Different disciplines meet in an account of knowledge.",
+      "why": "Ask both how an argument works and how its premises are known.",
+      "sections": [
+        {
+          "label": "Logic and language",
+          "text": "The survey follows discussions of valid reasoning in Arabic philosophy. A formal inference and the truth of its premises are different issues to investigate.",
+          "sourceIds": ["sep-arabic-islamic-language"]
+        },
+        {
+          "label": "Illuminationist philosophy",
+          "text": "Roxanne Marcotte describes Suhrawardi’s critique of Avicennan accounts and his approach to presential knowledge. This is another philosophical framework, not merely a change of terminology.",
+          "sourceIds": ["sep-suhrawardi"]
+        }
+      ],
+      "sourceIds": [
+        "sep-arabic-islamic-language",
+        "sep-arabic-islamic-mind",
+        "sep-suhrawardi"
+      ],
+      "prompt": "Can you give an example of knowing something without first inferring it?",
+      "followUp": "What connects logic, perception, and knowledge?",
+      "state": "pending_review",
+      "revision": [
+        {
+          "date": "2026-10-08",
+          "note": "Initial source-linked editorial preview; specialist review pending."
+        }
+      ]
+    },
+    {
+      "id": "al-andalus",
+      "topic": "al-andalus",
+      "title": "How did ideas travel through Al-Andalus?",
+      "type": "Historical Debate",
+      "overview": "Ibn Rushd provides one intellectual route into Andalusian history; Arabic-Latin translation provides another. Neither is a complete social history of Muslim Spain.",
+      "why": "Follow a text’s journey while keeping the people and place in view.",
+      "sections": [
+        {
+          "label": "Intellectual biography",
+          "text": "The Ibn Rushd entry locates a philosophical project in an Andalusian life and career.",
+          "sourceIds": ["sep-ibn-rushd"]
+        },
+        {
+          "label": "Reception history",
+          "text": "Dag Nikolaus Hasse traces the impact of Arabic philosophy in Latin scholarship. Reception is a process of reinterpretation as well as transfer.",
+          "sourceIds": ["sep-arabic-islamic-influence"]
+        }
+      ],
+      "sourceIds": ["sep-ibn-rushd", "sep-arabic-islamic-influence"],
+      "prompt": "What is lost when a place is described only as a bridge between others?",
+      "followUp": "How did ideas travel through Al-Andalus?",
+      "state": "pending_review",
+      "revision": [
+        {
+          "date": "2026-10-08",
+          "note": "Initial source-linked editorial preview; specialist review pending."
+        }
+      ]
+    },
+    {
+      "id": "abbasid-translation",
+      "topic": "abbasid-translation",
+      "title": "Were translators simply preserving Greek ideas?",
+      "type": "Qalma Brief",
+      "overview": "D’Ancona’s survey follows the stages in which Greek philosophical texts became available in Arabic. Al-Kindi’s work offers a concrete case of philosophical activity in dialogue with translators.",
+      "why": "Translation can be a form of intellectual construction.",
+      "sections": [
+        {
+          "label": "Academic translation history",
+          "text": "The survey makes chronology important: different works became available at different moments. It is misleading to imagine one fixed Greek corpus arriving all at once.",
+          "sourceIds": ["sep-arabic-islamic-greek"]
+        },
+        {
+          "label": "Al-Kindi’s philosophical project",
+          "text": "Peter Adamson describes al-Kindi working with a translation circle and developing arguments of his own.",
+          "sourceIds": ["sep-al-kindi"]
+        }
+      ],
+      "sourceIds": [
+        "sep-arabic-islamic-greek",
+        "sep-al-kindi",
+        "sep-al-farabi"
+      ],
+      "prompt": "Which choices make a translation an interpretation?",
+      "followUp": "Were translators simply preserving Greek ideas?",
+      "state": "pending_review",
+      "revision": [
+        {
+          "date": "2026-10-08",
+          "note": "Initial source-linked editorial preview; specialist review pending."
+        }
+      ]
+    },
+    {
+      "id": "waqf",
+      "topic": "waqf",
+      "title": "What can endowments reveal about women’s lives?",
+      "type": "Research Spotlight",
+      "overview": "Mary Ann Fay’s article asks readers to reconsider women’s place in the Mamluk household through waqf. The publicly available record identifies the article and its research setting; full access may require a library.",
+      "why": "Institutional documents can raise questions that narrative histories miss.",
+      "sections": [
+        {
+          "label": "Academic social history",
+          "text": "Use this article as a route into property, household, and institutional evidence. Qalma does not reproduce or claim to have assessed its paywalled full argument.",
+          "sourceIds": ["cambridge-waqf"]
+        }
+      ],
+      "sourceIds": ["cambridge-waqf", "yaqeen-women"],
+      "prompt": "How might a property record complicate an assumption about who exercised agency?",
+      "followUp": "What can endowments reveal about women’s lives?",
+      "state": "pending_review",
+      "revision": [
+        {
+          "date": "2026-10-08",
+          "note": "Initial source-linked editorial preview; specialist review pending."
+        }
+      ]
+    },
+    {
+      "id": "ottoman-law",
+      "topic": "ottoman-law",
+      "title": "Whose story is told by a narrative of legal reform?",
+      "type": "Historical Debate",
+      "overview": "Judith E. Tucker’s article investigates muftis, state power, and gendered law in late Ottoman Arab lands. The publisher’s extract questions a simple story in which reform alone awakened concern for women’s position.",
+      "why": "A reform’s stated aim and its historical effects need separate evidence.",
+      "sections": [
+        {
+          "label": "Academic legal history",
+          "text": "The article directs attention to legal actors and historical narratives. This brief is based on the public publisher extract and metadata, not the inaccessible full text.",
+          "sourceIds": ["cambridge-ottoman"]
+        }
+      ],
+      "sourceIds": ["cambridge-ottoman", "cambridge-waqf"],
+      "prompt": "Which voices would you seek alongside the text of a reform?",
+      "followUp": "Whose story is told by a narrative of legal reform?",
+      "state": "pending_review",
+      "revision": [
+        {
+          "date": "2026-10-08",
+          "note": "Initial source-linked editorial preview; specialist review pending."
+        }
+      ]
+    },
+    {
+      "id": "islam-science",
+      "topic": "islam-science",
+      "title": "Was natural philosophy the same as modern science?",
+      "type": "Qalma Brief",
+      "overview": "Jon McGinnis’s survey follows questions about nature in Arabic and Islamic philosophy. Historical investigations of motion and explanation belong to conceptual worlds that should not be flattened into modern categories.",
+      "why": "Comparison is more useful when it preserves historical differences.",
+      "sections": [
+        {
+          "label": "Academic history of natural philosophy",
+          "text": "Read the entry’s accounts of motion and nature as arguments in their own setting.",
+          "sourceIds": ["sep-arabic-islamic-natural"]
+        },
+        {
+          "label": "Philosophy of mathematics",
+          "text": "Mohammad Saleh Zarepour distinguishes questions about mathematical objects from questions about mathematical knowledge. Mathematical achievement and philosophy of mathematics are not the same subject.",
+          "sourceIds": ["sep-arabic-islamic-phil-math"]
+        }
+      ],
+      "sourceIds": [
+        "sep-arabic-islamic-natural",
+        "sep-arabic-islamic-phil-math"
+      ],
+      "prompt": "When does a modern label help explain the past, and when does it obscure it?",
+      "followUp": "Was natural philosophy the same as modern science?",
+      "state": "pending_review",
+      "revision": [
+        {
+          "date": "2026-10-08",
+          "note": "Initial source-linked editorial preview; specialist review pending."
+        }
+      ]
+    },
+    {
+      "id": "ai-ethics",
+      "topic": "ai-ethics",
+      "title": "Does fluent AI settle questions about the mind?",
+      "type": "From the Wider Discussion",
+      "overview": "Hamza Andreas Tzortzis argues that progress in AI does not by itself settle religious claims about consciousness and the soul. This is an apologetic philosophical argument, not an experimental finding or a consensus statement.",
+      "why": "A machine’s performance and an explanation of experience are different claims.",
+      "sections": [
+        {
+          "label": "Sapience Institute · Islamic apologetics",
+          "text": "The essay challenges the move from artificial intelligence to a materialist account of the person. Its assumptions about mind need to be evaluated as part of the argument.",
+          "sourceIds": ["sapience-ai"]
+        },
+        {
+          "label": "Historical philosophy of mind",
+          "text": "Alfred Ivry’s survey offers historical context for accounts of perception and intellect. It is not evidence about the capabilities of present-day AI.",
+          "sourceIds": ["sep-arabic-islamic-mind"]
+        }
+      ],
+      "sourceIds": ["sapience-ai", "sep-arabic-islamic-mind"],
+      "prompt": "What evidence would distinguish intelligent behaviour from conscious experience?",
+      "followUp": "Does fluent AI settle questions about the mind?",
+      "state": "pending_review",
+      "revision": [
+        {
+          "date": "2026-10-08",
+          "note": "Initial source-linked editorial preview; specialist review pending."
+        }
+      ]
+    },
+    {
+      "id": "environment",
+      "topic": "environment",
+      "title": "What might environmental responsibility look like in practice?",
+      "type": "Research Spotlight",
+      "overview": "Afsan Redwan develops an Islamic environmental-ethics framework with applications in a Western setting. The essay connects ethical reflection to everyday choices rather than treating nature only as a symbol.",
+      "why": "An ethical principle becomes useful when we examine its application.",
+      "sections": [
+        {
+          "label": "Contemporary Muslim environmental ethics",
+          "text": "Redwan proposes a tradition-based framework. Its particular applications are the author’s contribution and should not be presented as the only possible Islamic environmental programme.",
+          "sourceIds": ["yaqeen-environment"]
+        }
+      ],
+      "sourceIds": ["yaqeen-environment", "quran-7-31", "quran-30-41"],
+      "prompt": "Which everyday decision would change if environmental harm were made visible?",
+      "followUp": "What might environmental responsibility look like in practice?",
+      "state": "pending_review",
+      "revision": [
+        {
+          "date": "2026-10-08",
+          "note": "Initial source-linked editorial preview; specialist review pending."
+        }
+      ]
+    },
+    {
+      "id": "islamic-finance",
+      "topic": "islamic-finance",
+      "title": "Where should a question about financial ethics begin?",
+      "type": "Qalma Brief",
+      "overview": "Begin by identifying the transaction and the sources being invoked. Qalma provides a Qur’an reference and an introduction to legal purposes; this small corpus cannot determine whether a particular mortgage, investment, or contract is permissible.",
+      "why": "The details of a contract matter; a topic label is not a ruling.",
+      "sections": [
+        {
+          "label": "Primary reference and contemporary method",
+          "text": "Read Qur’an 2:275 at the source and consult the maqasid guide for a methodological introduction. A qualified adviser needs the actual circumstances of a financial question.",
+          "sourceIds": ["quran-2-275", "iiit-maqasid"]
+        }
+      ],
+      "sourceIds": ["quran-2-275", "iiit-maqasid"],
+      "prompt": "What information about a transaction would an informed assessment require?",
+      "followUp": "Where should a question about financial ethics begin?",
+      "state": "pending_review",
+      "revision": [
+        {
+          "date": "2026-10-08",
+          "note": "Initial source-linked editorial preview; specialist review pending."
+        }
+      ]
+    },
+    {
+      "id": "charity",
+      "topic": "charity",
+      "title": "How can we connect giving with careful inquiry?",
+      "type": "Qalma Brief",
+      "overview": "Read the Qur’an reference alongside questions about institutions and responsibility. An organisation’s public appeal describes its own work; it does not by itself establish effectiveness or suitability for every donor.",
+      "why": "Care and careful reading belong together.",
+      "sections": [
+        {
+          "label": "Primary reference",
+          "text": "Qur’an 2:261 is offered as a reading reference. Translation and commentary remain attributed at the linked source.",
+          "sourceIds": ["quran-2-261"]
+        },
+        {
+          "label": "Historical institutions",
+          "text": "The study of waqf opens a historical route into giving and institutional life. Historical description does not settle the choices of a present-day donor.",
+          "sourceIds": ["cambridge-waqf"]
+        }
+      ],
+      "sourceIds": ["quran-2-261", "cambridge-waqf"],
+      "prompt": "What would you want to learn about an institution before supporting it?",
+      "followUp": "How can we connect giving with careful inquiry?",
+      "state": "pending_review",
+      "revision": [
+        {
+          "date": "2026-10-08",
+          "note": "Initial source-linked editorial preview; specialist review pending."
+        }
+      ]
+    },
+    {
+      "id": "disagreement",
+      "topic": "disagreement",
+      "title": "How can a disagreement become a shared inquiry?",
+      "type": "Qalma Brief",
+      "overview": "Name the claim, distinguish a source from its interpretation, and make room for correction. These are Qalma’s editorial practices. Qur’an references on social conduct are provided for further reading, without inventing a quotation.",
+      "why": "Critique an argument without targeting the person.",
+      "sections": [
+        {
+          "label": "Qalma reading practice",
+          "text": "An institution’s account of its own approach helps locate its perspective. Expertise should be identifiable without being treated as infallibility.",
+          "sourceIds": ["sg-approach"]
+        },
+        {
+          "label": "Primary references for reflection",
+          "text": "Read the linked verses with attributed translation and tafsir. A source reference is the beginning of interpretation, not a licence for harassment or targeted takfir.",
+          "sourceIds": ["quran-49-11", "quran-49-12"]
+        }
+      ],
+      "sourceIds": ["quran-49-11", "quran-49-12", "sg-approach"],
+      "prompt": "What would make you revise an interpretation while preserving a respectful conversation?",
+      "followUp": "How can a disagreement become a shared inquiry?",
+      "state": "pending_review",
+      "revision": [
+        {
+          "date": "2026-10-08",
+          "note": "Initial source-linked editorial preview; specialist review pending."
+        }
+      ]
+    },
+    {
+      "id": "prophethood",
+      "topic": "prophethood",
+      "title": "How do philosophers discuss prophecy?",
+      "type": "Qalma Brief",
+      "overview": "The philosophy-of-religion survey examines prophecy alongside knowledge and the relation between reason and scripture. Different accounts of human understanding lead to different explanatory projects.",
+      "why": "Ask what a theory is explaining before comparing its conclusions.",
+      "sections": [
+        {
+          "label": "Academic philosophy of religion",
+          "text": "The survey locates prophecy in broader philosophical systems. This historical account is not a substitute for a tradition’s own statement of belief.",
+          "sourceIds": ["sep-arabic-islamic-religion"]
+        }
+      ],
+      "sourceIds": ["sep-arabic-islamic-religion", "quran-16-44"],
+      "prompt": "What kinds of knowledge does the author think reason can establish?",
+      "followUp": "How do philosophers discuss prophecy?",
+      "state": "pending_review",
+      "revision": [
+        {
+          "date": "2026-10-08",
+          "note": "Initial source-linked editorial preview; specialist review pending."
+        }
+      ]
+    },
+    {
+      "id": "wider-qadr",
+      "topic": "free-will-qadr",
+      "title": "If God knows my choice, is it still a choice?",
+      "type": "From the Wider Discussion",
+      "overview": "A linked public question asks how free will and predestination can be reconciled. It is one example of a question people raise, not a representative survey or a source of religious authority.",
+      "why": "Separate the question a reader brings from the evidence used to answer it.",
+      "sections": [
+        {
+          "label": "External question · Reddit",
+          "text": "The thread frames the tension between foreknowledge and freedom. No usernames, comments, or engagement counts are reproduced here. Use the academic reading alongside it to distinguish knowledge, agency, and responsibility.",
+          "sourceIds": ["external-qadr", "sep-arabic-islamic-causation"]
+        }
+      ],
+      "sourceIds": ["external-qadr", "sep-arabic-islamic-causation"],
+      "prompt": "Does knowing an action cause it? Which source helps distinguish the two?",
+      "followUp": "How do approaches to free will differ?",
+      "state": "pending_review",
+      "revision": [
+        {
+          "date": "2026-10-08",
+          "note": "Initial external-question map; not a claim about consensus or prevalence."
+        }
+      ]
+    }
+  ],
+  "authors": [
+    {
+      "id": "kara-richardson",
+      "name": "Kara Richardson",
+      "sourceIds": ["sep-arabic-islamic-causation"]
+    },
+    {
+      "id": "jon-mcginnis",
+      "name": "Jon McGinnis",
+      "sourceIds": ["sep-arabic-islamic-religion", "sep-arabic-islamic-natural"]
+    },
+    {
+      "id": "rahim-acar",
+      "name": "Rahim Acar",
+      "sourceIds": ["sep-arabic-islamic-religion"]
+    },
+    {
+      "id": "frank-griffel",
+      "name": "Frank Griffel",
+      "sourceIds": ["sep-al-ghazali"]
+    },
+    {
+      "id": "fouad-ben-ahmed",
+      "name": "Fouad Ben Ahmed",
+      "sourceIds": ["sep-ibn-rushd"]
+    },
+    {
+      "id": "robert-pasnau",
+      "name": "Robert Pasnau",
+      "sourceIds": ["sep-ibn-rushd"]
+    },
+    {
+      "id": "dimitri-gutas",
+      "name": "Dimitri Gutas",
+      "sourceIds": ["sep-ibn-sina"]
+    },
+    {
+      "id": "cristina-d-ancona",
+      "name": "Cristina D’Ancona",
+      "sourceIds": ["sep-arabic-islamic-greek"]
+    },
+    {
+      "id": "dag-nikolaus-hasse",
+      "name": "Dag Nikolaus Hasse",
+      "sourceIds": ["sep-arabic-islamic-influence"]
+    },
+    {
+      "id": "amos-bertolacci",
+      "name": "Amos Bertolacci",
+      "sourceIds": ["sep-arabic-islamic-metaphysics"]
+    },
+    {
+      "id": "tony-street",
+      "name": "Tony Street",
+      "sourceIds": ["sep-arabic-islamic-language"]
+    },
+    {
+      "id": "nadja-germann",
+      "name": "Nadja Germann",
+      "sourceIds": ["sep-arabic-islamic-language"]
+    },
+    {
+      "id": "alfred-ivry",
+      "name": "Alfred Ivry",
+      "sourceIds": ["sep-arabic-islamic-mind"]
+    },
+    {
+      "id": "therese-anne-druart",
+      "name": "Therese-Anne Druart",
+      "sourceIds": ["sep-al-farabi"]
+    },
+    {
+      "id": "peter-adamson",
+      "name": "Peter Adamson",
+      "sourceIds": ["sep-al-kindi"]
+    },
+    {
+      "id": "jon-hoover",
+      "name": "Jon Hoover",
+      "sourceIds": ["sep-ibn-taymiyya"]
+    },
+    {
+      "id": "sajjad-rizvi",
+      "name": "Sajjad Rizvi",
+      "sourceIds": ["sep-mulla-sadra"]
+    },
+    {
+      "id": "roxanne-marcotte",
+      "name": "Roxanne Marcotte",
+      "sourceIds": ["sep-suhrawardi"]
+    },
+    {
+      "id": "mohammad-saleh-zarepour",
+      "name": "Mohammad Saleh Zarepour",
+      "sourceIds": ["sep-arabic-islamic-phil-math"]
+    },
+    {
+      "id": "jude-elziq",
+      "name": "Jude Elziq",
+      "sourceIds": ["yaqeen-women"]
+    },
+    {
+      "id": "muntasir-zaman",
+      "name": "Muntasir Zaman",
+      "sourceIds": ["yaqeen-hadith"]
+    },
+    {
+      "id": "afsan-redwan",
+      "name": "Afsan Redwan",
+      "sourceIds": ["yaqeen-environment"]
+    },
+    {
+      "id": "yousef-wahb",
+      "name": "Yousef Wahb",
+      "sourceIds": ["yaqeen-quran"]
+    },
+    {
+      "id": "abdul-rahim-reasat",
+      "name": "Abdul-Rahim Reasat",
+      "sourceIds": ["sg-causes"]
+    },
+    {
+      "id": "seekersguidance-answers-service",
+      "name": "SeekersGuidance Answers Service",
+      "sourceIds": ["sg-madhhab"]
+    },
+    {
+      "id": "jamir-meah",
+      "name": "Jamir Meah",
+      "sourceIds": ["sg-grading"]
+    },
+    {
+      "id": "faraz-rabbani",
+      "name": "Faraz Rabbani",
+      "sourceIds": ["sg-approach"]
+    },
+    {
+      "id": "ilyas-patel",
+      "name": "Ilyas Patel",
+      "sourceIds": ["sg-knowledge"]
+    },
+    {
+      "id": "hamza-andreas-tzortzis",
+      "name": "Hamza Andreas Tzortzis",
+      "sourceIds": ["sapience-ai"]
+    },
+    {
+      "id": "mary-ann-fay",
+      "name": "Mary Ann Fay",
+      "sourceIds": ["cambridge-waqf"]
+    },
+    {
+      "id": "judith-e-tucker",
+      "name": "Judith E. Tucker",
+      "sourceIds": ["cambridge-ottoman"]
+    },
+    {
+      "id": "jasser-auda",
+      "name": "Jasser Auda",
+      "sourceIds": ["iiit-maqasid"]
+    }
+  ],
+  "paths": [
+    {
+      "id": "philosophy",
+      "title": "An introduction to Islamic philosophy",
+      "description": "Start with a method, then compare three intellectual projects.",
+      "topics": ["islamic-philosophy", "ibn-sina", "al-ghazali", "ibn-rushd"],
+      "items": [
+        {
+          "label": "Reason & revelation",
+          "href": "/explore/islamic-philosophy",
+          "kind": "Topic"
+        },
+        {
+          "label": "Ibn Sina",
+          "href": "/explore/ibn-sina",
+          "kind": "Topic"
+        },
+        {
+          "label": "Al-Ghazali",
+          "href": "/explore/al-ghazali",
+          "kind": "Topic"
+        },
+        {
+          "label": "Ibn Rushd",
+          "href": "/explore/ibn-rushd",
+          "kind": "Topic"
+        }
+      ]
+    },
+    {
+      "id": "qadr",
+      "title": "Agency, decree, responsibility",
+      "description": "Read several approaches without reducing them to two camps.",
+      "topics": ["free-will-qadr", "ashari", "maturidi", "mutazila", "athari"],
+      "items": [
+        {
+          "label": "Free Will & Qadr",
+          "href": "/explore/free-will-qadr",
+          "kind": "Topic"
+        },
+        {
+          "label": "Ash’ari approaches",
+          "href": "/explore/ashari",
+          "kind": "Topic"
+        },
+        {
+          "label": "Maturidi approaches",
+          "href": "/explore/maturidi",
+          "kind": "Topic"
+        },
+        {
+          "label": "Mu’tazili approaches",
+          "href": "/explore/mutazila",
+          "kind": "Topic"
+        },
+        {
+          "label": "Traditionalist theology",
+          "href": "/explore/athari",
+          "kind": "Topic"
+        }
+      ]
+    },
+    {
+      "id": "verses",
+      "title": "Reading the Qur’an with context",
+      "description": "References, interpretation, and historical setting.",
+      "topics": ["tafsir", "quran-translations", "meccan-medinan"],
+      "items": [
+        {
+          "label": "Reading with tafsir",
+          "href": "/explore/tafsir",
+          "kind": "Topic"
+        },
+        {
+          "label": "Translation & interpretation",
+          "href": "/explore/quran-translations",
+          "kind": "Topic"
+        },
+        {
+          "label": "Revelation in context",
+          "href": "/explore/meccan-medinan",
+          "kind": "Topic"
+        }
+      ]
+    },
+    {
+      "id": "hadith",
+      "title": "How reports and books travel",
+      "description": "Transmission, evaluation, and the people who taught.",
+      "topics": ["hadith-preservation", "hadith-grading", "women-in-islam"],
+      "items": [
+        {
+          "label": "Hadith transmission",
+          "href": "/explore/hadith-preservation",
+          "kind": "Topic"
+        },
+        {
+          "label": "Understanding hadith grades",
+          "href": "/explore/hadith-grading",
+          "kind": "Topic"
+        },
+        {
+          "label": "Women in scholarship",
+          "href": "/explore/women-in-islam",
+          "kind": "Topic"
+        }
+      ]
+    },
+    {
+      "id": "women",
+      "title": "Women, knowledge, institutions",
+      "description": "Read biography alongside institutional and legal history.",
+      "topics": ["women-in-islam", "waqf", "ottoman-law"],
+      "items": [
+        {
+          "label": "Women in scholarship",
+          "href": "/explore/women-in-islam",
+          "kind": "Topic"
+        },
+        {
+          "label": "Waqf & institutions",
+          "href": "/explore/waqf",
+          "kind": "Topic"
+        },
+        {
+          "label": "Ottoman legal change",
+          "href": "/explore/ottoman-law",
+          "kind": "Topic"
+        }
+      ]
+    },
+    {
+      "id": "andalus",
+      "title": "Ideas across languages",
+      "description": "Follow a work beyond the place it was written.",
+      "topics": ["al-andalus", "ibn-rushd", "abbasid-translation"],
+      "items": [
+        {
+          "label": "Al-Andalus",
+          "href": "/explore/al-andalus",
+          "kind": "Topic"
+        },
+        {
+          "label": "Ibn Rushd",
+          "href": "/explore/ibn-rushd",
+          "kind": "Topic"
+        },
+        {
+          "label": "The translation movement",
+          "href": "/explore/abbasid-translation",
+          "kind": "Topic"
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "title": "Nature, mathematics, explanation",
+      "description": "Separate a historical question from a modern analogy.",
+      "topics": ["islam-science", "epistemology", "ibn-sina"],
+      "items": [
+        {
+          "label": "Science & natural philosophy",
+          "href": "/explore/islam-science",
+          "kind": "Topic"
+        },
+        {
+          "label": "How do we know?",
+          "href": "/explore/epistemology",
+          "kind": "Topic"
+        },
+        {
+          "label": "Ibn Sina",
+          "href": "/explore/ibn-sina",
+          "kind": "Topic"
+        }
+      ]
+    },
+    {
+      "id": "law",
+      "title": "Ways of reasoning about law",
+      "description": "Schools, purposes, and the limits of general advice.",
+      "topics": ["madhhab", "maqasid", "islamic-finance"],
+      "items": [
+        {
+          "label": "Schools of law",
+          "href": "/explore/madhhab",
+          "kind": "Topic"
+        },
+        {
+          "label": "Purposes of law",
+          "href": "/explore/maqasid",
+          "kind": "Topic"
+        },
+        {
+          "label": "Financial ethics",
+          "href": "/explore/islamic-finance",
+          "kind": "Topic"
+        }
+      ]
+    },
+    {
+      "id": "today",
+      "title": "Questions for the present",
+      "description": "Technology and responsibility through labelled perspectives.",
+      "topics": ["ai-ethics", "environment", "disagreement"],
+      "items": [
+        {
+          "label": "Islam & artificial intelligence",
+          "href": "/explore/ai-ethics",
+          "kind": "Topic"
+        },
+        {
+          "label": "Environment & responsibility",
+          "href": "/explore/environment",
+          "kind": "Topic"
+        },
+        {
+          "label": "The ethics of disagreement",
+          "href": "/explore/disagreement",
+          "kind": "Topic"
+        }
+      ]
+    },
+    {
+      "id": "care",
+      "title": "From understanding to care",
+      "description": "Reflect on giving, institutions, and everyday responsibility.",
+      "topics": ["charity", "waqf", "environment"],
+      "items": [
+        {
+          "label": "Giving & the common good",
+          "href": "/explore/charity",
+          "kind": "Topic"
+        },
+        {
+          "label": "Waqf & institutions",
+          "href": "/explore/waqf",
+          "kind": "Topic"
+        },
+        {
+          "label": "Environment & responsibility",
+          "href": "/explore/environment",
+          "kind": "Topic"
+        }
+      ]
+    },
+    {
+      "id": "theology",
+      "title": "Reason, belief, and explanation",
+      "description": "Different questions need different forms of argument.",
+      "topics": ["divine-attributes", "problem-of-evil", "prophethood"],
+      "items": [
+        {
+          "label": "Divine attributes",
+          "href": "/explore/divine-attributes",
+          "kind": "Topic"
+        },
+        {
+          "label": "Suffering & divine wisdom",
+          "href": "/explore/problem-of-evil",
+          "kind": "Topic"
+        },
+        {
+          "label": "Prophethood",
+          "href": "/explore/prophethood",
+          "kind": "Topic"
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "title": "Beyond rise and decline",
+      "description": "Test a historical narrative against named works.",
+      "topics": ["islamic-golden-age", "abbasid-translation", "al-ghazali"],
+      "items": [
+        {
+          "label": "Cultures of knowledge",
+          "href": "/explore/islamic-golden-age",
+          "kind": "Topic"
+        },
+        {
+          "label": "The translation movement",
+          "href": "/explore/abbasid-translation",
+          "kind": "Topic"
+        },
+        {
+          "label": "Al-Ghazali",
+          "href": "/explore/al-ghazali",
+          "kind": "Topic"
+        }
+      ]
+    }
+  ]
+}

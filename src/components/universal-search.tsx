@@ -17,16 +17,17 @@ export function UniversalSearch({ initial = "" }: { initial?: string }) {
           type="search"
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Try qadr, Al-Andalus, or Mariam…"
+          placeholder="Try qadr, Al-Andalus, or Kara Richardson…"
         />
       </label>
       <p className="demo-note">
-        Seeded preview index · Sources are labelled separately from community
-        writing. Scripture results are references, never generated text.
+        Curated source index · Topics, questions, sources, authors, reading
+        paths, and briefs. Scripture results are references, never generated
+        text.
       </p>
       {!q.trim() ? (
         <div className="search-suggestions">
-          {["qadr", "women", "Al-Andalus", "Mariam"].map((t) => (
+          {["qadr", "women", "Al-Andalus", "Kara Richardson"].map((t) => (
             <button
               className="button secondary small"
               onClick={() => setQ(t)}

@@ -3,20 +3,22 @@ export const metadata = { title: "Ask Qalma" };
 export default async function Ask({
   searchParams,
 }: {
-  searchParams: Promise<{ demo?: string }>;
+  searchParams: Promise<{ q?: string; demo?: string }>;
 }) {
-  const { demo } = await searchParams;
+  const { q, demo } = await searchParams;
   return (
     <>
       <div className="page-heading">
         <span className="eyebrow">ASK QALMA</span>
         <h1>Start with your question.</h1>
         <p>
-          Explore an answer, compare perspectives, and see where the sources
-          lead.
+          Retrieve a reading map, compare perspectives, and inspect the
+          evidence.
         </p>
       </div>
-      <AskDemo open={demo === "free-will"} />
+      <AskDemo
+        initial={q ?? (demo === "free-will" ? "Free will and qadr" : "")}
+      />
     </>
   );
 }

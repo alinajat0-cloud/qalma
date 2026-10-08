@@ -1,44 +1,64 @@
 import { describe, it, expect } from "vitest";
 import {
-  people,
-  posts,
-  collections,
-  causes,
-  charityUrl,
-} from "../src/lib/demo";
-import { topics } from "../src/lib/catalog";
-describe("Read-only community content integrity", () => {
-  it("resolves every author, related topic, story and collection destination", () => {
-    for (const post of posts) {
-      expect(people.some((p) => p.id === post.author)).toBe(true);
-      expect(topics.some((t) => t.slug === post.topic)).toBe(true);
-      if (post.cause)
-        expect(causes.some((c) => c.id === post.cause)).toBe(true);
+  sources,
+  topics,
+  briefs,
+  readingPaths,
+  authors,
+  getSources,
+  visibleBriefs,
+} from "../src/lib/content/corpus";
+import { sourceSchema } from "../src/lib/content/types";
+import { validateCitations } from "../src/lib/content/summarize";
+import { searchIndex } from "../src/lib/discovery";
+describe("Curated corpus integrity", () => {
+  it("has breadth without inventing users, scripture text, or social metrics", () => {
+    expect(topics.length).toBeGreaterThanOrEqual(25);
+    expect(sources.length).toBeGreaterThanOrEqual(40);
+    expect(readingPaths.length).toBeGreaterThanOrEqual(10);
+    for (const s of sources) {
+      expect(sourceSchema.safeParse(s).success).toBe(true);
+      expect(s).not.toHaveProperty("text");
+      expect(s).not.toHaveProperty("likes");
+      expect(s).not.toHaveProperty("followers");
     }
-    for (const c of collections) {
-      expect(people.some((p) => p.id === c.author)).toBe(true);
-      for (const item of c.items) {
-        if (item.href.startsWith("/community/"))
-          expect(posts.some((p) => item.href.endsWith(p.id))).toBe(true);
-        if (item.href.startsWith("/explore/"))
-          expect(topics.some((t) => item.href.endsWith(t.slug))).toBe(true);
-      }
+    for (const b of briefs) {
+      expect(b).not.toHaveProperty("replies");
+      expect(b).not.toHaveProperty("author");
+      expect(b.state).toBe("pending_review");
     }
-    for (const cause of causes)
-      expect(
-        posts.some((p) => p.id === cause.story && p.type === "story"),
-      ).toBe(true);
   });
-  it("uses unique route identifiers and only safe collection links", () => {
-    for (const records of [people, posts, collections, causes])
-      expect(new Set(records.map((r) => r.id)).size).toBe(records.length);
-    for (const c of collections)
-      for (const item of c.items)
-        expect(
-          item.href.startsWith("/") || item.href.startsWith("https://"),
-        ).toBe(true);
-    expect(new URL(charityUrl).origin).toBe(
-      "https://www.islamic-relief.org.uk",
-    );
+  it("resolves every topic, section citation, author and path without dangling routes", () => {
+    for (const b of briefs) {
+      expect(topics.some((t) => t.slug === b.topic)).toBe(true);
+      expect(() =>
+        validateCitations(b.sections, getSources(b.sourceIds)),
+      ).not.toThrow();
+    }
+    for (const t of topics) {
+      expect(() => getSources(t.sourceIds)).not.toThrow();
+      expect(briefs.some((b) => b.topic === t.slug)).toBe(true);
+    }
+    for (const p of readingPaths)
+      for (const slug of p.topics)
+        expect(topics.some((t) => t.slug === slug)).toBe(true);
+    for (const a of authors) {
+      expect(a.sourceIds.length).toBeGreaterThan(0);
+      for (const s of getSources(a.sourceIds))
+        expect(s.author).toContain(a.name);
+    }
+    for (const list of [sources, briefs, readingPaths, authors, searchIndex])
+      expect(new Set(list.map((r) => r.id)).size).toBe(list.length);
+  });
+  it("does not promote preview drafts to production publication", () => {
+    expect(visibleBriefs(false)).toEqual([]);
+    expect(visibleBriefs(true)).toHaveLength(briefs.length);
+  });
+  it("labels perspectives and gives free will more than two positions", () => {
+    const b = briefs.find((b) => b.id === "free-will-qadr")!;
+    for (const name of ["Mu’tazili", "Ash’ari", "Maturidi", "Athari"])
+      expect(b.sections.some((s) => s.label.includes(name))).toBe(true);
+    for (const s of sources)
+      expect(s.perspective_label.length).toBeGreaterThan(5);
   });
 });

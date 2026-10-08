@@ -1,21 +1,21 @@
-import { collections } from "@/lib/demo";
-import { CollectionCard } from "@/components/community-ui";
-import { DemoNote } from "@/components/demo-actions";
-export const metadata = { title: "Public collections" };
+import Link from "next/link";
+import { readingPaths } from "@/lib/content/corpus";
+import { CollectionCard } from "@/components/editorial-ui";
+export const metadata = { title: "Reading paths" };
 export default function Collections() {
   return (
     <>
       <div className="page-heading">
-        <span className="eyebrow">COLLECTED BY READERS</span>
+        <span className="eyebrow">QALMA READING PATHS</span>
         <h1>Follow a thread of thought.</h1>
-        <p>
-          Topics, essays, sources and stories, brought together with a point of
-          view.
-        </p>
+        <p>Start with a question, then read across sources and perspectives.</p>
       </div>
-      <DemoNote />
+      <Link className="collection-item" href="/collections/understand">
+        <span className="eyebrow">YOUR PRIVATE COLLECTION</span>
+        <h2>Things I want to understand →</h2>
+      </Link>
       <div className="collection-grid">
-        {collections.map((c) => (
+        {readingPaths.map((c) => (
           <CollectionCard key={c.id} collection={c} />
         ))}
       </div>

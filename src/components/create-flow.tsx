@@ -1,15 +1,25 @@
 "use client";
 import { useRef, useState, useId } from "react";
 import { isSafeSource, needsSource } from "@/lib/discovery";
-export function CreateFlow({ compact = false }: { compact?: boolean }) {
+export function CreateFlow({
+  compact = false,
+  initialTitle = "",
+  initialSource = "",
+  discussion = false,
+}: {
+  compact?: boolean;
+  initialTitle?: string;
+  initialSource?: string;
+  discussion?: boolean;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
-  const [kind, setKind] = useState("");
-  const [title, setTitle] = useState("");
+  const [kind, setKind] = useState(discussion ? "Start discussion" : "");
+  const [title, setTitle] = useState(initialTitle);
   const [body, setBody] = useState("");
   const [classification, setClassification] = useState("reflection");
-  const [source, setSource] = useState("");
-  const [replies, setReplies] = useState("People I follow");
+  const [source, setSource] = useState(initialSource);
+  const [replies, setReplies] = useState("Replies closed");
   const [preview, setPreview] = useState(false);
   const [error, setError] = useState("");
   const claim = needsSource(classification, body);
@@ -19,7 +29,7 @@ export function CreateFlow({ compact = false }: { compact?: boolean }) {
         className={`button primary create-trigger ${compact ? "create-compact" : ""}`}
         onClick={() => dialog.current?.showModal()}
       >
-        + Create
+        {discussion ? "Start discussion" : "+ Create"}
       </button>
       <dialog
         ref={dialog}

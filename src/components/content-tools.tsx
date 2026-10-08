@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState, useId } from "react";
-import { collections } from "@/lib/demo";
+import { privateCollection } from "@/lib/content/corpus";
+const collections = [privateCollection];
 import { setDemoValue, useDemoValue } from "./demo-actions";
 export function CollectionPicker({ item }: { item: string }) {
   const [selected, setSelected] = useState(collections[0].id);
@@ -9,7 +10,7 @@ export function CollectionPicker({ item }: { item: string }) {
     <details className="inline-tools">
       <summary>Add to collection</summary>
       <label>
-        Choose a demo collection
+        Choose your private collection
         <select
           value={selected}
           onChange={(e) => {

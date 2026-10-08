@@ -6,7 +6,7 @@ export default async function Learn({
 }: {
   searchParams: Promise<{ view?: string }>;
 }) {
-  const { view } = await searchParams;
+  await searchParams;
   return (
     <>
       <div className="page-heading">
@@ -15,9 +15,7 @@ export default async function Learn({
         <p>Keep building understanding, one thoughtful session at a time.</p>
       </div>
       <DemoNote />
-      <LearnDemo
-        initial={view === "review" || view === "lesson" ? view : "dashboard"}
-      />
+      <LearnDemo />
     </>
   );
 }

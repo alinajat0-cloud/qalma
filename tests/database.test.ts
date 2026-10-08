@@ -25,6 +25,12 @@ beforeAll(async () => {
     readFileSync("supabase/migrations/202610050001_foundation.sql", "utf8"),
   );
   await db.exec(
+    readFileSync(
+      "supabase/migrations/202610080001_content_editorial.sql",
+      "utf8",
+    ),
+  );
+  await db.exec(
     `insert into auth.users(id,raw_user_meta_data) values ('${alice}','{"display_name":"Alice"}'),('${bob}','{"display_name":"Bob","role":"admin"}');`,
   );
 });
@@ -151,5 +157,96 @@ describe("Real PostgreSQL migration and row-level security", () => {
         `insert into public.posts(author_id,type,title,body,status) values('${alice}','discussion','A question','A thoughtful question for discussion','approved')`,
       ),
     ).rejects.toThrow();
+  });
+});
+
+describe("Editorial database publication boundary", () => {
+  it("requires a privileged human review and hides all drafts from readers", async () => {
+    await db.exec(
+      `insert into public.content_sources(id,source_type,author,institution,title,url,perspective_label,authority_level,provenance,state) values ('test-source','ACADEMIC_SCHOLARSHIP','Author','Publisher','Title','https://example.org/source','Academic history',3,'{}','pending_review');`,
+    );
+    expect(
+      (await asUser(alice, "select * from public.content_sources")).rows,
+    ).toEqual([]);
+    await expect(
+      asUser(
+        alice,
+        "insert into public.content_sources(id,source_type,author,institution,title,url,perspective_label,authority_level,provenance) values ('bad','PRIMARY','x','x','x','https://example.org/bad','x',1,'{}')",
+      ),
+    ).rejects.toThrow();
+    // Human editor role is assigned by a trusted migration role, never signup metadata.
+    await db.exec(
+      `update public.user_roles set role='moderator' where user_id='${alice}'`,
+    );
+    await expect(
+      asUser(
+        alice,
+        "update public.content_sources set state='published' where id='test-source'",
+      ),
+    ).rejects.toThrow(/transition/);
+    await asUser(
+      alice,
+      "update public.content_sources set state='approved' where id='test-source'",
+    );
+    await asUser(
+      alice,
+      "update public.content_sources set state='published' where id='test-source'",
+    );
+    expect(
+      (await asUser(bob, "select id from public.content_sources")).rows,
+    ).toEqual([{ id: "test-source" }]);
+    await expect(
+      asUser(
+        alice,
+        "update public.content_sources set title='Changed without review' where id='test-source'",
+      ),
+    ).rejects.toThrow(/renewed review/);
+  });
+  it("requires existing published citations and protects the revision log", async () => {
+    await asUser(
+      alice,
+      `insert into public.content_editorials(id,topic_slug,title,content_type,overview,sections,discussion_prompt,state) values ('test-brief','qadr','Title','Qalma Brief','Overview','[]','Question','pending_review')`,
+    );
+    await expect(
+      asUser(
+        alice,
+        "insert into public.content_citations values ('test-brief','missing')",
+      ),
+    ).rejects.toThrow();
+    await asUser(
+      alice,
+      "insert into public.content_citations values ('test-brief','test-source')",
+    );
+    await asUser(
+      alice,
+      "update public.content_editorials set state='approved' where id='test-brief'",
+    );
+    await asUser(
+      alice,
+      "update public.content_editorials set state='published' where id='test-brief'",
+    );
+    expect(
+      (await asUser(bob, "select id from public.content_editorials")).rows,
+    ).toEqual([{ id: "test-brief" }]);
+    await expect(
+      asUser(
+        alice,
+        "delete from public.content_citations where editorial_id='test-brief'",
+      ),
+    ).rejects.toThrow(/draft/);
+    await expect(
+      asUser(alice, "delete from public.content_review_events"),
+    ).rejects.toThrow();
+    // Withdrawing a source also hides dependent articles from readers.
+    await asUser(
+      alice,
+      "update public.content_sources set state='draft' where id='test-source'",
+    );
+    expect(
+      (await asUser(bob, "select id from public.content_editorials")).rows,
+    ).toEqual([]);
+    expect(
+      (await asUser(bob, "select * from public.content_review_events")).rows,
+    ).toEqual([]);
   });
 });

@@ -18,7 +18,7 @@ export function TopicBrowser() {
     <>
       <label className="search-field">
         <Search size={19} />
-        <span className="sr-only">Search preview topics</span>
+        <span className="sr-only">Filter topics</span>
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
@@ -37,7 +37,7 @@ export function TopicBrowser() {
         ))}
       </div>
       <p className="muted results-count" aria-live="polite">
-        {results.length} preview {results.length === 1 ? "topic" : "topics"}
+        {results.length} curated {results.length === 1 ? "topic" : "topics"}
       </p>
       <div className="topic-grid">
         {results.map((t) => (
@@ -50,13 +50,7 @@ export function TopicBrowser() {
             <h3>{t.title}</h3>
             <p>{t.description}</p>
             <div className="topic-bottom">
-              <span>
-                {t.category === "History"
-                  ? "From Sara’s collection"
-                  : t.category === "Theology"
-                    ? "Discussed by Yusuf"
-                    : "Explore topic"}
-              </span>
+              <span>Explore sources & perspectives</span>
               <ArrowUpRight size={17} />
             </div>
           </Link>

@@ -47,7 +47,22 @@ export default function RootLayout({
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        {children}
+        {process.env.VERCEL_ENV === "production" ? (
+          <main
+            id="main"
+            className="reading-column"
+            style={{ padding: "80px 24px" }}
+          >
+            <h1>Qalma’s editorial preview is not published here.</h1>
+            <p>
+              This build contains material awaiting human review. Use the
+              designated preview deployment for review; production publication
+              is disabled.
+            </p>
+          </main>
+        ) : (
+          children
+        )}
       </body>
     </html>
   );

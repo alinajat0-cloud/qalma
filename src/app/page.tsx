@@ -1,7 +1,7 @@
 export const dynamic = "force-dynamic";
 import Link from "next/link";
-import { posts, collections } from "@/lib/demo";
-import { PostCard, CollectionCard, Byline } from "@/components/community-ui";
+import { briefs, readingPaths } from "@/lib/content/corpus";
+import { EditorialCard, CollectionCard } from "@/components/editorial-ui";
 import { Brand } from "@/components/brand";
 import { BookOpen, Feather, Layers, Check, ArrowUpRight } from "lucide-react";
 import { getViewer } from "@/lib/auth/session";
@@ -112,26 +112,21 @@ export default async function Landing() {
           </span>
         </section>
         <section className="landing-community">
-          <span className="eyebrow">THE PEOPLE MAKE THE DIFFERENCE</span>
+          <span className="eyebrow">FOLLOW THE SOURCES</span>
           <h2>Knowledge is better shared.</h2>
           <p>
-            Learn from sources, writers and conversations across the Qalma
-            community.
+            Read real scholarship, compare perspectives, and bring a question of
+            your own.
           </p>
           <p className="demo-note">
-            A glimpse of the community · Fictional readers and sample writing
+            Source-linked editorial preview · Specialist review pending
           </p>
-          <div className="landing-people">
-            <Byline id="mariam" />
-            <Byline id="yusuf" />
-            <Byline id="sara" />
-          </div>
           <div className="editorial-columns">
             <div>
-              <PostCard post={posts[0]} />
-              <PostCard post={posts[1]} />
+              <EditorialCard brief={briefs[0]} />
+              <EditorialCard brief={briefs[1]} />
             </div>
-            <CollectionCard collection={collections[2]} />
+            <CollectionCard collection={readingPaths[2]} />
           </div>
           <Link href="/community" className="button secondary">
             Explore the community →
@@ -153,8 +148,8 @@ export default async function Landing() {
             <em>Built one layer at a time.</em>
           </h2>
           <p>
-            Meet the demo community, explore connected topics, and try a little
-            learning.
+            Explore connected topics, inspect credible sources, and keep
+            something worth returning to.
           </p>
           <Link href="/home" className="button secondary">
             Explore Qalma

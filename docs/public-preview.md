@@ -7,7 +7,7 @@ Deploy the current Qalma foundation as a Vercel **preview**, with no database or
 No user-supplied environment variables or secrets are required for the read-only preview.
 
 - Leave `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` **both unset**. This enables the existing read-only preview. Partial configuration is rejected.
-- Leave `OPENAI_API_KEY`, `POSTHOG_KEY`, `POSTHOG_HOST` unset. AI uses its existing mock provider, and analytics sends no events.
+- Leave `OPENAI_API_KEY`, `POSTHOG_KEY`, `POSTHOG_HOST` unset. Ask uses browser-side corpus retrieval, the provider abstraction retains its mock, and analytics sends no events.
 - Leave `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED` unset (Google login stays disabled).
 - `NEXT_PUBLIC_SITE_URL` is optional. When absent, the app uses Vercel's automatically supplied `VERCEL_URL` to build HTTPS metadata URLs. Locally, it falls back to `http://localhost:3000`.
 - Payments are not enabled. No production migration or seed command is part of the build.
@@ -45,16 +45,8 @@ The repository should be named `qalma`. Prefer a private source repository unles
 
 ## Review scope
 
-The community design preview includes fictional profiles, sample writing and stories, public collections, browser-local saves/follows, a curated Ask demonstration, learning recall interactions and an outbound giving directory. Live AI, real accounts, community publishing, server-side persistence and payment processing remain disabled. See `community-preview.md` for the scope and verification.
+The fourth iteration contains source-backed editorial readings and connected research. No fictional users or engagement remain. See [fourth-iteration scope, limits and checks](fourth-iteration.md). All summaries are specialist-review-pending; publication is not automatic. Local-only saves, follows, notes and learning progress work without credentials. Discussion drafts are not published.
 
-The existing development-only ESLint dependency advisory is documented in `docs/verification.md`; no forced downgrade is part of deployment preparation.
+The production-target guard requires this build to be deployed with `--target=preview`. No database migration or payment activation is performed. The original foundation authentication and security tests remain in place.
 
-## Local preparation results (6 October 2026)
-
-- Installed dependencies are complete (`npm ls --depth=0`); no application dependency reinstall was necessary.
-- Lint and route-aware TypeScript checks pass; all 35 tests pass.
-- Production build succeeds locally.
-- No local `.env` files exist apart from the empty/example template. Ignore rules exclude environment files, deployment state, private key files, build output, and local review captures.
-- A source/lockfile scan found no credential tokens. The one credential-URL match is an intentional invalid-configuration test fixture (`example.com`), not a credential.
-- Local screenshots were archived outside the repository; official brand source files remain intact.
-- No payments, database migrations, account provisioning, or product feature changes were performed.
+The five existing high-severity development-only ESLint dependency advisories remain documented in `verification.md`; no forced downgrade is part of this content iteration.

@@ -13,8 +13,8 @@ export default async function Community({
         <span className="eyebrow">THE QALMA COMMUNITY</span>
         <h1>Knowledge is better shared.</h1>
         <p>
-          People to learn from. Questions to think about. Stories that stay with
-          you.
+          Real writing from the wider world, and thoughtful questions for the
+          conversations to come.
         </p>
       </div>
       <DemoNote />

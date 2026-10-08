@@ -3606,3 +3606,333 @@ progress::-moz-progress-bar {
 .composer-dialog {
   margin: auto;
 }
+
+/* Fourth iteration: provenance and reading, within the locked Qalma palette. */
+.editorial-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--text-muted);
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+.editorial-kicker .post-type {
+  margin: 0;
+  color: #c9a96b;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.11em;
+}
+.editorial-card[data-content-type="From the Wider Discussion"] {
+  border-left: 2px solid #c9a96b;
+}
+.editorial-card[data-content-type="Research Spotlight"] {
+  background: linear-gradient(130deg, rgba(15, 77, 60, 0.22), transparent);
+}
+.interest-panel {
+  border: 1px solid rgba(201, 169, 107, 0.2);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin: 20px 0;
+  color: #d5d0c5;
+  background: rgba(15, 77, 60, 0.08);
+}
+.interest-panel summary {
+  cursor: pointer;
+  color: #f7f3e9;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  list-style: revert;
+}
+.interest-panel summary small {
+  font-size: 11px;
+  color: #c9a96b;
+}
+.interest-panel p {
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 14px 0;
+}
+.interest-panel .filter-row {
+  flex-wrap: wrap;
+  overflow: visible;
+  margin: 16px 0 0;
+  gap: 8px;
+}
+.interest-chip {
+  border: 1px solid rgba(247, 243, 233, 0.17) !important;
+  border-radius: 20px !important;
+  padding: 7px 12px !important;
+  font-size: 12px !important;
+}
+.interest-chip[aria-pressed="true"] {
+  border-color: #c9a96b !important;
+  background: #0f4d3c !important;
+  color: #f7f3e9 !important;
+}
+.interest-recommendations {
+  margin-top: 20px;
+}
+.interest-recommendations .rail-writer {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.research-source {
+  padding: 24px 0;
+  border-bottom: 1px solid rgba(247, 243, 233, 0.12);
+  scroll-margin-top: 30px;
+  overflow-wrap: anywhere;
+}
+.research-source h3 {
+  font-family: var(--font-serif), serif;
+  font-size: 23px;
+  line-height: 1.35;
+  margin: 12px 0 8px;
+}
+.research-source p {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #c8c4b9;
+}
+.research-source small {
+  display: block;
+  font-size: 11px;
+  color: #a8a69a;
+}
+.source-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.source-badges span {
+  font-size: 10px;
+  border: 1px solid rgba(201, 169, 107, 0.24);
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: #c9a96b;
+  line-height: 1.5;
+}
+.source-badges span + span {
+  color: #c8c4b9;
+  border-color: rgba(247, 243, 233, 0.12);
+}
+.brief-contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  padding: 20px 0;
+  border-block: 1px solid rgba(247, 243, 233, 0.12);
+  font-size: 12px;
+  margin: 24px 0;
+  color: #c9a96b;
+}
+.perspective-list {
+  margin: 30px 0;
+}
+.perspective-list h2 {
+  font-family: var(--font-serif), serif;
+  font-size: 28px;
+  margin-bottom: 22px;
+}
+.perspective-card {
+  border-left: 2px solid #0f4d3c;
+  background: rgba(247, 243, 233, 0.025);
+  padding: 22px 24px;
+  margin: 14px 0;
+}
+.perspective-card p {
+  font-size: 16px;
+  line-height: 1.85;
+  margin: 14px 0;
+  color: #d5d0c5;
+}
+.citation-links {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.citation-links a {
+  font-size: 11px;
+  color: #c9a96b;
+  line-height: 1.7;
+}
+.brief-reading .home-section h2 {
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+.brief-reading .article-prose h2 {
+  font-size: 28px;
+}
+.provenance-grid {
+  display: grid;
+  grid-template-columns: 145px minmax(0, 1fr);
+  font-size: 13px;
+  line-height: 1.65;
+  gap: 12px 22px;
+  margin: 24px 0;
+}
+.provenance-grid dt {
+  color: #c9a96b;
+}
+.provenance-grid dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.topic-detail-heading {
+  display: grid;
+  grid-template-columns: 1fr 230px;
+  align-items: center;
+  gap: 32px;
+  margin: 32px 0 40px;
+}
+.topic-detail-heading h1 {
+  font-family: var(--font-serif), serif;
+  font-size: 42px;
+  margin: 12px 0;
+}
+.topic-detail-heading p {
+  color: #bcb9ae;
+  line-height: 1.8;
+}
+.topic-detail-heading .topic-art {
+  height: 170px;
+  border-radius: 8px;
+}
+.learning-path {
+  padding: 28px;
+  border: 1px solid rgba(247, 243, 233, 0.12);
+  border-radius: 10px;
+  margin: 20px 0;
+}
+.learning-path h2 {
+  font-family: var(--font-serif), serif;
+  font-size: 28px;
+  margin: 12px 0;
+}
+.learning-path > p {
+  color: #bcb9ae;
+  margin: 14px 0;
+}
+.learning-path progress {
+  display: block;
+  width: 100%;
+  height: 5px;
+  margin: 12px 0 20px;
+  accent-color: #c9a96b;
+}
+.path-lesson {
+  margin-top: 24px;
+}
+.path-lesson h3 {
+  font-family: var(--font-serif), serif;
+  font-size: 24px;
+  margin: 20px 0 14px;
+}
+.path-lesson p {
+  line-height: 1.8;
+  color: #d5d0c5;
+}
+.demo-answer .answer-sources a {
+  display: initial;
+}
+.demo-answer .answer-sources .source-badges {
+  margin-top: 12px;
+}
+.ask-workspace .example-prompts {
+  flex-wrap: wrap;
+}
+.ask-workspace .example-prompts button {
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+}
+.demo-answer .answer-connections {
+  flex-wrap: wrap;
+}
+.context-panel .create-trigger {
+  width: auto;
+  margin: 0;
+}
+.context-panel .button-row {
+  margin: 20px 0;
+}
+.context-panel > .text-link {
+  display: block;
+  margin-top: 18px;
+}
+@media (max-width: 900px) {
+  .topic-detail-heading {
+    grid-template-columns: 1fr 180px;
+  }
+  .topic-detail-heading h1 {
+    font-size: 36px;
+  }
+  .topic-detail-heading + .feed-layout .discovery-rail {
+    display: block;
+  }
+  .topic-detail-heading + .feed-layout {
+    display: block;
+  }
+}
+@media (max-width: 620px) {
+  .interest-panel {
+    padding: 16px;
+  }
+  .interest-panel summary {
+    display: block;
+  }
+  .interest-panel summary small {
+    display: block;
+    margin-top: 6px;
+  }
+  .topic-detail-heading {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .topic-detail-heading .topic-art {
+    height: 110px;
+  }
+  .topic-detail-heading h1 {
+    font-size: 34px;
+  }
+  .provenance-grid {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .provenance-grid dd {
+    margin-bottom: 10px;
+  }
+  .perspective-card {
+    padding: 18px;
+  }
+  .perspective-card p {
+    font-size: 15px;
+  }
+  .learning-path {
+    padding: 20px;
+  }
+  .editorial-kicker {
+    align-items: flex-start;
+  }
+  .editorial-kicker > span:last-child {
+    text-align: right;
+  }
+  .brief-contents {
+    gap: 15px;
+  }
+}
+.feed-disclosure,
+.rail-caption {
+  font-size: 11px;
+  line-height: 1.7;
+  color: #a9a79c;
+}
+.source-status {
+  font-size: 11px;
+  line-height: 1.7;
+}
+.research-source .post-footer {
+  margin-top: 16px;
+}

@@ -1,29 +1,34 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { CollectionPicker } from "./content-tools";
+import { retrieveAnswer } from "@/lib/content/retrieve";
+import { ResearchSource } from "./editorial-ui";
 import { DemoToggle } from "./demo-actions";
-const question = "How do Ash’ari and Mu’tazili approaches to free will differ?";
-const modes = ["Quick answer", "Go deeper", "Compare views", "Primary sources"];
-export function AskDemo({ open = false }: { open?: boolean }) {
-  const [q, setQ] = useState(open ? question : "");
-  const [answer, setAnswer] = useState(open);
-  const [mode, setMode] = useState("Quick answer");
-  const [notice, setNotice] = useState("");
+import { CollectionPicker } from "./content-tools";
+import { CreateFlow } from "./create-flow";
+const examples = [
+  "Free will and qadr",
+  "What does tafsir help me understand?",
+  "How did hadith transmission work?",
+  "Women in scholarship",
+  "Does AI undermine religion?",
+  "Why follow a madhhab?",
+];
+export function AskDemo({ initial = "" }: { initial?: string }) {
+  const [q, setQ] = useState(initial),
+    [submitted, setSubmitted] = useState(initial),
+    [mode, setMode] = useState("Overview");
+  const answer = submitted ? retrieveAnswer(submitted) : null;
+  function ask(value: string) {
+    setQ(value);
+    setSubmitted(value);
+  }
   return (
     <div className="ask-workspace">
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          if (q.trim() === question) {
-            setAnswer(true);
-            setNotice("");
-          } else {
-            setNotice(
-              "This preview has one curated demonstration. Select the example below to explore it. No question was sent to an AI service.",
-            );
-            setAnswer(false);
-          }
+          setSubmitted(q.trim());
         }}
       >
         <label className="sr-only" htmlFor="question">
@@ -31,23 +36,26 @@ export function AskDemo({ open = false }: { open?: boolean }) {
         </label>
         <textarea
           id="question"
-          rows={4}
+          rows={3}
+          maxLength={1000}
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Ask Qalma anything about Islamic thought, history or sources…"
+          placeholder="Bring a question about Islamic thought, history, or sources…"
         />
         <div className="ask-controls">
-          <div className="mode-buttons" aria-label="Answer mode">
-            {modes.map((m) => (
-              <button
-                type="button"
-                key={m}
-                aria-pressed={mode === m}
-                onClick={() => setMode(m)}
-              >
-                {m}
-              </button>
-            ))}
+          <div className="mode-buttons" aria-label="Reading mode">
+            {["Overview", "Compare perspectives", "Primary sources"].map(
+              (m) => (
+                <button
+                  type="button"
+                  aria-pressed={m === mode}
+                  onClick={() => setMode(m)}
+                  key={m}
+                >
+                  {m}
+                </button>
+              ),
+            )}
           </div>
           <button className="button primary small" disabled={!q.trim()}>
             Explore question →
@@ -55,143 +63,112 @@ export function AskDemo({ open = false }: { open?: boolean }) {
         </div>
       </form>
       <div className="example-prompts">
-        <small>TRY THE DEMO</small>
-        <button
-          onClick={() => {
-            setQ(question);
-            setAnswer(true);
-            setNotice("");
-          }}
-        >
-          {question} ↗
-        </button>
-        <button
-          onClick={() => {
-            setQ(question);
-            setAnswer(true);
-            setMode("Primary sources");
-            setNotice("");
-          }}
-        >
-          Which primary texts should I compare?
-        </button>
+        <small>START WITH A QUESTION</small>
+        {examples.map((e) => (
+          <button key={e} onClick={() => ask(e)}>
+            {e} ↗
+          </button>
+        ))}
       </div>
       <p className="demo-note">
-        Curated demonstration · No live AI · No generated Qur’an or hadith text
+        Private, browser-side retrieval · No question is sent to an AI provider
+        · No generated Qur’an or hadith
       </p>
-      {notice && (
-        <p role="status" className="notice">
-          {notice}
-        </p>
-      )}
       {answer && (
-        <article className="demo-answer" data-mode={mode} aria-live="polite">
-          <div className="answer-heading">
-            <span className="eyebrow">DEMO ANSWER · {mode.toUpperCase()}</span>
-            <span>Reviewed source links below</span>
-          </div>
-          <h2>{question}</h2>
-          <section>
-            <h3>Summary</h3>
-            <p>
-              Broadly, Ash’ari accounts distinguish God’s creation of an act
-              from a person’s acquisition of it (kasb). Mu’tazili accounts give
-              human agency a stronger causal role, closely connected to their
-              understanding of divine justice. Neither tradition is uniform.
+        <article className="demo-answer" aria-live="polite">
+          <span className="eyebrow">
+            {answer.status === "grounded"
+              ? "SOURCE-GROUNDED READING MAP"
+              : "MORE EVIDENCE NEEDED"}
+          </span>
+          <h2>{submitted}</h2>
+          <p className="notice">{answer.note}</p>
+          {answer.personal && (
+            <p className="source-prompt">
+              This may concern a personal ruling. General reading cannot
+              evaluate your circumstances; consult a qualified scholar with the
+              relevant details.
             </p>
-          </section>
-          {mode === "Go deeper" && (
-            <section>
-              <h3>Why the distinction matters</h3>
-              <p>
-                The debate concerns responsibility as well as causation: what
-                makes an act attributable to a person, and how does that fit
-                with divine power? Later authors develop these questions in
-                different ways. Compare named authors before treating a school
-                as a single position.
-              </p>
-            </section>
           )}
-          {mode === "Compare views" && (
-            <div className="comparison">
-              <div>
-                <span className="eyebrow">ASH’ARI ACCOUNTS</span>
-                <h3>Creation and acquisition</h3>
-                <p>
-                  Divine creation of acts is distinguished from human
-                  acquisition and responsibility.
-                </p>
+          {answer.topic && (
+            <>
+              <h3>What the corpus supports: {answer.topic.title}</h3>
+              {mode !== "Primary sources" && (
+                <section className="perspective-list">
+                  {answer.sections
+                    .slice(0, mode === "Overview" ? 2 : undefined)
+                    .map((s) => (
+                      <div className="perspective-card" key={s.label}>
+                        <span className="eyebrow">{s.label}</span>
+                        <p>{s.text}</p>
+                        <div className="citation-links">
+                          {s.sourceIds.map((id) => (
+                            <a href={`#${id}`} key={id}>
+                              {answer.sources.find((s) => s.id === id)!.title} ↓
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                </section>
+              )}
+              <section className="answer-sources">
+                <h3>
+                  {mode === "Primary sources"
+                    ? "Primary references"
+                    : "Inspect the sources"}
+                </h3>
+                {answer.sources
+                  .filter(
+                    (s) =>
+                      mode !== "Primary sources" || s.source_type === "PRIMARY",
+                  )
+                  .map((s) => (
+                    <ResearchSource source={s} key={s.id} />
+                  ))}
+                {mode === "Primary sources" &&
+                  !answer.sources.some((s) => s.source_type === "PRIMARY") && (
+                    <p>
+                      No primary text is curated for this answer yet. The other
+                      modes show the available scholarly context.
+                    </p>
+                  )}
+              </section>
+              <div className="answer-connections">
+                <Link
+                  href={`/explore/${answer.topic.slug}`}
+                  className="text-link"
+                >
+                  Explore related topic →
+                </Link>
+                <DemoToggle id={`answer-${answer.topic.slug}`} />
+                <CollectionPicker item={`answer-${answer.topic.slug}`} />
+                <CreateFlow
+                  key={submitted}
+                  discussion
+                  initialTitle={submitted}
+                  initialSource={answer.sources[0]?.url}
+                />
               </div>
-              <div>
-                <span className="eyebrow">MU’TAZILI ACCOUNTS</span>
-                <h3>Agency and justice</h3>
-                <p>
-                  Human causal agency is central to explaining moral
-                  responsibility.
-                </p>
-              </div>
-            </div>
+              <section>
+                <h3>Ask a follow-up</h3>
+                <div className="example-prompts">
+                  {(answer.related.length
+                    ? answer.related.map((t) => t.title)
+                    : [
+                        "Reason & revelation",
+                        "Hadith transmission",
+                        "The ethics of disagreement",
+                      ]
+                  ).map((t) => (
+                    <button key={t} onClick={() => ask(t)}>
+                      {t} →
+                    </button>
+                  ))}
+                </div>
+              </section>
+            </>
           )}
-          <section className="primary-reading">
-            <h3>Primary sources</h3>
-            <p>
-              For direct comparison, begin with al-Ash’ari’s{" "}
-              <i>Kitāb al-Lumaʿ</i> and ʿAbd al-Jabbar’s <i>al-Mughnī</i>. These
-              are reading directions, not verified quotations or
-              edition-specific citations. Consult reliable editions with
-              scholarly guidance.
-            </p>
-          </section>
-          <section>
-            <h3>Interpretations</h3>
-            <p>
-              The Stanford Encyclopedia of Philosophy’s account of causation
-              provides a scholarly overview of the debate and the term kasb. It
-              is secondary scholarship, not a primary theological text.
-            </p>
-          </section>
-          <section>
-            <h3>Areas of disagreement</h3>
-            <p>
-              The scope of human power, the relationship between willing and
-              acting, and the grounds of responsibility remain points of debate.
-              “Free will” can obscure differences in the questions these authors
-              ask.
-            </p>
-          </section>
-          <section className="answer-sources">
-            <h3>Sources</h3>
-            <a
-              href="https://plato.stanford.edu/entries/arabic-islamic-causation/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              01 · Stanford Encyclopedia of Philosophy — Causation in Arabic and
-              Islamic Thought ↗
-            </a>
-            <p>
-              No scripture is quoted. This short educational overview is not a
-              religious ruling.
-            </p>
-          </section>
-          <div className="answer-connections">
-            <Link href="/explore/free-will-qadr" className="text-link">
-              Explore this topic →
-            </Link>
-            <Link href="/search?q=theology" className="text-link">
-              Related writing →
-            </Link>
-            <CollectionPicker item="free-will-answer" />
-          </div>
-          <div className="post-footer">
-            <Link href="/learn?view=lesson" className="text-link">
-              Learn this topic →
-            </Link>
-            <DemoToggle id="free-will-answer" />
-            <Link href="/community/understanding-kasb" className="text-link">
-              See discussion →
-            </Link>
-          </div>
         </article>
       )}
     </div>

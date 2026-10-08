@@ -1,9 +1,9 @@
 import { describe, it, expect } from "vitest";
 import { searchQalma, isSafeSource, needsSource } from "../src/lib/discovery";
 describe("Universal preview discovery", () => {
-  it("finds qadr across topics, sources, discussion and people", () => {
+  it("finds qadr across topics, sources, briefs and authors", () => {
     const kinds = searchQalma("QADR").map((r) => r.kind);
-    for (const kind of ["Topics", "Sources", "Discussions", "People"])
+    for (const kind of ["Topics", "Sources", "Briefs", "Authors"])
       expect(kinds).toContain(kind);
   });
   it("handles empty, whitespace, unknown and multiword searches", () => {

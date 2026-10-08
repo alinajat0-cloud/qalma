@@ -2,71 +2,35 @@
 import { useState } from "react";
 import Link from "next/link";
 import { searchIndex } from "@/lib/discovery";
-import { useDemoValue } from "./demo-actions";
+import { useLocalState, DemoToggle } from "./demo-actions";
 import { PrivateNote, CollectionPicker } from "./content-tools";
-const items = [
-  {
-    id: "quran-54-49",
-    kind: "Sources",
-    title: "Qur’an 54:49 · Al-Qamar",
-    href: "https://quran.com/54/49",
-    seed: true,
-  },
-  ...searchIndex
-    .filter((r) => r.kind !== "People" && r.kind !== "Sources")
-    .map((r) => ({ ...r, seed: r.id === "collection-verses" })),
-  {
-    id: "free-will-answer",
-    kind: "Answers",
-    title: "Free will: a comparison",
-    href: "/ask?demo=free-will",
-    seed: false,
-  },
-];
-function LibraryItem({ item }: { item: (typeof items)[number] }) {
-  const saved = useDemoValue(`Save:${item.id}`);
-  if (!item.seed && saved !== "yes") return null;
-  return (
-    <article className="library-row">
-      <div>
-        <span className="eyebrow">
-          {item.kind}
-          {item.seed ? " · SAMPLE LIBRARY" : ""}
-        </span>
-        <h2>
-          <Link
-            href={item.href}
-            {...(item.href.startsWith("https")
-              ? { target: "_blank", rel: "noopener noreferrer" }
-              : {})}
-          >
-            {item.title} →
-          </Link>
-        </h2>
-      </div>
-      <div className="library-tools">
-        <CollectionPicker item={item.id} />
-        <PrivateNote id={item.id} />
-      </div>
-    </article>
-  );
-}
 export function LibraryDemo() {
-  const [filter, setFilter] = useState("All");
-  const [q, setQ] = useState("");
+  const [filter, setFilter] = useState("All"),
+    [q, setQ] = useState("");
+  const state = useLocalState();
+  const results = searchIndex.filter(
+    (i) =>
+      state[`Save:${i.id}`] === "yes" &&
+      (filter === "All" || i.kind === filter) &&
+      i.title.toLowerCase().includes(q.toLowerCase()),
+  );
   return (
     <>
+      <Link className="collection-item" href="/collections/understand">
+        <span className="eyebrow">PRIVATE COLLECTION</span>
+        <h2>Things I want to understand →</h2>
+      </Link>
       <label className="search-field">
         <span className="sr-only">Search library</span>
         <input
           type="search"
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Search your library…"
+          placeholder="Search your saved readings…"
         />
       </label>
       <div className="feed-tabs" aria-label="Library filters">
-        {["All", "Sources", "Topics", "Answers", "Essays", "Collections"].map(
+        {["All", "Sources", "Topics", "Answers", "Briefs", "Collections"].map(
           (t) => (
             <button
               key={t}
@@ -79,26 +43,36 @@ export function LibraryDemo() {
         )}
       </div>
       <p className="demo-note">
-        Two sample items to begin with. Saves, notes and collection additions
-        stay in this browser and are not shared with anyone.
+        Only your own saves appear here. Notes and interests stay in this
+        browser; no account sync is enabled.
       </p>
-      <section aria-label="Library results">
-        {items
-          .filter(
-            (i) =>
-              (filter === "All" || i.kind === filter) &&
-              i.title.toLowerCase().includes(q.toLowerCase()),
-          )
-          .map((item) => (
-            <LibraryItem item={item} key={item.id} />
-          ))}
-      </section>
-      <p className="library-help">
-        Looking for more? Save something from the feed to keep it here.
+      <p role="status">
+        {results.length} saved {results.length === 1 ? "reading" : "readings"}
       </p>
-      <Link href="/home" className="text-link">
-        Back to your feed →
-      </Link>
+      {results.map((item) => (
+        <article className="library-row" key={item.id}>
+          <div>
+            <span className="eyebrow">{item.kind}</span>
+            <h2>
+              <Link href={item.href}>{item.title} →</Link>
+            </h2>
+          </div>
+          <div className="library-tools">
+            <DemoToggle id={item.id} />
+            <CollectionPicker item={item.id} />
+            <PrivateNote id={item.id} />
+          </div>
+        </article>
+      ))}
+      {!results.length && (
+        <div className="empty-panel">
+          <h2>Leave room for something worth returning to.</h2>
+          <p>Save a topic, source, brief, or Ask reading map.</p>
+          <Link href="/explore" className="text-link">
+            Find your first reading →
+          </Link>
+        </div>
+      )}
     </>
   );
 }

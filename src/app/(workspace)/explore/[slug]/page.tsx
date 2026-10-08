@@ -1,100 +1,87 @@
 import Link from "next/link";
-import { Byline } from "@/components/community-ui";
-import { DemoToggle } from "@/components/demo-actions";
 import { notFound } from "next/navigation";
-import { topics } from "@/lib/catalog";
-import { SourceCard } from "@/components/source-card";
-export default async function Topic({
+import { topics, briefs, getSources, readingPaths } from "@/lib/content/corpus";
+import {
+  EditorialCard,
+  ResearchSource,
+  CollectionCard,
+} from "@/components/editorial-ui";
+import { DemoToggle } from "@/components/demo-actions";
+import { CollectionPicker } from "@/components/content-tools";
+import { TopicArt } from "@/components/topic-art";
+export default async function TopicPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const topic = topics.find((t) => t.slug === slug);
-  if (!topic) notFound();
+  const t = topics.find((t) => t.slug === slug);
+  if (!t) notFound();
   return (
     <>
       <Link href="/explore" className="text-link">
-        All topics
+        ← All topics
       </Link>
-      <div className="page-heading">
+      <header className="topic-detail-heading">
         <div>
-          <span className="eyebrow">{topic.category} · TOPIC PREVIEW</span>
-          <h1>{topic.title}</h1>
-          <p>{topic.description}</p>
-        </div>
-      </div>
-      <div className="topic-social">
-        <Byline
-          id={slug === "al-andalus" ? "sara" : "yusuf"}
-          detail="Exploring this topic · Demo activity"
-        />
-        <DemoToggle id={`topic-${slug}`} />
-      </div>
-      <div className="context-panel">
-        <h2>Explore the connections</h2>
-        <p>
-          Start with a question, follow a reader’s collection, or make time to
-          learn.
-        </p>
-        <div className="button-row">
-          <Link
-            className="text-link"
-            href={
-              slug === "free-will-qadr" ? "/ask?demo=free-will" : "/community"
-            }
-          >
-            Read a conversation →
-          </Link>
-          <Link className="text-link" href="/collections">
-            Explore collections →
-          </Link>
-          <Link className="text-link" href="/learn">
-            Continue learning →
-          </Link>
-        </div>
-      </div>
-      <section className="home-section">
-        <h2>Primary sources</h2>
-        {slug === "free-will-qadr" ? (
-          <SourceCard
-            source={{
-              id: "quran-54-49",
-              type: "QURAN",
-              title: "Surah Al-Qamar",
-              reference: "Qur’an 54:49 · Reference metadata only",
-              verified: false,
-            }}
-          />
-        ) : (
-          <div className="empty-panel">
-            <h3>Source reading list</h3>
-            <p>
-              This topic’s source list is not yet curated. Community demo
-              writing is not a substitute for verified evidence.
-            </p>
+          <span className="eyebrow">{t.category} · TOPIC</span>
+          <h1>{t.title}</h1>
+          <p>{t.description}</p>
+          <div className="post-footer">
+            <DemoToggle id={`topic-${slug}`} kind="Follow" />
+            <DemoToggle id={`topic-${slug}`} />
+            <CollectionPicker item={`topic-${slug}`} />
           </div>
-        )}
-      </section>
-      <section className="home-section">
-        <h2>Explore another idea</h2>
-        <div className="topic-grid">
-          {topics
-            .filter((t) => t.slug !== slug)
-            .slice(0, 3)
-            .map((t) => (
-              <Link
-                key={t.slug}
-                href={`/explore/${t.slug}`}
-                className="topic-card"
-              >
-                <span className="eyebrow">{t.category}</span>
-                <h3>{t.title}</h3>
-                <p>{t.description}</p>
-              </Link>
-            ))}
         </div>
-      </section>
+        <TopicArt slug={slug} />
+      </header>
+      <div className="feed-layout">
+        <section>
+          {briefs
+            .filter((b) => b.topic === slug)
+            .map((b) => (
+              <EditorialCard key={b.id} brief={b} />
+            ))}
+          <section className="home-section">
+            <h2>Read the sources</h2>
+            {getSources(t.sourceIds).map((s) => (
+              <ResearchSource key={s.id} source={s} />
+            ))}
+          </section>
+        </section>
+        <aside className="discovery-rail">
+          <section>
+            <h2>Continue with a question</h2>
+            <Link
+              href={`/ask?q=${encodeURIComponent(t.title)}`}
+              className="text-link"
+            >
+              Ask about {t.title} →
+            </Link>
+          </section>
+          {readingPaths
+            .filter((p) => p.topics.includes(slug))
+            .slice(0, 2)
+            .map((p) => (
+              <CollectionCard key={p.id} collection={p} />
+            ))}
+          <section>
+            <h2>Related topics</h2>
+            {topics
+              .filter((p) => p.slug !== slug && p.category === t.category)
+              .slice(0, 4)
+              .map((p) => (
+                <Link
+                  className="rail-collection"
+                  key={p.slug}
+                  href={`/explore/${p.slug}`}
+                >
+                  {p.title} →
+                </Link>
+              ))}
+          </section>
+        </aside>
+      </div>
     </>
   );
 }

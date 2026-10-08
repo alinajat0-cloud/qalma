@@ -1,101 +1,102 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { posts, collections } from "@/lib/demo";
-import { PostCard, CollectionCard } from "./community-ui";
-import { useDemoValue } from "./demo-actions";
+import { briefs, readingPaths, topics, authors } from "@/lib/content/corpus";
+import { EditorialCard, CollectionCard } from "./editorial-ui";
+import { useDemoValue, useLocalState } from "./demo-actions";
 import { DiscoveryRail, SearchField } from "./discovery-rail";
-import { TopicArt } from "./topic-art";
-function Followed({ post }: { post: (typeof posts)[number] }) {
-  const followed = useDemoValue(`Follow:${post.author}`);
-  return followed === "yes" ? <PostCard post={post} /> : null;
+import { Interests, parseInterests } from "./interests";
+function Followed({ brief }: { brief: (typeof briefs)[number] }) {
+  const topic = useDemoValue(`Follow:topic-${brief.topic}`);
+  const state = useLocalState();
+  const followsAuthor = authors.some(
+    (a) =>
+      state[`Follow:author-${a.id}`] === "yes" &&
+      a.sourceIds.some((id) => brief.sourceIds.includes(id)),
+  );
+  return topic === "yes" || followsAuthor ? (
+    <EditorialCard brief={brief} />
+  ) : null;
 }
 export function LivingFeed() {
   const [tab, setTab] = useState("For You");
-  const lesson = useDemoValue("lesson") === "done";
-  const review = useDemoValue("review") === "done";
+  const selected = parseInterests(useDemoValue("interests"));
+  const ordered = [...briefs].sort(
+    (a, b) =>
+      Number(
+        selected.includes(topics.find((t) => t.slug === b.topic)!.category),
+      ) -
+      Number(
+        selected.includes(topics.find((t) => t.slug === a.topic)!.category),
+      ),
+  );
+  const path =
+    readingPaths.find((p) =>
+      p.topics.some((s) =>
+        selected.includes(topics.find((t) => t.slug === s)!.category),
+      ),
+    ) ?? readingPaths[0];
   return (
     <div className="feed-layout">
       <section className="living-feed" aria-label="Home feed">
         <div className="feed-welcome">
+          <span className="eyebrow">A WORLD OF QUESTIONS</span>
           <h1>Something worth your time.</h1>
-          <p>Islamic knowledge, through people and sources.</p>
+          <p>Real sources. Distinct perspectives. Room to think.</p>
         </div>
         <div className="mobile-search">
           <SearchField id="home-search" />
         </div>
+        <Interests />
         <div className="feed-tabs" aria-label="Home feeds">
-          {["For You", "Following", "New"].map((t) => (
+          {["For You", "Following", "Reading paths"].map((t) => (
             <button aria-pressed={tab === t} onClick={() => setTab(t)} key={t}>
               {t}
             </button>
           ))}
         </div>
         <p className="feed-disclosure">
-          Demo community · Fictional people and activity · Saves stay in this
-          browser
+          Source-linked editorial preview · Specialist review pending · No
+          synthetic community activity
         </p>
         {tab === "Following" ? (
           <>
             <p className="feed-intro">
-              From writers you follow. Find more voices in{" "}
-              <Link href="/community">Community</Link>.
+              Follow topics in Explore to build this feed. Your follows are
+              private to this browser.
             </p>
-            {posts.map((p) => (
-              <Followed key={p.id} post={p} />
+            {briefs.map((b) => (
+              <Followed key={b.id} brief={b} />
             ))}
+            <Link className="text-link" href="/explore">
+              Find a topic to follow →
+            </Link>
           </>
-        ) : tab === "New" ? (
-          <>
-            <span className="freshness">Recently published</span>
-            {posts.map((p) => (
-              <PostCard post={p} key={p.id} />
-            ))}
-          </>
+        ) : tab === "Reading paths" ? (
+          readingPaths.map((c) => <CollectionCard key={c.id} collection={c} />)
         ) : (
           <>
-            <span className="freshness">Worth reading</span>
-            <PostCard post={posts[0]} />
-            <PostCard post={posts[1]} />
-            <Link href="/explore/free-will-qadr" className="feed-topic">
-              <TopicArt slug="free-will-qadr" />
-              <div>
-                <span className="eyebrow">POPULAR THIS WEEK</span>
-                <h2>Free Will &amp; Qadr</h2>
-                <p>
-                  A question about agency. More than one way to approach it.
-                </p>
-                <span className="text-link">Explore topic →</span>
-              </div>
-            </Link>
+            {ordered.slice(0, 3).map((b, i) => (
+              <EditorialCard key={b.id} brief={b} featured={i === 0} />
+            ))}
+            <CollectionCard collection={path} />
+            <EditorialCard brief={briefs.find((b) => b.id === "wider-qadr")!} />
             <div className="compact-learning">
-              <span className="eyebrow">CONTINUE</span>
-              <h3>
-                Free Will &amp; Qadr <span>{lesson ? "75" : "62"}%</span>
-              </h3>
-              <progress
-                value={lesson ? 75 : 62}
-                max="100"
-                aria-label="Demo learning progress"
-              />
-              <div>
-                <Link href="/learn?view=lesson">Continue →</Link>
-                <Link href="/learn?view=review">
-                  {review ? "Review complete" : "4 concepts to review"} →
-                </Link>
-              </div>
+              <span className="eyebrow">EXPLORE · ASK · SAVE</span>
+              <h3>A small beginning can lead somewhere.</h3>
+              <p>
+                Open a source, bring a question, and keep a reading for later.
+              </p>
+              <Link href="/ask" className="text-link">
+                Ask from the corpus →
+              </Link>
             </div>
-            <CollectionCard collection={collections[3]} />
-            <PostCard post={posts[3]} />
-            <PostCard post={posts[2]} />
-            <CollectionCard collection={collections[1]} />
-            <PostCard post={posts[5]} />
           </>
         )}
         <div className="feed-end">
-          <p>You’re caught up with this demo selection.</p>
+          <p>Follow another question.</p>
           <Link href="/explore" className="text-link">
-            Follow another idea →
+            Explore all {topics.length} topics →
           </Link>
         </div>
       </section>

@@ -1,5 +1,11 @@
-import { topics } from "./catalog";
-import { posts, collections, people } from "./demo";
+import {
+  topics,
+  sources,
+  briefs,
+  readingPaths,
+  authors,
+  prompts,
+} from "./content/corpus";
 export type SearchResult = {
   id: string;
   kind: string;
@@ -15,60 +21,74 @@ export const searchIndex: SearchResult[] = [
     title: t.title,
     detail: t.category,
     href: `/explore/${t.slug}`,
-    terms: `${t.description} ${t.category} ${t.slug}`,
+    terms: `${t.description} ${t.aliases.join(" ")}`,
   })),
-  ...posts.map((p) => ({
-    id: p.id,
-    kind:
-      p.type === "essay"
-        ? "Essays"
-        : p.type === "story"
-          ? "Stories"
-          : "Discussions",
-    title: p.title,
-    detail: `${p.category} · Community writing`,
-    href: `/community/${p.id}`,
-    terms: `${p.excerpt} ${p.topic} ${p.author}`,
+  ...briefs.map((b) => ({
+    id: `brief-${b.id}`,
+    kind: "Briefs",
+    title: b.title,
+    detail: b.type,
+    href: `/briefs/${b.id}`,
+    terms: `${b.overview} ${b.topic}`,
   })),
-  ...collections.map((c) => ({
-    id: `collection-${c.id}`,
+  ...sources.map((s) => ({
+    id: s.id,
+    kind: "Sources",
+    title: s.title,
+    detail: `${s.author} · ${s.perspective_label}`,
+    href: `/sources/${s.id}`,
+    terms: `${s.topics.join(" ")} ${s.institution} ${s.doi ?? ""}`,
+  })),
+  ...readingPaths.map((p) => ({
+    id: `collection-${p.id}`,
     kind: "Collections",
-    title: c.title,
-    detail: `${c.items.length} items · Reader collection`,
-    href: `/collections/${c.id}`,
-    terms: c.description + " " + c.items.map((i) => i.label).join(" "),
+    title: p.title,
+    detail: p.description,
+    href: `/collections/${p.id}`,
+    terms: p.topics.join(" "),
   })),
-  ...people.map((p) => ({
-    id: `person-${p.id}`,
-    kind: "People",
-    title: p.name,
-    detail: p.interest,
-    href: `/profile/${p.id}`,
-    terms: `${p.bio} ${p.handle} ${p.id === "yusuf" ? "qadr kasb free will" : ""}`,
+  ...authors.map((a) => ({
+    id: `author-${a.id}`,
+    kind: "Authors",
+    title: a.name,
+    detail: "Author of linked scholarship · not a Qalma account",
+    href: `/profile/${a.id}`,
+    terms: a.sourceIds
+      .map((id) => sources.find((s) => s.id === id)?.topics.join(" "))
+      .join(" "),
   })),
-  {
-    id: "quran-54-49",
-    kind: "Sources",
-    title: "Qur’an 54:49 · Al-Qamar",
-    detail: "Qur’an reference · Text and translations at Quran.com",
-    href: "https://quran.com/54/49",
-    terms: "qadr divine decree primary source quran",
-  },
-  {
-    id: "causation",
-    kind: "Sources",
-    title: "Causation in Arabic and Islamic Thought",
-    detail: "Academic overview · Stanford Encyclopedia of Philosophy",
-    href: "https://plato.stanford.edu/entries/arabic-islamic-causation/",
-    terms: "qadr kasb ashari mutazili free will theology scholars books",
-  },
+  ...prompts.map((p) => ({
+    id: `question-${p.id}`,
+    kind: "Questions",
+    title: p.question,
+    detail: "Qalma discussion prompt · no replies invented",
+    href: `/briefs/${p.id}#discussion`,
+    terms: p.topic,
+  })),
+  ...topics.map((t) => ({
+    id: `answer-${t.slug}`,
+    kind: "Answers",
+    title: `Reading map: ${t.title}`,
+    detail: "Retrieval from the curated corpus",
+    href: `/ask?q=${encodeURIComponent(t.title)}`,
+    terms: t.aliases.join(" "),
+  })),
 ];
+export function normalizeSearch(value: string) {
+  return value
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[’'ʿʾ]/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
 export function searchQalma(query: string) {
-  const terms = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  const terms = normalizeSearch(query).split(/\s+/).filter(Boolean);
   if (!terms.length) return [];
   return searchIndex.filter((r) =>
-    terms.every((term) =>
-      `${r.title} ${r.detail} ${r.terms}`.toLocaleLowerCase().includes(term),
+    terms.every((t) =>
+      normalizeSearch(`${r.title} ${r.detail} ${r.terms}`).includes(t),
     ),
   );
 }

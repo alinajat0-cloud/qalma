@@ -1,59 +1,45 @@
 import Link from "next/link";
 import { TopicBrowser } from "@/components/topic-browser";
-import { Byline, SectionTitle } from "@/components/community-ui";
+import { SearchField } from "@/components/discovery-rail";
 export const metadata = { title: "Explore" };
 export default function Explore() {
   return (
     <>
       <div className="page-heading">
-        <span className="eyebrow">EXPLORE TOPICS</span>
+        <span className="eyebrow">EXPLORE THE KNOWLEDGE WORLD</span>
         <h1>Ideas lead to other ideas.</h1>
-        <p>Find a starting point through the questions people are asking.</p>
+        <p>
+          Begin with a question. Follow the sources. Find another perspective.
+        </p>
       </div>
-      <p className="demo-note">
-        Discovery highlights and reader activity are illustrative.
-      </p>
+      <SearchField id="explore-search" />
       <div className="discovery-lead">
         <section>
-          <span className="eyebrow">POPULAR THIS WEEK · DEMO</span>
+          <span className="eyebrow">START HERE · QALMA BRIEF</span>
           <h2>
-            <Link href="/explore/al-andalus">
-              Al-Andalus, beyond the familiar story.
+            <Link href="/briefs/free-will-qadr">
+              Did Muslims believe in free will?
             </Link>
           </h2>
-          <p>People, languages, and the places where knowledge travelled.</p>
-          <Byline id="sara" detail="Curated a collection for curious readers" />
-          <Link className="text-link" href="/collections/andalus">
-            Explore the collection →
+          <p>Agency, responsibility, and more than two approaches.</p>
+          <Link className="text-link" href="/briefs/free-will-qadr">
+            Read the source-backed brief →
           </Link>
         </section>
         <aside>
-          <span className="eyebrow">RECENTLY DISCUSSED</span>
+          <span className="eyebrow">RESEARCH SPOTLIGHT</span>
           <h3>
-            <Link href="/community/understanding-kasb">
-              What do we mean by “acquisition”?
+            <Link href="/briefs/women-in-islam">
+              The women who taught Islamic knowledge
             </Link>
           </h3>
-          <p>A conversation about translating theological ideas.</p>
+          <p>Biographies, teaching networks, and institutional records.</p>
           <hr />
-          <span className="eyebrow">CURATED LEARNING PATHS</span>
-          <Link href="/learn?view=lesson" className="text-link">
-            Begin with Free Will &amp; Qadr →
+          <Link href="/collections" className="text-link">
+            Explore 12 reading paths →
           </Link>
         </aside>
       </div>
-      <SectionTitle title="People are exploring" />
-      <div className="topic-ribbon">
-        <Link href="/explore/women-in-islam">
-          <h3>Women in scholarship</h3>
-          <span>From Mariam’s reading list →</span>
-        </Link>
-        <Link href="/explore/charity">
-          <h3>The ethics of giving</h3>
-          <span>From understanding to care →</span>
-        </Link>
-      </div>
-      <SectionTitle title="Browse all topics" />
       <TopicBrowser />
     </>
   );

@@ -1,7 +1,5 @@
 import Link from "next/link";
-import { people, collections } from "@/lib/demo";
-import { Byline } from "./community-ui";
-import { DemoToggle } from "./demo-actions";
+import { topics, readingPaths, authors } from "@/lib/content/corpus";
 export function SearchField({ id = "rail-search" }: { id?: string }) {
   return (
     <form action="/search" className="universal-search" role="search">
@@ -24,52 +22,51 @@ export function DiscoveryRail() {
     <aside className="discovery-rail" aria-label="Discover Qalma">
       <SearchField />
       <section>
-        <h2>Popular this week</h2>
-        {[
-          ["Free Will & Qadr", "free-will-qadr"],
-          ["Women in Islam", "women-in-islam"],
-          ["Al-Andalus", "al-andalus"],
-        ].map(([label, slug], i) => (
-          <Link className="rail-topic" key={slug} href={`/explore/${slug}`}>
+        <h2>Questions worth exploring</h2>
+        {topics.slice(0, 3).map((t, i) => (
+          <Link className="rail-topic" key={t.slug} href={`/explore/${t.slug}`}>
             <span>0{i + 1}</span>
             <div>
-              {label}
-              <small>Explore topic →</small>
+              {t.title}
+              <small>{t.category} · Explore →</small>
             </div>
           </Link>
         ))}
         <p className="rail-caption">
-          Illustrative reader interest, not religious authority.
+          Editorial selection, not a popularity ranking.
         </p>
       </section>
       <section>
-        <h2>Writers to follow</h2>
-        {people.slice(1, 4).map((p) => (
-          <div className="rail-writer" key={p.id}>
-            <Byline id={p.id} detail={p.interest} />
-            <DemoToggle kind="Follow" id={p.id} />
-          </div>
+        <h2>Meet the scholarship</h2>
+        {authors.slice(0, 3).map((a) => (
+          <Link
+            className="rail-collection"
+            key={a.id}
+            href={`/profile/${a.id}`}
+          >
+            {a.name}
+            <small>Author of linked scholarship ↗</small>
+          </Link>
         ))}
       </section>
       <section>
-        <h2>Popular collections</h2>
-        {collections.slice(1, 3).map((c) => (
+        <h2>A place to begin</h2>
+        {readingPaths.slice(0, 2).map((c) => (
           <Link
             className="rail-collection"
-            href={`/collections/${c.id}`}
             key={c.id}
+            href={`/collections/${c.id}`}
           >
             {c.title}
-            <small>{c.items.length} items · Reader collection</small>
+            <small>{c.items.length} topics · Reading path</small>
           </Link>
         ))}
       </section>
       <section className="rail-give">
-        <span className="eyebrow">JUMU’AH GIVING</span>
-        <h3>Make room for learning.</h3>
-        <p>Islamic Relief UK · Official giving directory</p>
-        <Link href="/give?category=education" className="text-link">
-          Learn more ↗
+        <span className="eyebrow">FROM UNDERSTANDING TO CARE</span>
+        <h3>The ethics of giving.</h3>
+        <Link href="/give" className="text-link">
+          Explore giving →
         </Link>
       </section>
     </aside>

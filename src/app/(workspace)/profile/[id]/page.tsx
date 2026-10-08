@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { people } from "@/lib/demo";
+import { authors } from "@/lib/content/corpus";
 import { PublicProfile } from "@/components/public-profile";
 export default async function Profile({
   params,
@@ -7,6 +7,6 @@ export default async function Profile({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  if (!people.some((p) => p.id === id)) notFound();
+  if (!authors.some((p) => p.id === id)) notFound();
   return <PublicProfile id={id} />;
 }

@@ -3936,3 +3936,281 @@ progress::-moz-progress-bar {
 .research-source .post-footer {
   margin-top: 16px;
 }
+
+/* Iteration five: the reading comes first; detail is available on demand. */
+.editorial-card .card-description {
+  font:
+    400 0.98rem/1.65 var(--font-sans),
+    sans-serif;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 62ch;
+}
+.editorial-card h2 {
+  font-size: clamp(1.55rem, 2.4vw, 2.05rem);
+  line-height: 1.2;
+  margin: 0.75rem 0;
+}
+.editorial-kicker {
+  font-size: 0.67rem;
+  letter-spacing: 0.08em;
+  gap: 0.65rem;
+}
+.editorial-card .source-status {
+  font-size: 0.73rem;
+  margin: 0.8rem 0;
+}
+.editorial-card[data-content-type="From the Wider Discussion"] {
+  border-left: 0;
+  border-top: 1px solid var(--border);
+}
+.editorial-card[data-content-type="From the Wider Discussion"]::before,
+.editorial-card[data-content-type="From the Wider Discussion"]::after {
+  display: none;
+}
+.editorial-card[data-content-type="From the Wider Discussion"] .post-type {
+  border: 0;
+  color: var(--gold);
+}
+.editorial-card[data-content-type="From the Wider Discussion"]
+  .post-type::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background: var(--gold);
+  border-radius: 50%;
+  margin-right: 7px;
+}
+.feed-tabs {
+  gap: 0.25rem;
+  margin: 1.5rem 0;
+  padding: 0.3rem;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  width: fit-content;
+  max-width: 100%;
+}
+.feed-tabs button {
+  padding: 0.65rem 1rem;
+  border-radius: 3px;
+  font-size: 0.86rem;
+}
+.feed-tabs button[aria-pressed="true"] {
+  background: var(--emerald);
+  color: var(--ivory);
+  border-color: transparent;
+}
+.reading-disclosure {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 1.15rem 0;
+  margin: 1.3rem 0;
+}
+.reading-disclosure + .reading-disclosure {
+  border-top: 0;
+  margin-top: -1.3rem;
+}
+.reading-disclosure summary {
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.reading-disclosure[open] summary {
+  margin-bottom: 1.2rem;
+}
+.reading-disclosure p,
+.article-prose p {
+  font-family: Georgia, serif;
+  font-size: 1.1rem;
+  line-height: 1.85;
+}
+.reading-disclosure section + section {
+  margin-top: 2rem;
+}
+.brief-reading .home-section {
+  margin-top: 2.5rem;
+}
+.cultural-image {
+  margin: 1.6rem 0;
+  background: color-mix(in srgb, var(--ivory) 5%, transparent);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.cultural-image img {
+  width: 100%;
+  height: 300px;
+  object-fit: contain;
+  background: #1f1f1d;
+}
+.cultural-image.compact img {
+  height: 225px;
+}
+.cultural-image figcaption {
+  padding: 0.8rem 1rem;
+  font-size: 0.73rem;
+  line-height: 1.5;
+}
+.cultural-image figcaption span {
+  display: block;
+  opacity: 0.7;
+  margin-top: 0.3rem;
+}
+.cultural-image figcaption details {
+  margin-top: 0.5rem;
+}
+.archive-art {
+  height: auto;
+  min-height: 0;
+  overflow: hidden;
+}
+.archive-art img {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+  background: #1f1f1d;
+}
+.archive-art span {
+  display: block;
+  font-size: 0.6rem;
+  padding: 0.5rem;
+  line-height: 1.5;
+}
+.ontology-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.85rem;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+}
+.academic-record {
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.academic-record h3 {
+  font:
+    1.2rem/1.4 Georgia,
+    serif;
+  margin: 0.6rem 0;
+}
+.academic-record p,
+.academic-record small,
+.academic-record details {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.academic-record details {
+  margin-top: 0.8rem;
+}
+.recall-panel {
+  border: 1px solid var(--border);
+  padding: clamp(1rem, 3vw, 2rem);
+  margin: 2rem 0;
+  background: color-mix(in srgb, var(--ivory) 4%, transparent);
+}
+.recall-panel h3 {
+  font:
+    1.4rem/1.5 Georgia,
+    serif;
+  margin: 1rem 0 1.5rem;
+}
+.recall-panel label {
+  display: block;
+  font-size: 0.9rem;
+}
+.recall-panel textarea,
+.highlight-toolbar textarea {
+  display: block;
+  width: 100%;
+  padding: 1rem;
+  margin: 0.75rem 0;
+  background: var(--charcoal);
+  color: var(--ivory);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.recall-panel small {
+  display: block;
+  margin: 0.6rem 0;
+}
+.recall-feedback h4 {
+  margin-top: 1.5rem;
+  color: var(--gold);
+  font-size: 0.8rem;
+}
+.recall-feedback p {
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+.recall-feedback blockquote {
+  margin: 1rem 0;
+  padding: 1rem;
+  border-left: 2px solid var(--gold);
+  font:
+    1.08rem/1.8 Georgia,
+    serif;
+  white-space: pre-line;
+}
+.highlight-toolbar {
+  position: sticky;
+  bottom: 1rem;
+  z-index: 20;
+  background: var(--charcoal);
+  border: 1px solid var(--gold);
+  box-shadow: 0 8px 35px #0005;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+.highlight-toolbar p {
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.highlight-toolbar small {
+  color: var(--gold);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+}
+.saved-note {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 620px) {
+  .feed-tabs button {
+    padding: 0.6rem 0.7rem;
+  }
+  .cultural-image img {
+    height: 230px;
+  }
+  .highlight-toolbar {
+    bottom: 0.5rem;
+  }
+  .highlight-toolbar .button-row {
+    gap: 0.7rem;
+  }
+  .recall-panel .dialog-top {
+    flex-wrap: wrap;
+  }
+}
+.highlight-toolbar {
+  position: fixed;
+  left: calc(50% + 117px);
+  transform: translateX(-50%);
+  width: min(680px, calc(100vw - 300px));
+  max-height: 60vh;
+  overflow-y: auto;
+}
+@media (max-width: 900px) {
+  .highlight-toolbar {
+    left: 50%;
+    width: calc(100vw - 24px);
+  }
+}
+@media (max-width: 900px) {
+  .highlight-toolbar {
+    bottom: 76px;
+  }
+}

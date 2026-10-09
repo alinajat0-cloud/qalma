@@ -1,3 +1,4 @@
+import { AcademicLiterature } from "@/components/academic-literature";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { topics, briefs, getSources, readingPaths } from "@/lib/content/corpus";
@@ -42,12 +43,13 @@ export default async function TopicPage({
             .map((b) => (
               <EditorialCard key={b.id} brief={b} />
             ))}
-          <section className="home-section">
-            <h2>Read the sources</h2>
+          <AcademicLiterature topic={slug} />
+          <details className="reading-disclosure">
+            <summary>Curated sources</summary>
             {getSources(t.sourceIds).map((s) => (
               <ResearchSource key={s.id} source={s} />
             ))}
-          </section>
+          </details>
         </section>
         <aside className="discovery-rail">
           <section>

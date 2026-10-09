@@ -77,3 +77,7 @@ npm exec --yes --package=vercel -- vercel deploy --target=preview --yes --scope 
 ```
 
 Never use `--prod` for this editorial preview, never commit `.env` files, and never run database migrations as part of deployment. See [preview deployment](docs/public-preview.md) and [verification](docs/verification.md). Five existing high-severity development-only ESLint dependency advisories are documented; no forced dependency downgrade was made.
+
+### Iteration five
+
+The current build adds on-device semantic Ask search, live scholarly metadata discovery, museum imagery, progressive reading and a browser-local Recall library. See [iteration-five notes](docs/fifth-iteration.md) for architecture, verification and remaining provider-dependent limitations. No environment variables are required for the preview. Model assets download to the browser on first Ask use; network failure falls back to the local concept index. Recall uses transparent local feedback rather than a connected generative evaluator.

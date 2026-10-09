@@ -69,7 +69,7 @@ export default async function WorkspaceLayout({
           {children}
         </main>
         <footer className="workspace-footer">
-          <span>Qalma · Research preview 04</span>
+          <span>Qalma · Research preview 05</span>
           <Link href="/about">Approach & community principles</Link>
         </footer>
       </div>

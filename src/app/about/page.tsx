@@ -41,7 +41,7 @@ export default function About() {
         connect real sources and explicitly labelled perspectives. Specialist
         review is pending. No invented community activity is shown. Saves,
         follows, notes and learning progress stay in your browser. Ask retrieves
-        from the curated corpus without live AI. Publishing and payments are
+        with an on-device sentence embedding model and a local concept fallback. Answers remain based on curated editorial summaries. Recall uses passage-based questions and local feedback, with no generative evaluator connected. Publishing and payments are
         disabled.
       </p>
       <p>

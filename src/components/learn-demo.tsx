@@ -6,7 +6,6 @@ import { useLocalState, setDemoValue } from "./demo-actions";
 function Path({ path }: { path: (typeof learningPaths)[number] }) {
   const state = useLocalState();
   const [index, setIndex] = useState(0),
-    [reveal, setReveal] = useState(false),
     [open, setOpen] = useState(false),
     [error, setError] = useState("");
   const completed = path.topics.filter(
@@ -41,7 +40,6 @@ function Path({ path }: { path: (typeof learningPaths)[number] }) {
                 aria-pressed={index === i}
                 onClick={() => {
                   setIndex(i);
-                  setReveal(false);
                 }}
               >
                 {i + 1}
@@ -55,22 +53,15 @@ function Path({ path }: { path: (typeof learningPaths)[number] }) {
             Read the brief & inspect its sources →
           </Link>
           <div className="context-panel">
-            <span className="eyebrow">PAUSE & RECALL</span>
-            <h3>{b.prompt}</h3>
-            <button className="quiet-button" onClick={() => setReveal(!reveal)}>
-              {reveal ? "Hide reading cue" : "Show a reading cue"}
-            </button>
-            {reveal && (
-              <>
-                <p>{b.sections[0].text}</p>
-                <Link
-                  className="text-link"
-                  href={`/sources/${b.sections[0].sourceIds[0]}`}
-                >
-                  Check the source →
-                </Link>
-              </>
-            )}
+            <span className="eyebrow">RECALL</span>
+            <h3>Read. Close the text. Reconstruct the idea.</h3>
+            <p>
+              At the end of the brief, mark the reading complete to test your
+              understanding.
+            </p>
+            <Link className="text-link" href="/library">
+              Open your Recall library →
+            </Link>
           </div>
           <button
             className="button secondary"

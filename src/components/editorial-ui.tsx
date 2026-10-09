@@ -1,5 +1,6 @@
+import { CulturalImage } from "./cultural-image";
 import Link from "next/link";
-import { getSources, topics } from "@/lib/content/corpus";
+import { topics } from "@/lib/content/corpus";
 import type { Brief, ContentSource, ReadingPath } from "@/lib/content/types";
 import { sourceLabels } from "@/lib/content/classify";
 import { DemoToggle } from "./demo-actions";
@@ -11,13 +12,6 @@ export function EditorialCard({
   featured?: boolean;
 }) {
   const topic = topics.find((t) => t.slug === brief.topic)!;
-  const names = [
-    ...new Set(
-      getSources(brief.sourceIds)
-        .filter((s) => s.source_type !== "PRIMARY")
-        .map((s) => s.institution),
-    ),
-  ];
   return (
     <article
       className={`post editorial-card ${featured ? "featured-post" : ""}`}
@@ -31,14 +25,15 @@ export function EditorialCard({
         <h2>
           <Link href={`/briefs/${brief.id}`}>{brief.title}</Link>
         </h2>
-        <p>{brief.overview}</p>
+        <p className="card-description">{brief.overview}</p>
+        {featured && <CulturalImage topic={brief.topic} compact />}
         <div className="source-status">
-          {brief.sourceIds.length} linked sources ·{" "}
-          {names.slice(0, 2).join(" · ")}
+          {brief.sections.length} perspectives · {brief.sourceIds.length}{" "}
+          sources
         </div>
         <div className="post-footer">
           <Link className="text-link" href={`/briefs/${brief.id}`}>
-            Read & explore →
+            Read →
           </Link>
           <DemoToggle id={`brief-${brief.id}`} />
         </div>

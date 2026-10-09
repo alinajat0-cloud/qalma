@@ -49,7 +49,7 @@ export function LivingFeed() {
         </div>
         <Interests />
         <div className="feed-tabs" aria-label="Home feeds">
-          {["For You", "Following", "Reading paths"].map((t) => (
+          {["For You", "Following", "New"].map((t) => (
             <button aria-pressed={tab === t} onClick={() => setTab(t)} key={t}>
               {t}
             </button>
@@ -72,8 +72,14 @@ export function LivingFeed() {
               Find a topic to follow →
             </Link>
           </>
-        ) : tab === "Reading paths" ? (
-          readingPaths.map((c) => <CollectionCard key={c.id} collection={c} />)
+        ) : tab === "New" ? (
+          [...briefs]
+            .sort((a, b) =>
+              (b.revision.at(-1)?.date ?? "").localeCompare(
+                a.revision.at(-1)?.date ?? "",
+              ),
+            )
+            .map((b) => <EditorialCard key={b.id} brief={b} />)
         ) : (
           <>
             {ordered.slice(0, 3).map((b, i) => (

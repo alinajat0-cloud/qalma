@@ -37,7 +37,7 @@ export function DiscoveryRail() {
         </p>
       </section>
       <section>
-        <h2>Meet the scholarship</h2>
+        <h2>Authors to follow</h2>
         {authors.slice(0, 3).map((a) => (
           <Link
             className="rail-collection"
@@ -50,7 +50,7 @@ export function DiscoveryRail() {
         ))}
       </section>
       <section>
-        <h2>A place to begin</h2>
+        <h2>Collections</h2>
         {readingPaths.slice(0, 2).map((c) => (
           <Link
             className="rail-collection"
@@ -61,6 +61,15 @@ export function DiscoveryRail() {
             <small>{c.items.length} topics · Reading path</small>
           </Link>
         ))}
+      </section>
+      <section>
+        <h2>Continue learning</h2>
+        <Link className="text-link" href="/learn">
+          Your reading paths →
+        </Link>
+        <Link className="rail-collection" href="/library">
+          Review what you remember →
+        </Link>
       </section>
       <section className="rail-give">
         <span className="eyebrow">FROM UNDERSTANDING TO CARE</span>

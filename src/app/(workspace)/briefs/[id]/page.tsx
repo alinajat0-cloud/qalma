@@ -1,3 +1,5 @@
+import { ReadingRecall } from "@/components/recall";
+import { CulturalImage } from "@/components/cultural-image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { briefs, getSources, topics, readingPaths } from "@/lib/content/corpus";
@@ -21,95 +23,99 @@ export default async function BriefPage({
       <Link href={`/explore/${topic.slug}`} className="text-link">
         ← {topic.title}
       </Link>
-      <header className="article-heading">
-        <span className="eyebrow">
-          {b.type.toUpperCase()} · {topic.category}
-        </span>
-        <h1>{b.title}</h1>
-        <p>{b.overview}</p>
-        <span className="source-status">
-          Original Qalma reading map · {sources.length} linked sources ·
-          Specialist review pending
-        </span>
-      </header>
-      <div className="post-footer">
-        <DemoToggle id={`brief-${b.id}`} />
-        <CollectionPicker item={`brief-${b.id}`} />
-        <DemoToggle kind="Follow" id={`topic-${topic.slug}`} />
-      </div>
-      <nav className="brief-contents" aria-label="On this page">
-        <a href="#perspectives">Perspectives</a>
-        <a href="#sources">Sources</a>
-        <a href="#discussion">Continue the question</a>
-      </nav>
-      <section className="article-prose">
-        <h2>Why the question matters</h2>
-        <p>{b.why}</p>
-      </section>
-      <section className="perspective-list" id="perspectives">
-        <h2>Approaches & context</h2>
-        {b.sections.map((s, i) => (
-          <article className="perspective-card" key={s.label}>
-            <span className="eyebrow">
-              {String(i + 1).padStart(2, "0")} · {s.label}
-            </span>
-            <p>{s.text}</p>
-            <div className="citation-links">
-              {getSources(s.sourceIds).map((c) => (
-                <a key={c.id} href={`#${c.id}`}>
-                  {c.author} · {c.institution} ↓
-                </a>
-              ))}
-            </div>
-          </article>
-        ))}
-      </section>
-      <section id="sources" className="home-section">
-        <h2>Inspect the sources</h2>
-        <p className="muted">
-          Primary references appear first. Source type describes its role; it
-          does not make an interpretation infallible.
-        </p>
-        {sources.map((s) => (
-          <ResearchSource key={s.id} source={s} />
-        ))}
-      </section>
-      <section id="discussion" className="context-panel">
-        <span className="eyebrow">KEEP THE QUESTION OPEN</span>
-        <h2>{b.prompt}</h2>
-        <p>
-          A starting point for your own discussion. No replies or community
-          activity have been invented.
-        </p>
-        <div className="button-row">
-          <Link
-            className="button secondary"
-            href={`/ask?q=${encodeURIComponent(topic.title)}`}
-          >
-            Ask about {topic.title} →
-          </Link>
-          <CreateFlow
-            initialTitle={b.prompt}
-            initialSource={
-              sources.find((s) => s.source_type !== "PUBLIC_DISCUSSION")?.url
-            }
-            discussion
-          />
+      <ReadingRecall brief={b}>
+        <header className="article-heading">
+          <span className="eyebrow">
+            {b.type.toUpperCase()} · {topic.category}
+          </span>
+          <h1>{b.title}</h1>
+          <span className="eyebrow">60-SECOND OVERVIEW</span>
+          <p>{b.overview}</p>
+          <span className="source-status">
+            Original Qalma reading map · {sources.length} linked sources ·
+            Specialist review pending
+          </span>
+        </header>
+        <div className="post-footer">
+          <DemoToggle id={`brief-${b.id}`} />
+          <CollectionPicker item={`brief-${b.id}`} />
+          <DemoToggle kind="Follow" id={`topic-${topic.slug}`} />
         </div>
-        {topic.slug === "free-will-qadr" && b.id !== "wider-qadr" && (
-          <Link href="/briefs/wider-qadr" className="text-link">
-            From the wider discussion: foreknowledge and choice →
-          </Link>
-        )}
-      </section>
-      {related && (
-        <section className="home-section">
-          <h2>Continue your reading</h2>
-          <Link href={`/collections/${related.id}`} className="text-link">
-            {related.title} →
-          </Link>
+        <nav className="brief-contents" aria-label="On this page">
+          <a href="#perspectives">Perspectives</a>
+          <a href="#sources">Sources</a>
+          <a href="#discussion">Continue the question</a>
+        </nav>
+        <CulturalImage topic={b.topic} />
+        <section className="article-prose">
+          <h2>Key ideas</h2>
+          <p>{b.why}</p>
         </section>
-      )}
+        <section className="perspective-list" id="perspectives">
+          <h2>Go deeper</h2>
+          {b.sections.map((s, i) => (
+            <details className="reading-disclosure" key={s.label}>
+              <summary>
+                {String(i + 1).padStart(2, "0")} · {s.label}
+              </summary>
+              <p>{s.text}</p>
+              <div className="citation-links">
+                {getSources(s.sourceIds).map((c) => (
+                  <a key={c.id} href={`/sources/${c.id}`}>
+                    {c.author} · {c.institution} ↓
+                  </a>
+                ))}
+              </div>
+            </details>
+          ))}
+        </section>
+        <details id="sources" className="reading-disclosure">
+          <summary>Sources & further reading · {sources.length}</summary>
+          <p className="muted">
+            Primary references appear first. Source type describes its role; it
+            does not make an interpretation infallible.
+          </p>
+          {sources.map((s) => (
+            <ResearchSource key={s.id} source={s} />
+          ))}
+        </details>
+        <section id="discussion" className="context-panel">
+          <span className="eyebrow">KEEP THE QUESTION OPEN</span>
+          <h2>{b.prompt}</h2>
+          <p>
+            A starting point for your own discussion. No replies or community
+            activity have been invented.
+          </p>
+          <div className="button-row">
+            <Link
+              className="button secondary"
+              href={`/ask?q=${encodeURIComponent(topic.title)}`}
+            >
+              Ask about {topic.title} →
+            </Link>
+            <CreateFlow
+              initialTitle={b.prompt}
+              initialSource={
+                sources.find((s) => s.source_type !== "PUBLIC_DISCUSSION")?.url
+              }
+              discussion
+            />
+          </div>
+          {topic.slug === "free-will-qadr" && b.id !== "wider-qadr" && (
+            <Link href="/briefs/wider-qadr" className="text-link">
+              From the wider discussion: foreknowledge and choice →
+            </Link>
+          )}
+        </section>
+        {related && (
+          <section className="home-section">
+            <h2>Continue your reading</h2>
+            <Link href={`/collections/${related.id}`} className="text-link">
+              {related.title} →
+            </Link>
+          </section>
+        )}
+      </ReadingRecall>
       <details className="moderation-details">
         <summary>Editorial status, limits & corrections</summary>
         <p>

@@ -52,7 +52,7 @@ function Interest({ name }: { name: string }) {
 export function Interests({ expanded = false }: { expanded?: boolean }) {
   const value = useDemoValue("interests");
   const selected = parseInterests(value);
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
   return (
     <details
       className="interest-panel"

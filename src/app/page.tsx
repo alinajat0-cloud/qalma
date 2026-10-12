@@ -15,8 +15,8 @@ export default async function Landing() {
         <Brand />
         <nav aria-label="Public navigation">
           <Link href="/explore">Explore</Link>
-          <Link href="/community">Community</Link>
-          <Link href="/pricing">Membership</Link>
+          <Link href="/learn">Learn</Link>
+          <Link href="/give">Give</Link>
         </nav>
         <Link href="/login" className="button small secondary">
           Sign in <ArrowUpRight size={15} />
@@ -26,29 +26,30 @@ export default async function Landing() {
         <section className="landing-hero">
           <div className="hero-copy">
             <span className="eyebrow">
-              <span className="small-line" /> A HOME FOR CURIOUS MINDS
+              <span className="small-line" /> ISLAMIC LEARNING & RESEARCH
             </span>
             <h1>
-              Islamic knowledge,
+              Learn Islam clearly.
               <br />
-              <em>through people and sources.</em>
+              <em>Remember what you learn.</em>
             </h1>
             <p>
-              Follow a question beyond its first answer. Explore the sources,
-              understand the perspectives, and make space for deeper learning.
+              Ask questions, explore Qur’an, hadith, theology, history and more
+              through trusted sources and scholarship — then use active recall
+              to make the knowledge stick.
             </p>
             <div className="button-row">
-              <Link href="/home" className="button primary">
-                Explore Qalma
-              </Link>
-              <Link href="/ask" className="button secondary">
+              <Link href="/ask" className="button primary">
                 Ask a question
+              </Link>
+              <Link href="/explore" className="button secondary">
+                Explore Qalma
               </Link>
             </div>
             <div className="hero-footnote">
               <span>Qur’an & hadith</span>
               <span>Ideas & history</span>
-              <span>Learning & discussion</span>
+              <span>Learning & recall</span>
             </div>
           </div>
           <div
@@ -56,15 +57,15 @@ export default async function Landing() {
             aria-label="Sources, interpretation and discussion are connected but distinct"
           >
             <div className="composition-top">
-              <span>THE KNOWLEDGE NOTEBOOK</span>
+              <span>HOW QALMA WORKS</span>
               <span>01 / Q</span>
             </div>
             <div className="composition-question">
-              <small>ONE QUESTION. MANY CONNECTIONS.</small>
+              <small>ASK → UNDERSTAND → REMEMBER</small>
               <h2>
-                What does it mean
+                Ask a question,
                 <br />
-                to <em>understand?</em>
+                then <em>build understanding.</em>
               </h2>
             </div>
             <div className="evidence-lines">
@@ -89,9 +90,9 @@ export default async function Landing() {
               <div>
                 <span className="evidence-index">03</span>
                 <div>
-                  <span className="eyebrow">KEEP THE QUESTION OPEN</span>
-                  <h3>Reflection & discussion</h3>
-                  <p>Learning · Community · Your notes</p>
+                  <span className="eyebrow">REMEMBER WHAT YOU LEARN</span>
+                  <h3>Recall & review</h3>
+                  <p>Your readings · Your notes · Your recall</p>
                 </div>
                 <Feather size={23} />
               </div>
@@ -104,16 +105,16 @@ export default async function Landing() {
         <section className="principle-strip">
           <span className="eyebrow">OUR STARTING POINT</span>
           <p>
-            Knowledge deserves more
-            <br className="mobile-break" /> than an answer.
+            Read the evidence.
+            <br className="mobile-break" /> Test your understanding.
           </p>
           <span className="muted">
-            It deserves a source, a context, and room to think.
+            Save what matters and return to it over time.
           </span>
         </section>
         <section className="landing-community">
           <span className="eyebrow">FOLLOW THE SOURCES</span>
-          <h2>Knowledge is better shared.</h2>
+          <h2>Start with a source-linked brief.</h2>
           <p>
             Read real scholarship, compare perspectives, and bring a question of
             your own.
@@ -128,8 +129,8 @@ export default async function Landing() {
             </div>
             <CollectionCard collection={readingPaths[2]} />
           </div>
-          <Link href="/community" className="button secondary">
-            Explore the community →
+          <Link href="/explore" className="button secondary">
+            Explore by subject →
           </Link>
         </section>
         <section className="compact-learning landing-learning">
@@ -143,9 +144,9 @@ export default async function Landing() {
         <section className="landing-closing">
           <span className="eyebrow">EXPLORE THE PREVIEW</span>
           <h2>
-            A considered space.
+            A private place to learn.
             <br />
-            <em>Built one layer at a time.</em>
+            <em>Your notes. Your learning.</em>
           </h2>
           <p>
             Explore connected topics, inspect credible sources, and keep
@@ -158,7 +159,7 @@ export default async function Landing() {
       </main>
       <footer className="public-footer">
         <Brand />
-        <span>A place for knowledge, with context.</span>
+        <span>Islamic learning and research.</span>
         <Link href="/about">About this preview</Link>
       </footer>
     </div>

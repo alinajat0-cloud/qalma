@@ -11,7 +11,10 @@ export async function GET(request: NextRequest) {
     (type === "email" || type === "signup" || type === "magiclink")
   ) {
     const { error } = await client.auth.verifyOtp({ token_hash, type });
-    if (!error) return NextResponse.redirect(new URL("/home", siteUrl()));
+    if (!error)
+      return NextResponse.redirect(
+        new URL(type === "signup" ? "/onboarding" : "/home", siteUrl()),
+      );
   }
   return NextResponse.redirect(new URL("/login?error=expired", siteUrl()));
 }

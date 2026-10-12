@@ -1,3 +1,4 @@
+import { TermText } from "@/components/glossary";
 import { ReadingRecall } from "@/components/recall";
 import { CulturalImage } from "@/components/cultural-image";
 import Link from "next/link";
@@ -30,7 +31,9 @@ export default async function BriefPage({
           </span>
           <h1>{b.title}</h1>
           <span className="eyebrow">60-SECOND OVERVIEW</span>
-          <p>{b.overview}</p>
+          <p>
+            <TermText text={b.overview} />
+          </p>
           <span className="source-status">
             Original Qalma reading map · {sources.length} linked sources ·
             Specialist review pending
@@ -44,12 +47,14 @@ export default async function BriefPage({
         <nav className="brief-contents" aria-label="On this page">
           <a href="#perspectives">Perspectives</a>
           <a href="#sources">Sources</a>
-          <a href="#discussion">Continue the question</a>
+          <a href="#recall">Recall</a>
         </nav>
         <CulturalImage topic={b.topic} />
         <section className="article-prose">
           <h2>Key ideas</h2>
-          <p>{b.why}</p>
+          <p>
+            <TermText text={b.why} />
+          </p>
         </section>
         <section className="perspective-list" id="perspectives">
           <h2>Go deeper</h2>
@@ -58,7 +63,9 @@ export default async function BriefPage({
               <summary>
                 {String(i + 1).padStart(2, "0")} · {s.label}
               </summary>
-              <p>{s.text}</p>
+              <p>
+                <TermText text={s.text} />
+              </p>
               <div className="citation-links">
                 {getSources(s.sourceIds).map((c) => (
                   <a key={c.id} href={`/sources/${c.id}`}>
@@ -79,34 +86,6 @@ export default async function BriefPage({
             <ResearchSource key={s.id} source={s} />
           ))}
         </details>
-        <section id="discussion" className="context-panel">
-          <span className="eyebrow">KEEP THE QUESTION OPEN</span>
-          <h2>{b.prompt}</h2>
-          <p>
-            A starting point for your own discussion. No replies or community
-            activity have been invented.
-          </p>
-          <div className="button-row">
-            <Link
-              className="button secondary"
-              href={`/ask?q=${encodeURIComponent(topic.title)}`}
-            >
-              Ask about {topic.title} →
-            </Link>
-            <CreateFlow
-              initialTitle={b.prompt}
-              initialSource={
-                sources.find((s) => s.source_type !== "PUBLIC_DISCUSSION")?.url
-              }
-              discussion
-            />
-          </div>
-          {topic.slug === "free-will-qadr" && b.id !== "wider-qadr" && (
-            <Link href="/briefs/wider-qadr" className="text-link">
-              From the wider discussion: foreknowledge and choice →
-            </Link>
-          )}
-        </section>
         {related && (
           <section className="home-section">
             <h2>Continue your reading</h2>
@@ -115,6 +94,38 @@ export default async function BriefPage({
             </Link>
           </section>
         )}
+        <details id="discussion" className="reading-disclosure">
+          <summary>Optional discussion</summary>
+          <section className="context-panel">
+            <span className="eyebrow">OPTIONAL DISCUSSION</span>
+            <h2>{b.prompt}</h2>
+            <p>
+              A starting point for your own discussion. No replies or community
+              activity have been invented.
+            </p>
+            <div className="button-row">
+              <Link
+                className="button secondary"
+                href={`/ask?q=${encodeURIComponent(topic.title)}`}
+              >
+                Ask about {topic.title} →
+              </Link>
+              <CreateFlow
+                initialTitle={b.prompt}
+                initialSource={
+                  sources.find((s) => s.source_type !== "PUBLIC_DISCUSSION")
+                    ?.url
+                }
+                discussion
+              />
+            </div>
+            {topic.slug === "free-will-qadr" && b.id !== "wider-qadr" && (
+              <Link href="/briefs/wider-qadr" className="text-link">
+                From the wider discussion: foreknowledge and choice →
+              </Link>
+            )}
+          </section>
+        </details>
       </ReadingRecall>
       <details className="moderation-details">
         <summary>Editorial status, limits & corrections</summary>

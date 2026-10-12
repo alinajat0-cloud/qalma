@@ -28,7 +28,7 @@ export function PublicProfile({ id }: { id?: string }) {
     <>
       <div className="page-heading">
         <span className="eyebrow">YOUR PRIVATE READING SPACE</span>
-        <h1>Follow your curiosity.</h1>
+        <h1>Your profile and interests.</h1>
         <p>
           Your interests, followed topics, and library belong here. Nothing is
           presented as public activity.

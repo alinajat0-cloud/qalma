@@ -3,7 +3,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Qalma",
     short_name: "Qalma",
-    description: "Islamic knowledge, deeply connected.",
+    description: "Learn Islam clearly. Remember what you learn.",
     start_url: "/",
     display: "standalone",
     background_color: "#1F1F1D",

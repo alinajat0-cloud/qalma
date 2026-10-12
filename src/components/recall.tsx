@@ -1,16 +1,20 @@
 "use client";
+import { findTerm, termsIn } from "@/lib/learning/glossary";
+import { TermDetails } from "./glossary";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { briefs, topics } from "@/lib/content/corpus";
 import type { Brief } from "@/lib/content/types";
 import {
   createRecall,
+  createTermRecall,
   parseRecall,
   recallFeedback,
   scheduleRecall,
   type RecallQuestion,
   type Rating,
 } from "@/lib/recall/engine";
+import { track } from "@/lib/privacy/analytics";
 import { setDemoValue, useDemoValue } from "./demo-actions";
 const KEY = "recall:v1";
 function saveQuestions(existing: RecallQuestion[], added: RecallQuestion[]) {
@@ -125,6 +129,7 @@ export function RecallSession({
       setError("Storage unavailable. Your review has not been saved.");
       return;
     }
+    track("recall_reviewed");
     setIndex(index + 1);
     setAnswer("");
     setChecked(false);
@@ -162,13 +167,17 @@ export function RecallSession({
             <button
               className="button primary"
               disabled={!answer.trim()}
-              onClick={() => setChecked(true)}
+              onClick={() => {
+                track("recall_answered");
+                setChecked(true);
+              }}
             >
               Check answer
             </button>
             <button
               className="quiet-button"
               onClick={() => {
+                track("recall_answered");
                 setUnknown(true);
                 setChecked(true);
               }}
@@ -233,11 +242,15 @@ export function ReadingRecall({
   children: React.ReactNode;
 }) {
   const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    setDemoValue(`reading:${brief.id}`, "opened");
+  }, [brief.id]);
   const stored = parseRecall(useDemoValue(KEY));
   const complete = useDemoValue(`lesson:${brief.topic}`);
   const [highlight, setHighlight] = useState(""),
     [note, setNote] = useState(""),
     [showNote, setShowNote] = useState(false),
+    [explain, setExplain] = useState(false),
     [status, setStatus] = useState(""),
     [session, setSession] = useState<RecallQuestion[] | null>(null);
   function select() {
@@ -246,15 +259,23 @@ export function ReadingRecall({
     if (
       selection?.anchorNode &&
       root.current?.contains(selection.anchorNode) &&
-      text.length >= 25 &&
-      createRecall(brief, text).length > 0
+      text.length >= 2 &&
+      text.length <= 4000 &&
+      ([brief.overview, brief.why, ...brief.sections.map((s) => s.text)].some(
+        (p) => p.includes(text),
+      ) ||
+        !!findTerm(text))
     ) {
       setHighlight(text);
+      setExplain(false);
       setStatus("");
     }
   }
   function remember() {
-    const questions = createRecall(brief, highlight);
+    const term = findTerm(highlight);
+    const questions = term
+      ? createTermRecall(term)
+      : createRecall(brief, highlight);
     if (!questions.length) {
       setStatus(
         "Choose a passage from one perspective, at least 25 characters long.",
@@ -283,7 +304,7 @@ export function ReadingRecall({
               onClick={() =>
                 setStatus(
                   setDemoValue(`highlight:${brief.id}`, highlight)
-                    ? "Passage saved to Library → Notes."
+                    ? "Passage saved to Library → Highlights."
                     : "Storage unavailable.",
                 )
               }
@@ -296,13 +317,50 @@ export function ReadingRecall({
             >
               Add note
             </button>
-            <button className="button secondary small" onClick={remember}>
+            <button
+              className="button secondary small"
+              disabled={
+                !findTerm(highlight) && !createRecall(brief, highlight).length
+              }
+              onClick={remember}
+            >
               Remember this
+            </button>
+            <button className="quiet-button" onClick={() => setExplain(true)}>
+              Explain term
+            </button>
+            <button className="quiet-button" onClick={() => setExplain(true)}>
+              Translate / clarify
             </button>
             <button className="quiet-button" onClick={() => setHighlight("")}>
               Dismiss
             </button>
           </div>
+          {explain && (
+            <div className="highlight-explanation">
+              {(findTerm(highlight)
+                ? [findTerm(highlight)!]
+                : termsIn(highlight)
+              ).length ? (
+                (findTerm(highlight)
+                  ? [findTerm(highlight)!]
+                  : termsIn(highlight)
+                )
+                  .slice(0, 2)
+                  .map((term) => <TermDetails key={term.id} term={term} />)
+              ) : (
+                <>
+                  <h3>In simpler context</h3>
+                  <p>{brief.overview}</p>
+                  <p className="demo-note">
+                    This is the article’s existing overview, not a new
+                    translation. No approved translation is available for the
+                    selected text; check the linked original source.
+                  </p>
+                </>
+              )}
+            </div>
+          )}
           {showNote && (
             <label>
               Private note

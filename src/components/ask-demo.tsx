@@ -8,11 +8,13 @@ import { ResearchSource } from "./editorial-ui";
 import { DemoToggle } from "./demo-actions";
 import { CreateFlow } from "./create-flow";
 import { AcademicLiterature } from "./academic-literature";
+import { TermText } from "./glossary";
+import { track } from "@/lib/privacy/analytics";
 const examples = [
   "Is our fate written for us and to what extent is it dependent on us?",
   "Why are there different schools of law?",
   "How did hadith transmission work?",
-  "Women in scholarship",
+  "What does remembering Allah mean?",
 ];
 export function AskDemo({ initial = "" }: { initial?: string }) {
   const [q, setQ] = useState(initial),
@@ -25,6 +27,7 @@ export function AskDemo({ initial = "" }: { initial?: string }) {
   const input = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
     if (!submitted) return;
+    track("ask_answer_opened");
     let active = true;
     semanticSearch(submitted)
       .then((hits) => {
@@ -56,6 +59,7 @@ export function AskDemo({ initial = "" }: { initial?: string }) {
       b.topic === answer?.topic?.slug && b.type !== "From the Wider Discussion",
   );
   function ask(value: string) {
+    track("ask_submitted");
     setQ(value);
     setSubmitted(value.trim());
     setStatus(
@@ -83,7 +87,7 @@ export function AskDemo({ initial = "" }: { initial?: string }) {
           placeholder="Ask in your own words…"
         />
         <div className="ask-controls">
-          <small>One question. A thoughtful place to begin.</small>
+          <small>Find a cited explanation and related reading.</small>
           <button className="button primary small" disabled={!q.trim()}>
             Ask →
           </button>
@@ -122,11 +126,11 @@ export function AskDemo({ initial = "" }: { initial?: string }) {
               <section className="article-prose">
                 <h3>Short answer</h3>
                 <p>
-                  {brief.overview} {brief.why}
+                  <TermText text={`${brief.overview} ${brief.why}`} />
                 </p>
                 {answer.sections.slice(0, 4).map((s) => (
                   <p key={s.label}>
-                    {s.text}{" "}
+                    <TermText text={s.text} />{" "}
                     <a
                       className="text-link"
                       href={`/sources/${s.sourceIds[0]}`}
@@ -194,8 +198,11 @@ export function AskDemo({ initial = "" }: { initial?: string }) {
                 <Link className="rail-collection" href={`/briefs/${brief.id}`}>
                   Go deeper: {brief.title} →
                 </Link>
-                <Link className="rail-collection" href="/community">
-                  Community discussion →
+                <Link
+                  className="rail-collection"
+                  href={`/briefs/${brief.id}#recall`}
+                >
+                  Test yourself on this reading →
                 </Link>
               </section>
               <AcademicLiterature

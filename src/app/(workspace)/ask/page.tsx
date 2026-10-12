@@ -12,8 +12,8 @@ export default async function Ask({
         <span className="eyebrow">ASK QALMA</span>
         <h1>Start with your question.</h1>
         <p>
-          Retrieve a reading map, compare perspectives, and inspect the
-          evidence.
+          Get a cited explanation, compare scholarly perspectives and find your
+          next reading.
         </p>
       </div>
       <AskDemo

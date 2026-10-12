@@ -1,5 +1,14 @@
-import { LivingFeed } from "@/components/living-feed";
+import { LearningHome } from "@/components/learning-home";
 export const metadata = { title: "Home" };
 export default function Home() {
-  return <LivingFeed />;
+  return (
+    <LearningHome
+      date={new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Europe/London",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).format(new Date())}
+    />
+  );
 }

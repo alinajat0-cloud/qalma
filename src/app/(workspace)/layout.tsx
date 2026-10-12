@@ -1,6 +1,6 @@
 export const dynamic = "force-dynamic";
+import { LearningEvents } from "@/components/learning-events";
 import { Brand } from "@/components/brand";
-import { CreateFlow } from "@/components/create-flow";
 import { Navigation } from "@/components/navigation";
 import { requireViewer } from "@/lib/auth/session";
 import { signOut } from "@/app/auth/actions";
@@ -15,11 +15,11 @@ export default async function WorkspaceLayout({
   const name = viewer.profile?.display_name || "Reader";
   return (
     <div className="workspace">
+      <LearningEvents />
       <aside className="sidebar">
         <Brand />
         <div className="nav-spacer" />
         <Navigation />
-        <CreateFlow />
         <div className="sidebar-bottom">
           <Navigation secondary />
           <div className="sidebar-user">
@@ -30,7 +30,7 @@ export default async function WorkspaceLayout({
               <strong>{viewer.user ? name : "Your reading space"}</strong>
               <small>
                 {viewer.mode === "preview"
-                  ? "Read-only preview"
+                  ? "Private browser preview"
                   : "Beta member"}
               </small>
             </div>
@@ -50,18 +50,22 @@ export default async function WorkspaceLayout({
             <Brand />
           </div>
           <div>
-            <CreateFlow compact />
+            <Link href="/learn" className="mobile-learn text-link">
+              Learn →
+            </Link>
             <details className="mobile-menu">
               <summary>Menu</summary>
               <nav aria-label="More navigation">
                 <Link href="/library">Library</Link>
-                <Link href="/profile">Profile</Link>
+                <Link href="/my-qalma">My Qalma</Link>
+                <Link href="/glossary">Glossary</Link>
+                <Link href="/community">Discussion</Link>
                 <Link href="/give">Give</Link>
                 <Link href="/settings">Settings</Link>
               </nav>
             </details>
             <span className="beta-pill">
-              {viewer.mode === "preview" ? "READ-ONLY PREVIEW" : "EARLY ACCESS"}
+              {viewer.mode === "preview" ? "LEARNING PREVIEW" : "EARLY ACCESS"}
             </span>
           </div>
         </header>
@@ -69,7 +73,7 @@ export default async function WorkspaceLayout({
           {children}
         </main>
         <footer className="workspace-footer">
-          <span>Qalma · Research preview 05</span>
+          <span>Qalma · Learning preview 06</span>
           <Link href="/about">Approach & community principles</Link>
         </footer>
       </div>

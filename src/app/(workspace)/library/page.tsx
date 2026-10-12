@@ -5,8 +5,11 @@ export default function Library() {
     <>
       <div className="page-heading">
         <span className="eyebrow">YOUR LIBRARY</span>
-        <h1>Worth returning to.</h1>
-        <p>Your collections and the things you want to read again.</p>
+        <h1>Your personal knowledge library.</h1>
+        <p>
+          Find your saved readings, notes, highlights, glossary terms and recall
+          reviews.
+        </p>
       </div>
       <LibraryDemo />
     </>

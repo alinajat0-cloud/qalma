@@ -50,7 +50,7 @@ export async function authenticate(
       password: password.data,
       options: {
         data: { display_name: name.data },
-        emailRedirectTo: `${siteUrl()}/auth/callback`,
+        emailRedirectTo: `${siteUrl()}/auth/callback?next=/onboarding`,
       },
     });
     if (error)
@@ -75,7 +75,7 @@ export async function authenticate(
       };
   } else return { error: "Choose a valid sign-in method." };
   revalidatePath("/", "layout");
-  redirect("/home");
+  redirect(mode === "signup" ? "/onboarding" : "/home");
 }
 export async function googleSignIn() {
   const client = await createClient();

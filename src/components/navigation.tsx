@@ -14,10 +14,11 @@ import {
 } from "lucide-react";
 const items = [
   { href: "/home", name: "Home", icon: House },
-  { href: "/explore", name: "Explore", icon: Compass },
   { href: "/ask", name: "Ask", icon: Sparkles },
-  { href: "/community", name: "Community", icon: MessageSquare },
+  { href: "/explore", name: "Explore", icon: Compass },
   { href: "/learn", name: "Learn", icon: BookOpen },
+  { href: "/library", name: "Library", icon: Library },
+  { href: "/give", name: "Give", icon: HeartHandshake },
 ];
 export function Navigation({
   secondary = false,
@@ -29,9 +30,8 @@ export function Navigation({
   const pathname = usePathname();
   const links = secondary
     ? [
-        { href: "/library", name: "Library", icon: Library },
-        { href: "/give", name: "Give", icon: HeartHandshake },
-        { href: "/profile", name: "Profile", icon: UserRound },
+        { href: "/my-qalma", name: "My Qalma", icon: UserRound },
+        { href: "/community", name: "Discussion", icon: MessageSquare },
       ]
     : items;
   return (

@@ -1,3 +1,5 @@
+import { dailyItems } from "./learning/daily";
+import { glossary } from "./learning/glossary";
 import {
   topics,
   sources,
@@ -15,6 +17,22 @@ export type SearchResult = {
   terms: string;
 };
 export const searchIndex: SearchResult[] = [
+  ...dailyItems.map((d) => ({
+    id: `daily-${d.id}`,
+    kind: "Daily",
+    title: d.title,
+    detail: d.source,
+    href: d.href,
+    terms: d.context,
+  })),
+  ...glossary.map((t) => ({
+    id: `term-${t.id}`,
+    kind: "Glossary",
+    title: t.title,
+    detail: t.literal,
+    href: `/glossary/${t.id}`,
+    terms: `${t.arabic} ${t.meaning} ${t.aliases.join(" ")}`,
+  })),
   ...topics.map((t) => ({
     id: `topic-${t.slug}`,
     kind: "Topics",

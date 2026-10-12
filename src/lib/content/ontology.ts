@@ -59,6 +59,13 @@ export const ontology = [
   ],
 ] as const;
 export const conceptAliases: Record<string, string[]> = {
+  dhikr: [
+    "remembering Allah",
+    "remembrance of Allah",
+    "remember God",
+    "zikr",
+    "zikir",
+  ],
   "free-will-qadr": [
     "fate",
     "destiny",

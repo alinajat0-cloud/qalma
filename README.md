@@ -33,7 +33,7 @@ npm run build
 npm start
 ```
 
-Tests use Vitest and an isolated PGlite PostgreSQL instance. Both actual migrations are executed against a minimal Supabase Auth contract. No remote database is touched.
+Tests use Vitest and an isolated PGlite PostgreSQL instance. All three actual migrations are executed against a minimal Supabase Auth contract. No remote database is touched.
 
 ## Architecture
 
@@ -81,3 +81,7 @@ Never use `--prod` for this editorial preview, never commit `.env` files, and ne
 ### Iteration five
 
 The current build adds on-device semantic Ask search, live scholarly metadata discovery, museum imagery, progressive reading and a browser-local Recall library. See [iteration-five notes](docs/fifth-iteration.md) for architecture, verification and remaining provider-dependent limitations. No environment variables are required for the preview. Model assets download to the browser on first Ask use; network failure falls back to the local concept index. Recall uses transparent local feedback rather than a connected generative evaluator.
+
+### Iteration six — learning-first preview
+
+Home now leads with a clear learning promise, one daily item and subject guides. New routes cover ten subjects, eleven glossary terms, onboarding, My Qalma, two humanitarian context briefs and an admin Give workspace. Library separates highlights, glossary and recall. See [iteration-six delivery and limitations](docs/sixth-iteration.md). No new credentials or production database changes are required.

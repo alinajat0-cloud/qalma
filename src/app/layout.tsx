@@ -3,11 +3,11 @@ import "./globals.css";
 import { siteUrl } from "@/lib/config";
 export const metadata: Metadata = {
   title: {
-    default: "Qalma — Islamic knowledge, deeply connected",
+    default: "Qalma — Learn Islam clearly. Remember what you learn.",
     template: "%s · Qalma",
   },
   description:
-    "Explore Islamic knowledge through sources, connected ideas, thoughtful discussion, and active learning.",
+    "Ask Islamic questions, explore trusted sources and scholarship, then use active recall to remember what you learn.",
   metadataBase: new URL(siteUrl()),
   applicationName: "Qalma",
   icons: {
@@ -18,9 +18,9 @@ export const metadata: Metadata = {
   },
   openGraph: {
     siteName: "Qalma",
-    title: "Qalma — Islamic knowledge, deeply connected",
+    title: "Qalma — Learn Islam clearly. Remember what you learn.",
     description:
-      "Explore Islamic knowledge through sources, connected ideas, and thoughtful learning.",
+      "Islamic learning and research, with cited explanations, a native glossary and active recall.",
     images: [
       {
         url: "/brand/qalma-share.png",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Qalma — Islamic knowledge, deeply connected",
+    title: "Qalma — Learn Islam clearly. Remember what you learn.",
     images: ["/brand/qalma-share.png"],
   },
 };

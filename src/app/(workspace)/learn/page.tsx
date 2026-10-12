@@ -1,21 +1,22 @@
 import { LearnDemo } from "@/components/learn-demo";
-import { DemoNote } from "@/components/demo-actions";
-export const metadata = { title: "Learn" };
-export default async function Learn({
-  searchParams,
-}: {
-  searchParams: Promise<{ view?: string }>;
-}) {
-  await searchParams;
+import { LearningDashboard } from "@/components/learning-dashboard";
+export const metadata = { title: "Learn & recall" };
+export default function Learn() {
   return (
     <>
-      <div className="page-heading">
-        <span className="eyebrow">LEARN AT YOUR OWN PACE</span>
-        <h1>Read. Recall. Return.</h1>
-        <p>Keep building understanding, one thoughtful session at a time.</p>
-      </div>
-      <DemoNote />
-      <LearnDemo />
+      <header className="page-heading">
+        <span className="eyebrow">LEARN</span>
+        <h1>Remember what you study.</h1>
+        <p>
+          Turn readings and highlights into recall questions, then review them
+          over time.
+        </p>
+      </header>
+      <LearningDashboard />
+      <section className="home-section">
+        <h2>Learning paths</h2>
+        <LearnDemo />
+      </section>
     </>
   );
 }

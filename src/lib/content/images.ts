@@ -26,12 +26,7 @@ export const culturalImages: CulturalArtwork[] = [
     alt: "Early Qur’an folio with angular black calligraphy and coloured vowel marks on parchment",
     caption:
       "A Qur’an folio, probably Syria. Ink and gold on parchment; a material witness to the manuscript tradition, not an illustration of a theological position.",
-    topics: [
-      "free-will-qadr",
-      "tafsir",
-      "quran-translations",
-      "meccan-medinan",
-    ],
+    topics: ["tafsir"],
   },
   {
     id: "met-451699",
@@ -46,12 +41,7 @@ export const culturalImages: CulturalArtwork[] = [
     alt: "Engraved brass planispheric astrolabe with pierced circular star map",
     caption:
       "A seventeenth-century astronomical instrument. Shown as a later example of scientific material culture, not as an object belonging to an earlier philosopher.",
-    topics: [
-      "islam-science",
-      "islamic-golden-age",
-      "abbasid-translation",
-      "ibn-sina",
-    ],
+    topics: ["islam-science"],
   },
   {
     id: "met-453211",
@@ -66,7 +56,7 @@ export const culturalImages: CulturalArtwork[] = [
     alt: "Architectural tile with raised calligraphy and blue and turquoise ornament",
     caption:
       "An architectural tile from an Ilkhanid prayer niche in Iran. Material context for religious spaces and patronage; not a depiction of a named person.",
-    topics: ["waqf", "charity"],
+    topics: ["waqf"],
   },
 ];
 export const imageForTopic = (topic: string) =>

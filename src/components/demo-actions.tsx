@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/lib/privacy/analytics";
 import { useState, useSyncExternalStore } from "react";
 const event = "qalma-demo-change";
 function subscribe(cb: () => void) {
@@ -25,7 +26,26 @@ export function useDemoValue(key: string) {
 }
 export function setDemoValue(key: string, value: string) {
   try {
+    if (key === "recall:v1") {
+      const previous = JSON.parse(
+        localStorage.getItem(`qalma-demo:${key}`) ?? "[]",
+      );
+      const next = JSON.parse(value);
+      if (
+        Array.isArray(previous) &&
+        Array.isArray(next) &&
+        next.some((q) => !previous.some((p) => p.id === q.id))
+      )
+        track("recall_item_created");
+    }
     localStorage.setItem(`qalma-demo:${key}`, value);
+    if (key.startsWith("Save:brief-") && value === "yes")
+      track("article_saved");
+    if (key.startsWith("Save:daily-") && value === "yes")
+      track("daily_item_saved");
+    if (key.startsWith("lesson:") && value === "done")
+      track("article_completed");
+    if (key.startsWith("highlight:")) track("highlight_created");
     window.dispatchEvent(new Event(event));
     return true;
   } catch {

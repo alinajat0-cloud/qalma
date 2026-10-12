@@ -4,6 +4,7 @@ import Link from "next/link";
 import { searchIndex } from "@/lib/discovery";
 import { useLocalState, DemoToggle } from "./demo-actions";
 import { PrivateNote, CollectionPicker } from "./content-tools";
+import { glossary } from "@/lib/learning/glossary";
 import { RecallDashboard } from "./recall";
 export function LibraryDemo() {
   const [tab, setTab] = useState("Saved"),
@@ -16,12 +17,21 @@ export function LibraryDemo() {
   );
   const notes = Object.entries(state).filter(
     ([key, value]) =>
-      (key.startsWith("note:") || key.startsWith("highlight:")) && value,
+      (tab === "Highlights"
+        ? key.startsWith("highlight:")
+        : key.startsWith("note:")) && value,
   );
   return (
     <>
-      <div className="feed-tabs" aria-label="Library sections">
-        {["Saved", "Collections", "Notes", "Recall"].map((t) => (
+      <div className="feed-tabs library-tabs" aria-label="Library sections">
+        {[
+          "Saved",
+          "Collections",
+          "Notes",
+          "Highlights",
+          "Glossary",
+          "Recall",
+        ].map((t) => (
           <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>
             {t}
           </button>
@@ -38,7 +48,29 @@ export function LibraryDemo() {
           <span className="eyebrow">PRIVATE COLLECTION</span>
           <h2>Things I want to understand →</h2>
         </Link>
-      ) : tab === "Notes" ? (
+      ) : tab === "Glossary" ? (
+        <>
+          <h2>Your glossary</h2>
+          {glossary
+            .filter(
+              (t) =>
+                state[`glossary:${t.id}`] === "yes" ||
+                state[`Save:term-${t.id}`] === "yes",
+            )
+            .map((t) => (
+              <Link
+                className="rail-collection"
+                key={t.id}
+                href={`/glossary/${t.id}`}
+              >
+                {t.title} · {t.literal} →
+              </Link>
+            ))}
+          <Link className="text-link" href="/glossary">
+            Find a term to add →
+          </Link>
+        </>
+      ) : tab === "Notes" || tab === "Highlights" ? (
         <>
           {notes.length ? (
             notes.map(([key, value]) => {
@@ -105,7 +137,7 @@ export function LibraryDemo() {
           ))}
           {!results.length && (
             <div className="empty-panel">
-              <h2>Something worth returning to.</h2>
+              <h2>Save your first reading.</h2>
               <p>Save a topic, source, brief or Ask answer.</p>
               <Link href="/explore" className="text-link">
                 Find your first reading →

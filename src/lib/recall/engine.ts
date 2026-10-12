@@ -1,3 +1,4 @@
+import { glossary, type GlossaryTerm } from "../learning/glossary";
 import { z } from "zod";
 import { briefs, getSources } from "../content/corpus";
 import type { Brief } from "../content/types";
@@ -110,7 +111,41 @@ export function createRecall(
   );
   return questions;
 }
+export function createTermRecall(
+  term: GlossaryTerm,
+  now = new Date(),
+): RecallQuestion[] {
+  const passage = `${term.title} (${term.arabic}), root ${term.root}: ${term.literal}. ${term.meaning}`;
+  return [
+    {
+      id: `term-${term.id}-${hash(passage)}`,
+      briefId: `glossary-${term.id}`,
+      topic: term.topics[0],
+      kind: "Explanation",
+      prompt: `Explain ${term.title} in your own words. How does its literal meaning relate to its contextual use?`,
+      passage,
+      sourceIds: term.sourceIds,
+      due: now.toISOString(),
+      reviews: 0,
+      interval: 0,
+    },
+  ];
+}
 export function groundedQuestion(q: RecallQuestion): boolean {
+  if (q.briefId.startsWith("glossary-")) {
+    const term = glossary.find((t) => `glossary-${t.id}` === q.briefId);
+    return (
+      !!term &&
+      createTermRecall(term).some(
+        (item) =>
+          item.id === q.id &&
+          item.prompt === q.prompt &&
+          item.topic === q.topic &&
+          item.passage === q.passage &&
+          item.sourceIds.join() === q.sourceIds.join(),
+      )
+    );
+  }
   const b = briefs.find((b) => b.id === q.briefId);
   if (
     !b ||

@@ -31,6 +31,9 @@ beforeAll(async () => {
     ),
   );
   await db.exec(
+    readFileSync("supabase/migrations/202610110001_learning_give.sql", "utf8"),
+  );
+  await db.exec(
     `insert into auth.users(id,raw_user_meta_data) values ('${alice}','{"display_name":"Alice"}'),('${bob}','{"display_name":"Bob","role":"admin"}');`,
   );
 });
@@ -248,5 +251,81 @@ describe("Editorial database publication boundary", () => {
     expect(
       (await asUser(bob, "select * from public.content_review_events")).rows,
     ).toEqual([]);
+  });
+});
+
+describe("Fundraiser approval, audit and publication boundaries", () => {
+  const adminId = "10000000-0000-4000-8000-000000000003";
+  it("rejects member writes and enforces draft → review → approval → publish", async () => {
+    await db.exec(
+      `insert into auth.users(id) values ('${adminId}'); update user_roles set role='admin' where user_id='${adminId}';`,
+    );
+    const record = {
+      id: "appeal-test",
+      state: "draft",
+      title: "Test appeal",
+      sourceUrl:
+        "https://www.unicef.org.uk/donate/children-in-gaza-crisis-appeal/",
+      verification: "official_source_checked",
+      lastVerified: new Date().toISOString().slice(0, 10),
+      reviewNote: "Source and destination checked for this test.",
+      dataMode: "unknown",
+      revision: 1,
+    };
+    const insert = `insert into giving_records(id,data,state) values ('appeal-test','${JSON.stringify(record)}','draft')`;
+    await expect(asUser(bob, insert)).rejects.toThrow();
+    await asUser(adminId, insert);
+    expect((await asUser(bob, "select id from giving_records")).rows).toEqual(
+      [],
+    );
+    const move = (state: string) =>
+      asUser(
+        adminId,
+        `update giving_records set state='${state}',data=jsonb_set(data,'{state}','"${state}"') where id='appeal-test'`,
+      );
+    await expect(move("published")).rejects.toThrow(
+      /Invalid review transition/,
+    );
+    await move("pending_review");
+    await move("approved");
+    await move("published");
+    expect((await asUser(bob, "select id from giving_records")).rows).toEqual([
+      { id: "appeal-test" },
+    ]);
+    await db.exec("set role anon");
+    try {
+      expect((await db.query("select id from giving_records")).rows).toEqual([
+        { id: "appeal-test" },
+      ]);
+    } finally {
+      await db.exec("reset role");
+    }
+    await expect(
+      asUser(
+        adminId,
+        `update giving_records set data=jsonb_set(data,'{title}','"Changed claim"') where id='appeal-test'`,
+      ),
+    ).rejects.toThrow(/Changed facts must return to review/);
+    await expect(
+      asUser(adminId, "delete from giving_review_events"),
+    ).rejects.toThrow();
+    expect(
+      (
+        await asUser<{ next_state: string }>(
+          adminId,
+          "select next_state from giving_review_events order by id",
+        )
+      ).rows.map((r) => r.next_state),
+    ).toEqual(["draft", "pending_review", "approved", "published"]);
+    expect(
+      (await asUser(bob, "select * from giving_review_events")).rows,
+    ).toEqual([]);
+    await move("draft");
+    await asUser(
+      adminId,
+      `update giving_records set data=jsonb_set(data,'{lastVerified}','"2020-01-01"') where id='appeal-test'`,
+    );
+    await move("pending_review");
+    await expect(move("approved")).rejects.toThrow(/Fresh verification/);
   });
 });

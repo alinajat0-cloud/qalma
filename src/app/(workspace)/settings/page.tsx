@@ -1,3 +1,4 @@
+import { PrivacyControls } from "@/components/private-tools";
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 import { PageHeading } from "@/components/ui/page-heading";
@@ -10,6 +11,7 @@ export default function Settings() {
         title="Settings"
         description="Account and membership information."
       />
+      <PrivacyControls />
       <div className="settings-panel">
         <ShieldCheck className="gold-text" aria-hidden="true" />
         <h2>Beta access</h2>

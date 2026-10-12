@@ -19,8 +19,18 @@ export function EditorialCard({
     >
       <div className="post-content">
         <div className="editorial-kicker">
-          <span className="post-type">{brief.type}</span>
-          <span>{topic.category}</span>
+          <span className="post-type">
+            {brief.type === "Qalma Brief"
+              ? "Qalma Brief"
+              : brief.type === "Research Spotlight"
+                ? "Research"
+                : "Reading"}
+          </span>
+          <span>
+            {brief.type === "From the Wider Discussion"
+              ? "External discussion"
+              : topic.category}
+          </span>
         </div>
         <h2>
           <Link href={`/briefs/${brief.id}`}>{brief.title}</Link>
@@ -85,9 +95,7 @@ export function ResearchSource({ source: s }: { source: ContentSource }) {
 export function CollectionCard({ collection: c }: { collection: ReadingPath }) {
   return (
     <article className="collection-card">
-      <span className="eyebrow">
-        QALMA READING PATH · {c.items.length} TOPICS
-      </span>
+      <span className="eyebrow">LEARNING PATH · {c.items.length} TOPICS</span>
       <h3>
         <Link href={`/collections/${c.id}`}>{c.title}</Link>
       </h3>

@@ -4519,3 +4519,15 @@ progress::-moz-progress-bar {
     gap: 0.25rem;
   }
 }
+
+/* Reading hierarchy and comfortable controls, within the locked Qalma palette. */
+.full-reading { scroll-margin-top: 6rem; }
+.reading-section { margin-block: 3.5rem; }
+.reading-section h3 { margin-top: 1.7rem; font-size: 1rem; }
+.full-reading p { line-height: 1.85; }
+.full-reading li { margin-block: 1rem; line-height: 1.75; }
+.brief-reading .post-footer, .brief-contents, .citation-links { gap: .9rem; flex-wrap: wrap; }
+.brief-reading .button, .recall-panel .filter-row button { min-height: 44px; }
+.glossary-alphabet { flex-wrap: wrap; gap: .5rem; margin-block: 1.5rem; }
+.glossary-alphabet button { min-width: 42px; min-height: 44px; }
+.glossary-alphabet button[aria-pressed="true"] { background: #0F4D3C; color: #F7F3E9; border-color: #C9A96B; }

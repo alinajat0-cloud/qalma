@@ -1,0 +1,80 @@
+{
+  "dhikr": {
+    "paragraphs": [
+      "Dhikr means remembrance or mention. In Islamic practice it commonly means remembering Allah through speech, attention and the heart. It can include repeated phrases, but the concept is wider than saying words aloud. Qur’an 13:28 connects remembrance of God with tranquillity of the heart.",
+      "The lexical root helps explain the word, while the passage gives its particular setting. A dictionary definition alone does not establish every devotional practice associated with dhikr. Different teachers and traditions discuss different forms, including individual remembrance and organised gatherings. Those practices should be examined with their own evidence.",
+      "In simple terms, dhikr is a repeated turning of attention toward God. Recitation can support that attention; an impressive count is not itself proof of inner attentiveness. Qalma’s counter is a personal aid, not a measure of someone’s spiritual worth. To learn more, read the verse in context, explore the word’s range of meanings and distinguish a general teaching about remembrance from a claim that one particular method is prescribed."
+    ],
+    "themes": [
+      "Remembrance",
+      "Speech and attention",
+      "Context and devotional practice"
+    ],
+    "sourceIds": ["lexicon-dhikr", "quran-13-28"]
+  },
+  "madhhab": {
+    "paragraphs": [
+      "The four best-known Sunni madhhabs are the Hanafi, Maliki, Shafi‘i and Hanbali schools. They are traditions of legal reasoning developed around influential scholars and generations of students. Their differences concern how evidence is understood and applied, not four different Qur’ans. Other Islamic legal traditions also exist; “four” describes the prominent Sunni schools, not every Muslim approach to law.",
+      "Scholars can differ over the reliability or meaning of a report, the relationship between texts, and the use of legal reasoning. A school preserves an accumulated method and body of debate. It is more than a founder’s personal list of opinions. The linked SeekersGuidance introductions explain why following a coherent method can matter for someone who is not a specialist. That is a traditional Sunni explanation, not a neutral description of every contemporary view.",
+      "In practice, learning why a position is held is more useful than counting how many scholars support it. A difference may be recognised within the tradition without every conceivable opinion being equally supported. For your own practice, consult a qualified teacher who can explain the relevant school and circumstances."
+    ],
+    "themes": [
+      "Four Sunni schools",
+      "Methods of interpretation",
+      "Internal and wider diversity"
+    ],
+    "sourceIds": ["sg-madhhab", "sg-approach"]
+  },
+  "al-andalus": {
+    "paragraphs": [
+      "Al-Andalus refers to territories in the Iberian Peninsula under Muslim rule at different times, not one unchanging state. Its history includes changing dynasties, intellectual exchange, conflict and the movement of ideas across religious and linguistic boundaries. It should not be reduced either to a perfect age of harmony or to a single story of permanent hostility.",
+      "One useful route into this history is Ibn Rushd, the Cordoban philosopher and jurist. The Stanford reference explains his work in its intellectual setting. Another reference traces how Arabic and Islamic philosophy entered Latin European discussion through translation and interpretation. These sources illuminate an important part of Andalusi intellectual life, but they do not provide a complete political chronology or describe every community’s experience.",
+      "When asking what happened there, specify whether you want political history, daily life, architecture or the transmission of knowledge. Those questions need different evidence. Qalma’s current reading concentrates on intellectual exchange and its limits. It distinguishes the movement of ideas from romantic claims that every period or place had the same social conditions. A fuller historical survey remains an editorial expansion."
+    ],
+    "themes": [
+      "Iberian Muslim societies",
+      "Translation and intellectual exchange",
+      "Changing historical conditions"
+    ],
+    "sourceIds": ["sep-ibn-rushd", "sep-arabic-islamic-influence"]
+  },
+  "islam-science": {
+    "paragraphs": [
+      "There is no single relationship called “Islam versus science.” Scientific inquiry investigates natural processes; religious and philosophical arguments may also ask about meaning, dependence, purpose and ethical limits. Whether a conflict exists depends on the particular scientific claim and the particular interpretation being compared.",
+      "Historical Muslim thinkers worked on natural philosophy, mathematics and astronomy while disagreeing about how these disciplines related to metaphysics and revelation. The Stanford references document those debates. That history challenges the idea that Muslim intellectual life was uniformly hostile to inquiry, but it does not prove that every modern scientific theory fits every religious reading.",
+      "A useful approach is to name the issue: evolution, cosmology, causation and medical ethics are not interchangeable questions. Ask what evidence supports the scientific claim and whether the religious claim is explicit in a text or depends on an interpretation. Scientific success does not by itself settle every metaphysical question; a theological conviction does not remove the need for empirical evidence about nature. Qalma can map these distinctions and point to scholarship, while a detailed answer needs a more specific question."
+    ],
+    "themes": [
+      "Natural inquiry",
+      "Historical scholarship",
+      "Specific claims and interpretations"
+    ],
+    "sourceIds": ["sep-arabic-islamic-natural", "sep-arabic-islamic-phil-math"]
+  },
+  "ai-ethics": {
+    "paragraphs": [
+      "There is no single settled Islamic ruling covering every use of artificial intelligence. The relevant questions concern what a system does, who it affects and whether its use respects responsibilities such as honesty, fairness, privacy and accountability. A tool that helps organise research raises different questions from one used to deceive people or make an unreviewable decision about them.",
+      "The linked contemporary essay offers an Islamic ethical perspective, while the philosophical reference supplies background on mind and cognition. Neither turns a fluent machine response into religious authority. AI can produce convincing errors, omit disagreement or attribute claims to sources that do not support them. These risks matter especially when a user expects a ruling or a trustworthy quotation.",
+      "For study, use AI to help locate and explain material, then examine the original evidence. Distinguish the model’s output from the source and keep responsibility with identifiable people. Scholars and practitioners may disagree about particular applications and about what safeguards are sufficient. Qalma’s answer is therefore a framework for examining a use case, not a blanket declaration that all AI is either permissible or forbidden."
+    ],
+    "themes": [
+      "Purpose and effects",
+      "Truthfulness and accountability",
+      "Human responsibility"
+    ],
+    "sourceIds": ["sapience-ai", "sep-arabic-islamic-mind"]
+  },
+  "al-ghazali": {
+    "paragraphs": [
+      "Abu Hamid al-Ghazali was a major Muslim scholar whose work joined law, theology, philosophical criticism and spiritual formation. He is especially associated with the Revival of the Religious Sciences and the Incoherence of the Philosophers. Calling him simply “anti-philosophy” misses the care with which he studied and used philosophical arguments.",
+      "The Stanford reference explains his engagement with the philosophers and his criticism of particular conclusions. His objections were not a rejection of all reasoning or all branches of knowledge. His concern with spiritual life also did not mean that legal scholarship ceased to matter. These different parts of his work need to be read together rather than reduced to a single dramatic story.",
+      "One useful distinction is between using a method and accepting every conclusion reached through it. A thinker can employ rigorous argument while disputing another philosopher’s metaphysics. Another is between outward learning and the formation of intention and character. Qalma’s related readings place Ghazali within wider debates about causation, knowledge and spiritual practice. Later thinkers received and criticised his work in different ways; he is an influential participant in a continuing conversation, not its final or only voice."
+    ],
+    "themes": [
+      "Law and theology",
+      "Philosophical criticism",
+      "Spiritual formation"
+    ],
+    "sourceIds": ["sep-al-ghazali", "sep-arabic-islamic-causation"]
+  }
+}

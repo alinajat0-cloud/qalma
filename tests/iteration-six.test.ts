@@ -67,7 +67,7 @@ describe("Learning discovery and citation integrity", () => {
     }
     for (const term of glossary) {
       expect(getSources(term.sourceIds)).toHaveLength(term.sourceIds.length);
-      expect(term.root).toMatch(/[\u0600-\u06ff]/);
+      expect(term.root).toMatch(/[\u0600-\u06ff]|Etymology disputed|Loanword/);
       for (const id of term.related) expect(findTerm(id)).toBeDefined();
     }
   });

@@ -1,9 +1,15 @@
+import { explicitIntent } from "../ask/intents";
+import prepared from "../ask/answers.json";
+import { readingEdition } from "../reading/catalog";
 import { topics, briefs, getSources } from "./corpus";
 import { canGroundAnswer } from "./classify";
 import { validateCitations } from "./summarize";
 import type { Topic, Perspective, ContentSource } from "./types";
 import { normalizeQuestion as clean, conceptAliases } from "./ontology";
 export type CorpusAnswer = {
+  shortAnswer?: string[];
+  themes?: string[];
+  disagreement?: string;
   status: "grounded" | "insufficient";
   topic: Topic | null;
   sections: Perspective[];
@@ -21,10 +27,12 @@ export function retrieveAnswer(
     /\b(my|i|me)\b.*\b(mortgage|divorce|marriage|investment|haram|halal|fatwa|ruling|loan)\b|\b(fatwa|is it halal|is it haram)\b/i.test(
       q,
     );
+  const intent = explicitIntent(question);
   const ranked = topics
     .map((topic) => ({
       topic,
       score:
+        (topic.slug === intent ? 1000 : 0) +
         [
           topic.title,
           ...topic.aliases,
@@ -45,6 +53,15 @@ export function retrieveAnswer(
     .filter((r) => r.score > 0)
     .sort((a, b) => b.score - a.score);
   const topic = ranked[0]?.topic;
+  const edition = topic ? readingEdition(topic.slug) : undefined;
+  const curated = topic
+    ? (
+        prepared as Record<
+          string,
+          { paragraphs: string[]; themes: string[]; sourceIds: string[] }
+        >
+      )[topic.slug]
+    : undefined;
   if (!topic)
     return {
       status: "insufficient",
@@ -59,7 +76,9 @@ export function retrieveAnswer(
     briefs.find(
       (b) => b.topic === topic.slug && b.type !== "From the Wider Discussion",
     ) ?? briefs.find((b) => b.topic === topic.slug)!;
-  const sources = getSources(b.sourceIds).filter(canGroundAnswer);
+  const sources = getSources([
+    ...new Set([...b.sourceIds, ...(curated?.sourceIds ?? [])]),
+  ]).filter(canGroundAnswer);
   const ids = new Set(sources.map((s) => s.id));
   const sections = b.sections.filter((s) =>
     s.sourceIds.every((id) => ids.has(id)),
@@ -77,10 +96,29 @@ export function retrieveAnswer(
   validateCitations(sections, sources);
   return {
     status: "grounded",
+    shortAnswer:
+      curated?.paragraphs ??
+      (edition
+        ? [
+            edition.introduction,
+            ...edition.sections.map((s) =>
+              s.concepts.map((c) => c.statement).join(" "),
+            ),
+            edition.disagreements,
+            edition.conclusion,
+          ]
+        : [b.overview, ...sections.slice(0, 2).map((s) => s.text)]),
+    themes:
+      curated?.themes ??
+      edition?.sections.map((s) => s.title) ??
+      sections.map((s) => s.label),
+    disagreement:
+      edition?.disagreements ??
+      "The sources have distinct purposes and perspectives. Read their arguments before treating a conclusion as shared by every tradition.",
     topic,
     sections,
     sources,
-    note: "Retrieved reading map, composed from the linked editorial summaries. It may not resolve every part of your question. No live AI, generated scripture, or personal ruling. Specialist review of the summaries is pending.",
+    note: "Intent-led explanation composed from original, source-linked editorial material. Explicit question topics take priority over embedding similarity. It may not resolve every part of your question. No live AI, generated scripture, or personal ruling. Specialist review of the summaries is pending.",
     personal,
     related: ranked.slice(1, 4).map((r) => r.topic),
   };

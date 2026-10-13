@@ -1,0 +1,1426 @@
+[
+  {
+    "id": "women-rights",
+    "mode": "qalma-edition",
+    "author": "Qalma editorial learning edition",
+    "published": "2026-10-13",
+    "introduction": "What does the Qur’an say about women’s rights? It addresses women as morally responsible people, recognises claims to property and inheritance, and regulates marriage and divorce. Those are several questions, not one slogan. A useful answer distinguishes the text’s explicit statements, the ways jurists interpreted them, and the conditions women have actually experienced. This reading starts with the passages themselves and then explains why some conclusions are shared while others remain contested.",
+    "sections": [
+      {
+        "id": "dignity",
+        "title": "Moral responsibility and spiritual dignity",
+        "authorArgument": "Qur’an 33:35 names women and men together across qualities such as faith, patience, charity and remembrance. Qur’an 16:97 connects good action and faith with divine reward for either sex. These passages support an account of women as moral agents rather than merely dependants of men.",
+        "explanation": "In simple terms, a woman’s relationship with God is her own. Her worship, conduct and judgment matter in themselves. Spiritual equality is an important starting point, but it does not by itself answer every question about a marriage contract or an inheritance share. Moving from a broad ethical principle to a detailed rule requires another step of interpretation.",
+        "why": "This distinction avoids two mistakes: treating women as spiritually secondary, and assuming that spiritual equality means every classical legal rule was identical for women and men. The second question needs its own evidence.",
+        "sourceIds": ["quran-33-35", "quran-16-97"],
+        "question": "How can spiritual equality and differences in classical legal rules be discussed without confusing the two?",
+        "concepts": [
+          {
+            "id": "dignity-1",
+            "statement": "The Qur’an addresses women and men as moral agents accountable to God.",
+            "explanation": "The Qur’an addresses women and men as moral agents accountable to God."
+          },
+          {
+            "id": "dignity-2",
+            "statement": "Spiritual equality and the interpretation of particular legal rules are distinct questions.",
+            "explanation": "Spiritual equality and the interpretation of particular legal rules are distinct questions."
+          }
+        ]
+      },
+      {
+        "id": "property",
+        "title": "Property, earnings and inheritance",
+        "authorArgument": "Qur’an 4:7 explicitly assigns women as well as men a share in family inheritance. Qur’an 4:4 addresses the marital gift owed to women, while 4:32 refers to what women and men acquire. Detailed inheritance allocations appear in 4:11–12.",
+        "explanation": "Ownership, a marital gift and inheritance are related but different. A marriage gift is not a payment to purchase a person. Nor is a daughter’s share in one family arrangement a universal formula for every female heir. A wife, mother, daughter and sister occupy different positions in the inheritance rules; the other surviving relatives also matter.",
+        "why": "An actual estate calculation requires identifying the heirs and obligations before applying shares. A general article can explain the structure, but should not calculate someone’s legal entitlement without the relevant facts and qualified advice.",
+        "sourceIds": [
+          "quran-4-7",
+          "quran-4-4",
+          "quran-4-32",
+          "quran-4-11",
+          "quran-4-12"
+        ],
+        "question": "Why is “women inherit half” an incomplete summary?",
+        "concepts": [
+          {
+            "id": "property-1",
+            "statement": "The Qur’an recognises inheritance entitlements for women.",
+            "explanation": "The Qur’an recognises inheritance entitlements for women."
+          },
+          {
+            "id": "property-2",
+            "statement": "Inheritance shares depend on the family relationship and other heirs, not gender alone.",
+            "explanation": "Inheritance shares depend on the family relationship and other heirs, not gender alone."
+          }
+        ]
+      },
+      {
+        "id": "marriage",
+        "title": "Marriage, consent and separation",
+        "authorArgument": "Qur’an 4:19 rejects inheriting women against their will and calls for decent treatment. Consent is also addressed in hadith, including Sahih al-Bukhari 5136. Qur’an 2:229 and 2:231 regulate separation and warn against retaining a spouse to cause harm.",
+        "explanation": "These are not all the same source or the same kind of rule. The Qur’anic passage should not be paraphrased as if it contained every later consent procedure. Jurists brought verses, reports and legal reasoning together when discussing guardians, contracts and ways to end a marriage. The legal details vary by school and by modern jurisdiction.",
+        "why": "Keep the ethical concern—people must not be treated as objects—visible while reading the legal detail. For a real situation involving coercion or safety, an educational summary is not a substitute for appropriate local support.",
+        "sourceIds": [
+          "quran-4-19",
+          "bukhari-5136",
+          "quran-2-229",
+          "quran-2-231"
+        ],
+        "question": "Which sources support the discussion of consent, and why should they be distinguished?",
+        "concepts": [
+          {
+            "id": "marriage-1",
+            "statement": "Consent discussions draw on both Qur’anic passages and hadith.",
+            "explanation": "Consent discussions draw on both Qur’anic passages and hadith."
+          },
+          {
+            "id": "marriage-2",
+            "statement": "Later legal procedures are interpretations rather than a single verse quoted in full.",
+            "explanation": "Later legal procedures are interpretations rather than a single verse quoted in full."
+          }
+        ]
+      },
+      {
+        "id": "difference",
+        "title": "Where interpretation remains contested",
+        "authorArgument": "Questions about family authority, maintenance and testimony often turn to Qur’an 4:34 and 2:282. The latter concerns documenting debt. Scholars debate how the language, context and wider ethical principles bear on legal application. Yaqeen presents a contemporary Sunni defence of gender-differentiated rights and responsibilities.",
+        "explanation": "Explaining that defence does not mean every scholar or Muslim accepts every part of it. Some interpreters emphasise continuity with inherited law; others question how historical social arrangements shaped particular readings. Ask exactly what is being claimed: a verse’s wording, a juristic conclusion, a modern law or a description of lived experience.",
+        "why": "Keeping those levels separate makes disagreement more intelligible. It also allows a reader to examine an argument without treating all Muslim women’s experiences as identical.",
+        "sourceIds": ["quran-4-34", "quran-2-282", "yaqeen-women-rights"],
+        "question": "How can a reader distinguish scripture, legal interpretation and lived experience?",
+        "concepts": [
+          {
+            "id": "difference-1",
+            "statement": "A Qur’anic passage, a jurist’s interpretation and a modern law are different kinds of evidence.",
+            "explanation": "A Qur’anic passage, a jurist’s interpretation and a modern law are different kinds of evidence."
+          },
+          {
+            "id": "difference-2",
+            "statement": "Scholars disagree about how some gender-related passages should be applied.",
+            "explanation": "Scholars disagree about how some gender-related passages should be applied."
+          }
+        ]
+      }
+    ],
+    "terms": ["mahr", "nikah", "khul", "fiqh", "taqwa"],
+    "disagreements": "There is no single uncontested modern account of all women’s rights in Islam. Classical schools differ on legal procedures; contemporary interpreters also differ over gender, authority and historical context. The linked Yaqeen material represents one contemporary Sunni approach, not a universal verdict.",
+    "conclusion": "The practical starting point is specific: name the right, read the relevant passage, identify the interpretation and ask how it operates in real life. That produces a more useful discussion than either “everything was equal” or “women had no rights.”",
+    "sourceIds": [
+      "quran-33-35",
+      "quran-4-7",
+      "quran-4-19",
+      "bukhari-5136",
+      "yaqeen-women-rights",
+      "quran-16-97",
+      "quran-4-4",
+      "quran-4-32",
+      "quran-4-11",
+      "quran-4-12",
+      "quran-2-229",
+      "quran-2-231",
+      "quran-4-34",
+      "quran-2-282"
+    ],
+    "rights": {
+      "owner": "Qalma original explanation",
+      "licence": "Original editorial text; underlying works retain their rights",
+      "note": "An original educational explanation with references, not a reproduction or complete translation of the cited works. No external full text is hosted. Specialist editorial review pending."
+    }
+  },
+  {
+    "id": "hadith-preservation",
+    "mode": "qalma-edition",
+    "author": "Qalma editorial learning edition",
+    "published": "2026-10-13",
+    "introduction": "How could a report be taught orally and preserved in writing at the same time? Modern habits can make those processes seem opposed: either someone remembers a story or someone reads a book. Muntasir Zaman’s account asks us to put them together. This reading explains that argument, then separates evidence for transmission from the further question of whether a particular report is authentic. It is a guide to the reasoning, not a replacement for the full study.",
+    "sections": [
+      {
+        "id": "mutual",
+        "title": "Oral teaching and writing worked together",
+        "authorArgument": "Zaman describes written materials and oral or aural teaching as connected practices. A text could be read aloud in a teaching setting, heard by students and transmitted with attention to who had received it. Writing did not necessarily make the teacher’s role disappear.",
+        "explanation": "Imagine a student with a written text attending a teacher’s reading. The page provides a stable reference; the session helps the student hear how the text is transmitted and compare it with what is written. This is an explanatory example, not a claim about one identified historical lesson. The key idea is cooperation between methods.",
+        "why": "The simple sequence “first unreliable memory, then reliable books” misses the possibility that memory, hearing and manuscripts reinforced one another. Recognising that possibility changes the historical question we need to ask.",
+        "sourceIds": ["yaqeen-hadith"],
+        "question": "How did oral teaching and written texts reinforce each other in Zaman’s account?",
+        "concepts": [
+          {
+            "id": "mutual-1",
+            "statement": "Teachers and students used both oral teaching and written texts to transmit knowledge.",
+            "explanation": "Teachers and students used both oral teaching and written texts to transmit knowledge."
+          },
+          {
+            "id": "mutual-2",
+            "statement": "Oral teaching and written texts continued to work together.",
+            "explanation": "Written books did not simply replace oral teaching."
+          }
+        ]
+      },
+      {
+        "id": "chain",
+        "title": "A report contains a route and a message",
+        "authorArgument": "Hadith study distinguishes the isnad, the reported chain of transmission, from the matn, the report’s wording. The linked introductory sources explain why transmission routes and the qualities of transmitters matter to the assessment of a report.",
+        "explanation": "Think of two questions: what is being reported, and through whom did it reach this collection? They are connected but not interchangeable. Knowing the content alone does not establish a reliable route. Naming a chain alone does not settle every difficulty in the content or its interpretation. A citation gives a starting point for investigation.",
+        "why": "This helps explain why a quotation posted without a collection, number or grading can be hard to assess. The reference matters because it lets a reader locate the actual report rather than rely on a detached sentence.",
+        "sourceIds": ["yaqeen-hadith", "sg-grading"],
+        "question": "What is the difference between isnad and matn, and why do both matter?",
+        "concepts": [
+          {
+            "id": "chain-1",
+            "statement": "Isnad concerns a report’s transmission chain, while matn concerns its wording.",
+            "explanation": "Isnad concerns a report’s transmission chain, while matn concerns its wording."
+          },
+          {
+            "id": "chain-2",
+            "statement": "A detached quotation does not supply all the evidence needed to assess a report.",
+            "explanation": "A detached quotation does not supply all the evidence needed to assess a report."
+          }
+        ]
+      },
+      {
+        "id": "assessment",
+        "title": "Preservation and authenticity are different questions",
+        "authorArgument": "The grading introduction distinguishes sahih, hasan and da’if. These labels concern scholarly assessments of reports; they should not be collapsed into a simple claim that every transmitted report is equally dependable. Preservation of a written item and reliability of what it reports are not identical.",
+        "explanation": "A library can preserve a document accurately even if a claim inside that document needs scrutiny. In the same way, a good account of how hadith books were transmitted does not automatically authenticate every report attributed to the Prophet. Conversely, disagreement over one report is not proof that the entire historical practice lacked methods.",
+        "why": "Keep a particular claim at the centre: which report, which route, which assessment and which use? The question becomes much easier to investigate when it is smaller and more precise.",
+        "sourceIds": ["sg-grading", "yaqeen-hadith"],
+        "question": "Why does preserving a manuscript not automatically authenticate every report it contains?",
+        "concepts": [
+          {
+            "id": "assessment-1",
+            "statement": "Accurate preservation of a manuscript and authentication of a report are separate questions.",
+            "explanation": "Accurate preservation of a manuscript and authentication of a report are separate questions."
+          },
+          {
+            "id": "assessment-2",
+            "statement": "Reports can receive different scholarly assessments.",
+            "explanation": "Reports can receive different scholarly assessments."
+          }
+        ]
+      },
+      {
+        "id": "application",
+        "title": "Reading a hadith citation responsibly",
+        "authorArgument": "The Qur’an describes the Messenger’s explanatory role in 16:44; hadith scholarship studies reports associated with that prophetic example. Moving from a report to a legal or ethical conclusion also involves understanding its wording, setting and relationship with other evidence.",
+        "explanation": "When you encounter a report, first locate it. Then identify the collection and assessment. Next ask what conclusion is being drawn from it and whether that conclusion goes beyond the report. A sound report may still require careful interpretation; a scholar’s explanation should be labelled as explanation rather than slipped into the quotation.",
+        "why": "This approach makes deeper reading useful. Instead of collecting quotations as winning arguments, the reader learns to reconstruct the steps between evidence and a conclusion.",
+        "sourceIds": ["quran-16-44", "sg-grading"],
+        "question": "What would you check before using a report as evidence for a general claim?",
+        "concepts": [
+          {
+            "id": "application-1",
+            "statement": "The reliability of a report and the interpretation of its meaning need separate attention.",
+            "explanation": "The reliability of a report and the interpretation of its meaning need separate attention."
+          },
+          {
+            "id": "application-2",
+            "statement": "A scholar’s explanation should be distinguished from the report itself.",
+            "explanation": "A scholar’s explanation should be distinguished from the report itself."
+          }
+        ]
+      }
+    ],
+    "terms": ["hadith", "isnad", "matn", "sahih", "hasan", "daif", "sunnah"],
+    "disagreements": "Zaman writes from a contemporary Sunni scholarly perspective. Academic historians and traditional scholars may use different assumptions and methods, and specialists can disagree over individual reports. Understanding the preservation argument does not erase those differences.",
+    "conclusion": "The central lesson is a relationship: oral teaching and writing can strengthen one another. Remembering that relationship is more useful than memorising an isolated label. Return to the original study for its detailed examples and documentation.",
+    "sourceIds": ["yaqeen-hadith", "sg-grading", "quran-16-44"],
+    "rights": {
+      "owner": "Qalma original explanation",
+      "licence": "Original editorial text; underlying works retain their rights",
+      "note": "An original educational explanation with references, not a reproduction or complete translation of the cited works. No external full text is hosted. Specialist editorial review pending."
+    }
+  },
+  {
+    "id": "free-will-qadr",
+    "mode": "qalma-edition",
+    "author": "Qalma editorial learning edition",
+    "published": "2026-10-13",
+    "introduction": "If God knows what will happen, are human choices real? This question combines several issues that should be separated before an answer becomes useful: knowing an action, causing an action, choosing an action and being responsible for it. Islamic thinkers have offered different explanations of how these fit together. The point of this reading is to understand those explanations accurately, not to make one slogan speak for every tradition.",
+    "sections": [
+      {
+        "id": "knowledge",
+        "title": "Knowledge is not the same question as coercion",
+        "authorArgument": "Qur’an 54:49 speaks of divine measure, while 76:29–30 places human willing alongside dependence on God. The juxtaposition is part of the problem theologians explain. It does not, by itself, provide a complete account of how knowledge, power and agency relate.",
+        "explanation": "Knowing that someone will do something is conceptually different from making that person do it against their will. That distinction does not solve every issue about divine knowledge, but it prevents one quick inference: “known beforehand” does not simply mean “coerced.” We must still ask how a choice exists within dependence on God.",
+        "why": "A useful answer should identify which question it is addressing. Otherwise, an explanation of foreknowledge may be mistaken for an explanation of causation, even though the two need different arguments.",
+        "sourceIds": ["quran-54-49", "quran-76-29", "quran-76-30"],
+        "question": "Why should divine knowledge and coercion be distinguished?",
+        "concepts": [
+          {
+            "id": "knowledge-1",
+            "statement": "Knowing an action and coercing the person who performs it are conceptually different.",
+            "explanation": "Knowing an action and coercing the person who performs it are conceptually different."
+          },
+          {
+            "id": "knowledge-2",
+            "statement": "The relation between human willing and divine power requires further explanation.",
+            "explanation": "The relation between human willing and divine power requires further explanation."
+          }
+        ]
+      },
+      {
+        "id": "kasb",
+        "title": "An Ash‘ari account: creation and acquisition",
+        "authorArgument": "Ash‘ari discussions commonly distinguish God’s creation of acts from a person’s acquisition, or kasb, of them. The account aims to preserve divine power while explaining why a voluntary act is attributable to a human agent. Formulations vary within the tradition.",
+        "explanation": "In simple terms, the theory does not imagine God and a person as two independent creators competing to produce the same event. It asks how an act can depend completely on God and still count as something the person chose. Critics then press the question: what work does human willing do in this explanation?",
+        "why": "Both the aim and the difficulty matter. Describing kasb as merely “no choice” misses what its defenders try to explain; presenting it as an effortless solution misses why other thinkers disputed it.",
+        "sourceIds": ["sep-arabic-islamic-causation", "sg-causes"],
+        "question": "What problem is kasb intended to address, and what question do critics raise?",
+        "concepts": [
+          {
+            "id": "kasb-1",
+            "statement": "Kasb aims to reconcile divine creation of acts with human responsibility.",
+            "explanation": "Kasb aims to reconcile divine creation of acts with human responsibility."
+          },
+          {
+            "id": "kasb-2",
+            "statement": "Different thinkers dispute how acquisition explains meaningful human agency.",
+            "explanation": "Different thinkers dispute how acquisition explains meaningful human agency."
+          }
+        ]
+      },
+      {
+        "id": "justice",
+        "title": "Justice and human responsibility",
+        "authorArgument": "Other theological approaches give different weight to the connection between moral responsibility and a person’s power to act. Mu‘tazili discussions strongly connect divine justice with human responsibility. Maturidi and traditionalist approaches should not simply be treated as identical versions of an Ash‘ari account.",
+        "explanation": "The disagreement is not that one side cares about God and another side cares about people. All are trying to relate commitments that include divine sovereignty, justice and accountability. They differ in how they define the problem and what kinds of explanation they accept. Names help only when we learn the claim attached to them.",
+        "why": "A fair comparison asks each view the same questions: what depends on God, what belongs to the human agent, and why is praise or blame justified? That is more revealing than assigning every view to “free will” or “fatalism.”",
+        "sourceIds": ["sep-arabic-islamic-religion", "yaqeen-qadr"],
+        "question": "How can different accounts share concerns about justice while disagreeing about agency?",
+        "concepts": [
+          {
+            "id": "justice-1",
+            "statement": "Theological approaches can share commitments to divine power and moral responsibility while explaining them differently.",
+            "explanation": "Theological approaches can share commitments to divine power and moral responsibility while explaining them differently."
+          },
+          {
+            "id": "justice-2",
+            "statement": "A school name is not a substitute for identifying its argument.",
+            "explanation": "A school name is not a substitute for identifying its argument."
+          }
+        ]
+      },
+      {
+        "id": "living",
+        "title": "Why decree does not remove deliberation",
+        "authorArgument": "Qur’an 18:29 addresses human response to faith, while 13:11 relates change to what people change within themselves. These passages are part of a wider scriptural setting in which choices and conduct matter. They should be read with their context rather than treated as a complete philosophical proof.",
+        "explanation": "For a learner, the practical distinction is between not controlling everything and having no responsibility for anything. A person can deliberate, seek advice, make efforts and acknowledge limits. Invoking decree after an event does not automatically justify the action or make careful decision-making pointless.",
+        "why": "Theological study should sharpen our understanding of responsibility, not supply an excuse to avoid it. A personal religious ruling or a difficult life decision needs context beyond this introduction.",
+        "sourceIds": ["quran-18-29", "quran-13-11", "yaqeen-qadr"],
+        "question": "Why is dependence on God different from treating human effort as pointless?",
+        "concepts": [
+          {
+            "id": "living-1",
+            "statement": "Acknowledging limits on human control does not make deliberation or responsibility pointless.",
+            "explanation": "Acknowledging limits on human control does not make deliberation or responsibility pointless."
+          },
+          {
+            "id": "living-2",
+            "statement": "Divine decree is not by itself a justification for a harmful action.",
+            "explanation": "Divine decree is not by itself a justification for a harmful action."
+          }
+        ]
+      }
+    ],
+    "terms": ["qadar", "kasb", "ikhtiyar", "aqidah", "tawakkul"],
+    "disagreements": "This reading compares positions without treating them as uniform or interchangeable. Kasb here describes an Ash‘ari formulation; other traditions frame agency differently. The reference works and contemporary Sunni explanations have different purposes and should be read as such.",
+    "conclusion": "When you return to the question, begin with four words: knowledge, causation, choice and responsibility. Explain how a particular view relates them. That is a stronger answer than declaring that fate either removes all choice or leaves human action independent of God.",
+    "sourceIds": [
+      "quran-54-49",
+      "quran-76-29",
+      "quran-76-30",
+      "sep-arabic-islamic-causation",
+      "sg-causes",
+      "sep-ibn-taymiyya",
+      "yaqeen-qadr",
+      "external-qadr",
+      "quran-13-11",
+      "sep-arabic-islamic-religion",
+      "quran-18-29"
+    ],
+    "rights": {
+      "owner": "Qalma original explanation",
+      "licence": "Original editorial text; underlying works retain their rights",
+      "note": "An original educational explanation with references, not a reproduction or complete translation of the cited works. No external full text is hosted. Specialist editorial review pending."
+    }
+  },
+  {
+    "id": "inheritance",
+    "mode": "qalma-edition",
+    "author": "Qalma editorial learning edition",
+    "published": "2026-10-13",
+    "introduction": "Yes: Qur’an 4:7 explicitly recognises women’s inheritance entitlements. But the next question—how much does a particular woman inherit?—cannot be answered by applying one gender ratio to every estate. The relationship to the deceased and the other surviving heirs matter. This reading explains the difference between recognition of an entitlement, a specified share and the interpretation of the system. It is an introduction, not an estate calculator.",
+    "sections": [
+      {
+        "id": "entitlement",
+        "title": "A claim to inheritance",
+        "authorArgument": "Qur’an 4:7 addresses both male and female relatives and assigns them a share. The important starting point is that women appear as recipients with an entitlement, not simply as people whom another heir might voluntarily support.",
+        "explanation": "An entitlement is different from a gift. A gift depends on someone deciding to give; an inheritance rule identifies a claim within the estate. That distinction matters even before a reader calculates a fraction. It also helps separate a text’s recognition of a right from whether a family or a court actually respects that right.",
+        "why": "When someone asks whether Islam recognises women as heirs, this is a directly relevant passage. A general discussion about translation cannot substitute for it.",
+        "sourceIds": ["quran-4-7"],
+        "question": "What is the difference between an inheritance entitlement and a voluntary gift?",
+        "concepts": [
+          {
+            "id": "entitlement-1",
+            "statement": "Qur’an 4:7 recognises women as entitled recipients of inheritance.",
+            "explanation": "Qur’an 4:7 recognises women as entitled recipients of inheritance."
+          },
+          {
+            "id": "entitlement-2",
+            "statement": "An entitlement is different from a voluntary gift.",
+            "explanation": "An entitlement is different from a voluntary gift."
+          }
+        ]
+      },
+      {
+        "id": "shares",
+        "title": "A rule for one configuration is not every rule",
+        "authorArgument": "Qur’an 4:11 specifies a two-to-one allocation for sons and daughters inheriting together. It also addresses parents. Qur’an 4:12 addresses spouses and other family arrangements. The rules therefore cannot be reduced to one universal comparison between all men and all women.",
+        "explanation": "The daughter in a mixed group of children is one case. A mother or wife is another relationship, with conditions attached to her share. Before using a fraction, identify the person’s relationship and the rest of the family. A slogan can skip precisely the information needed to understand the rule.",
+        "why": "It is equally misleading to deny the differentiated allocation in 4:11 or to claim that it describes every female heir. Accuracy requires preserving both the specified difference and the limits of the example.",
+        "sourceIds": ["quran-4-11", "quran-4-12"],
+        "question": "Why does the son-and-daughter allocation not describe every female heir?",
+        "concepts": [
+          {
+            "id": "shares-1",
+            "statement": "Inheritance allocations depend on kinship and the other surviving heirs.",
+            "explanation": "Inheritance allocations depend on kinship and the other surviving heirs."
+          },
+          {
+            "id": "shares-2",
+            "statement": "The two-to-one child allocation is not a universal rule for every woman.",
+            "explanation": "The two-to-one child allocation is not a universal rule for every woman."
+          }
+        ]
+      },
+      {
+        "id": "interpretation",
+        "title": "Text, justification and current law",
+        "authorArgument": "Contemporary Sunni explanations such as Yaqeen’s connect differentiated financial rights with differentiated responsibilities. That is an account of the system’s rationale, distinct from identifying the wording of a share. Other contemporary discussions question how inherited arrangements should operate today.",
+        "explanation": "Read three questions separately: what does the passage specify, how does a scholar justify or interpret it, and what law governs the estate in a particular place? Agreement on the first does not guarantee agreement on the other two. Nor does a general ethical argument determine every procedural detail.",
+        "why": "For an actual estate, debts, bequests, relationships and jurisdiction require careful examination. Learning the concepts helps you ask better questions; it does not replace qualified legal and religious advice for that case.",
+        "sourceIds": ["quran-4-11", "quran-4-12", "yaqeen-women-rights"],
+        "question": "How does a stated share differ from an explanation of its rationale?",
+        "concepts": [
+          {
+            "id": "interpretation-1",
+            "statement": "A specified share and an argument about its rationale are distinct.",
+            "explanation": "A specified share and an argument about its rationale are distinct."
+          },
+          {
+            "id": "interpretation-2",
+            "statement": "A real estate needs its own facts and applicable legal rules.",
+            "explanation": "A real estate needs its own facts and applicable legal rules."
+          }
+        ]
+      }
+    ],
+    "terms": ["fiqh", "mahr"],
+    "disagreements": "Schools and jurisdictions differ on some inheritance questions and modern interpreters dispute aspects of gender-differentiated law. This reading identifies the basic textual provisions without resolving those debates.",
+    "conclusion": "The useful answer has two parts: women are explicitly recognised as heirs, and the amount depends on a defined family configuration. Keep the right, the calculation and the interpretation separate.",
+    "sourceIds": [
+      "quran-4-7",
+      "quran-4-11",
+      "quran-4-12",
+      "yaqeen-women-rights"
+    ],
+    "rights": {
+      "owner": "Qalma original explanation",
+      "licence": "Original editorial text; underlying works retain their rights",
+      "note": "An original educational explanation with references, not a reproduction or complete translation of the cited works. No external full text is hosted. Specialist editorial review pending."
+    }
+  },
+  {
+    "id": "bidah",
+    "mode": "qalma-edition",
+    "author": "Qalma editorial learning edition",
+    "published": "2026-10-13",
+    "introduction": "Bid’ah is often translated as innovation, but a disagreement about bid’ah usually concerns what counts as an unauthorised religious addition. It is not simply a question of whether an object or practice existed in the seventh century. The important distinction is between linguistic newness and a technical religious judgment. Understanding that distinction makes many arguments easier to follow without issuing a verdict on a particular practice.",
+    "sections": [
+      {
+        "id": "meaning",
+        "title": "Newness and religious authority",
+        "authorArgument": "The lexical root concerns originating something without a prior example. Sahih al-Bukhari 2697 reports rejection of something introduced into religion that does not belong to it. The report concerns a criterion of religious legitimacy, not merely a calendar date.",
+        "explanation": "A newly printed book and a newly claimed act of prescribed worship are different kinds of things. Calling both “new” does not establish that the same religious judgment applies. The question is what authority is claimed for the practice and what evidence supports that claim.",
+        "why": "This prevents the word innovation from doing all the reasoning by itself. A useful discussion must identify the practice, the claim being made about it and the relevant evidence.",
+        "sourceIds": ["lexicon-bidah", "bukhari-2697"],
+        "question": "Why is linguistic newness different from a judgment about religious innovation?",
+        "concepts": [
+          {
+            "id": "meaning-1",
+            "statement": "Something being new does not by itself settle its religious legitimacy.",
+            "explanation": "Something being new does not by itself settle its religious legitimacy."
+          },
+          {
+            "id": "meaning-2",
+            "statement": "Bid’ah debates concern whether a religious addition has appropriate authority.",
+            "explanation": "Bid’ah debates concern whether a religious addition has appropriate authority."
+          }
+        ]
+      },
+      {
+        "id": "classification",
+        "title": "Why scholars can use different classifications",
+        "authorArgument": "Traditional discussions distinguish between ordinary means and acts claimed as worship. Scholars also use the term bid’ah with different scopes: some reserve its technical sense for blameworthy religious additions, while others distinguish kinds of newly introduced practices using broader legal categories.",
+        "explanation": "Two people may appear to disagree about a word while partly agreeing about the underlying practice. Conversely, shared vocabulary can conceal a real disagreement over evidence. Ask whether they are using innovation in the broad linguistic sense or a narrower legal sense before comparing their conclusions.",
+        "why": "Terminology is not a shortcut around the evidence. It is the first step toward finding out whether the disagreement is about language, the practice’s purpose, or its claimed religious basis.",
+        "sourceIds": ["lexicon-bidah", "bukhari-2697", "sg-bidah", "sg-bidah"],
+        "question": "How can different uses of the word bid’ah complicate a disagreement?",
+        "concepts": [
+          {
+            "id": "classification-1",
+            "statement": "Scholars may use bid’ah with different technical scopes.",
+            "explanation": "Scholars may use bid’ah with different technical scopes."
+          },
+          {
+            "id": "classification-2",
+            "statement": "A vocabulary difference and a substantive legal disagreement should be distinguished.",
+            "explanation": "A vocabulary difference and a substantive legal disagreement should be distinguished."
+          }
+        ]
+      },
+      {
+        "id": "application",
+        "title": "A better way to ask about a practice",
+        "authorArgument": "Qur’an 57:27 discusses monasticism and its introduction in a particular historical-religious context. It is relevant to discussion of religious invention, but it is not a ready-made judgment on every later Muslim practice. Context and comparison still need to be argued.",
+        "explanation": "Instead of asking only “is this new?”, describe what people do, whether they claim it is obligatory or specially prescribed, and what source they rely on. Then examine a qualified scholar’s reasoning within a named legal approach. That is much more precise than applying a label to an entire community.",
+        "why": "This method makes room for disagreement without making every opinion equally supported. The evidence and the interpretive steps remain open to examination.",
+        "sourceIds": ["quran-57-27", "bukhari-2697"],
+        "question": "What information would you need before discussing whether a particular practice is bid’ah?",
+        "concepts": [
+          {
+            "id": "application-1",
+            "statement": "A practice’s claimed religious status and supporting evidence matter to its assessment.",
+            "explanation": "A practice’s claimed religious status and supporting evidence matter to its assessment."
+          },
+          {
+            "id": "application-2",
+            "statement": "A contextual scriptural example is not automatically a ruling on every later practice.",
+            "explanation": "A contextual scriptural example is not automatically a ruling on every later practice."
+          }
+        ]
+      }
+    ],
+    "terms": ["bidah", "sunnah", "fiqh"],
+    "disagreements": "The classification of particular devotional practices is disputed. This introduction explains the structure of that dispute and does not declare a contemporary group or practice illegitimate.",
+    "conclusion": "Begin with a precise description and a precise claim of authority. “New” is a description; “religiously unauthorised” is a conclusion that needs an argument.",
+    "sourceIds": [
+      "bukhari-2697",
+      "lexicon-bidah",
+      "quran-57-27",
+      "sg-bidah",
+      "sg-bidah"
+    ],
+    "rights": {
+      "owner": "Qalma original explanation",
+      "licence": "Original editorial text; underlying works retain their rights",
+      "note": "An original educational explanation with references, not a reproduction or complete translation of the cited works. No external full text is hosted. Specialist editorial review pending."
+    }
+  },
+  {
+    "id": "sunni-shia",
+    "mode": "qalma-edition",
+    "author": "Qalma editorial learning edition",
+    "published": "2026-10-13",
+    "introduction": "Sunni and Shi‘i differences began around leadership after the Prophet Muhammad and developed into enduring differences in religious authority, law and communal memory. They are not two unrelated religions, nor can all later disagreement be explained as a single political quarrel. A useful introduction recognises shared foundations while taking the differences seriously. Each tradition also contains more than one school and historical experience.",
+    "sections": [
+      {
+        "id": "leadership",
+        "title": "Who should lead after the Prophet?",
+        "authorArgument": "The Harvard Pluralism Project locates the early division in the question of succession. Sunni accounts recognise Abu Bakr’s leadership; Shi‘i accounts give Ali and the Prophet’s family a distinctive claim. Later communities developed different understandings of the significance of that leadership.",
+        "explanation": "The question was not simply who would manage an institution. It became connected with who could interpret and preserve religious guidance. That helps explain why a dispute over succession could have consequences for law, teaching and devotion across many generations.",
+        "why": "Do not project every later doctrinal difference back onto the first moment of succession. An origin and a developed tradition are related, but they are not identical.",
+        "sourceIds": ["pluralism-sunni-shia"],
+        "question": "Why did succession become a question about religious authority as well as leadership?",
+        "concepts": [
+          {
+            "id": "leadership-1",
+            "statement": "Sunni and Shi‘i differences began around succession and developed into differences in religious authority.",
+            "explanation": "Sunni and Shi‘i differences began around succession and developed into differences in religious authority."
+          }
+        ]
+      },
+      {
+        "id": "authority",
+        "title": "Shared scripture, different structures of authority",
+        "authorArgument": "Both traditions centre the Qur’an and the Prophet. They differ in the place given to the Imams and in bodies of transmitted teaching and legal interpretation. Qur’an 4:59 refers to obedience and authority, but identifying who has which authority is itself part of interpretation.",
+        "explanation": "Two communities can affirm a shared text while disagreeing about who is especially qualified to explain it. The disagreement therefore cannot be settled merely by pointing out that both read the Qur’an. We also need to understand the interpretive structure through which each community approaches it.",
+        "why": "This is why the type and provenance of a source matter. A Sunni hadith collection cannot silently stand in for all Shi‘i authorities, or vice versa.",
+        "sourceIds": ["pluralism-sunni-shia", "quran-4-59"],
+        "question": "How can shared scripture coexist with different understandings of religious authority?",
+        "concepts": [
+          {
+            "id": "authority-1",
+            "statement": "Shared scripture does not remove disagreements over who has interpretive authority.",
+            "explanation": "Shared scripture does not remove disagreements over who has interpretive authority."
+          },
+          {
+            "id": "authority-2",
+            "statement": "Different traditions use different bodies of transmitted teaching.",
+            "explanation": "Different traditions use different bodies of transmitted teaching."
+          }
+        ]
+      },
+      {
+        "id": "diversity",
+        "title": "Neither tradition is a single voice",
+        "authorArgument": "The Pluralism Project describes diversity within Muslim communities, including Sunni legal schools and different Shi‘i lines of Imams. Religious identity also intersects with region, education and historical experience. A label is a beginning for inquiry, not a complete biography.",
+        "explanation": "When reading an argument, name the author and the tradition being represented. Avoid converting a statement by one speaker into “what all Sunnis think” or “what all Shias think.” This does not erase doctrinal differences; it makes the comparison more faithful to the actual participants. For example, if a writer cites an Imam’s teaching, a reader should ask what role that authority has within the writer’s tradition. This identifies the argument’s setting without pretending that a different tradition already accepts the same premise. It also avoids judging a tradition from an opponent’s caricature.",
+        "why": "Accurate comparison can lower the temperature without pretending that questions of authority and historical memory are unimportant. A careful account should explain disagreement without declaring whole populations morally suspect.",
+        "sourceIds": ["pluralism-diversity"],
+        "question": "Why should neither Sunni nor Shi‘i Islam be treated as a single uniform voice?",
+        "concepts": [
+          {
+            "id": "diversity-1",
+            "statement": "Both Sunni and Shi‘i traditions contain internal diversity.",
+            "explanation": "Both Sunni and Shi‘i traditions contain internal diversity."
+          },
+          {
+            "id": "diversity-2",
+            "statement": "One author’s position does not automatically represent every member of a tradition.",
+            "explanation": "One author’s position does not automatically represent every member of a tradition."
+          }
+        ]
+      }
+    ],
+    "terms": ["imam", "ummah", "sunnah"],
+    "disagreements": "This is a comparative introduction using an academic reference. Sunni and Shi‘i scholars give different theological accounts of succession and authority; this reading does not adjudicate those claims.",
+    "conclusion": "The central connection is between succession, authority and interpretation. Understanding that connection is more useful than memorising a list of outward differences.",
+    "sourceIds": ["pluralism-sunni-shia", "pluralism-diversity", "quran-4-59"],
+    "rights": {
+      "owner": "Qalma original explanation",
+      "licence": "Original editorial text; underlying works retain their rights",
+      "note": "An original educational explanation with references, not a reproduction or complete translation of the cited works. No external full text is hosted. Specialist editorial review pending."
+    }
+  },
+  {
+    "id": "sufism",
+    "mode": "qalma-edition",
+    "author": "Qalma editorial learning edition",
+    "published": "2026-10-13",
+    "introduction": "Sufism, often called tasawwuf, refers to varied traditions of spiritual formation within Islam. It includes attention to the heart, remembrance of God, moral discipline and guidance. It is not simply another word for poetry, nor a single organisation with one set of practices. Learning what a particular Sufi author or community means requires attention to its teaching and context.",
+    "sections": [
+      {
+        "id": "formation",
+        "title": "Spiritual formation concerns how a person lives",
+        "authorArgument": "The Pluralism Project describes Sufism through the search for closeness to God. Practices of remembrance, disciplined conduct and teaching have formed part of diverse Sufi traditions. Qur’an 13:28 connects remembrance of God with tranquillity of the heart.",
+        "explanation": "Knowing a moral rule and becoming the kind of person who lives by it are different tasks. Spiritual formation asks how habits, attention and intention change. The example of repeatedly returning one’s attention to God illustrates why remembrance can be more than reciting words while remaining distracted.",
+        "why": "This helps explain the emphasis on the heart without treating inward life as detached from outward conduct. A claim of spiritual attainment does not excuse harm or remove accountability.",
+        "sourceIds": ["pluralism-sufism", "quran-13-28"],
+        "question": "How does spiritual formation differ from simply knowing a rule?",
+        "concepts": [
+          {
+            "id": "formation-1",
+            "statement": "Sufism includes disciplines aimed at forming attention, intention and conduct.",
+            "explanation": "Sufism includes disciplines aimed at forming attention, intention and conduct."
+          },
+          {
+            "id": "formation-2",
+            "statement": "Inward spirituality does not remove responsibility for outward behaviour.",
+            "explanation": "Inward spirituality does not remove responsibility for outward behaviour."
+          }
+        ]
+      },
+      {
+        "id": "ghazali",
+        "title": "Law, knowledge and the heart",
+        "authorArgument": "The Stanford account of al-Ghazali places his engagement with Sufism alongside law, theology and philosophy. His career is a useful counterexample to the idea that legal scholarship and spiritual concern must always be separate worlds.",
+        "explanation": "A person can ask both “what is the correct action?” and “what intention and character accompany it?” These questions need not compete. The second does not automatically cancel the first. Ghazali’s example helps a reader see why some Muslim scholars treated outward learning and inward reform as interconnected.",
+        "why": "It would still be a mistake to make one scholar stand for every Sufi tradition. Use a named case to understand a relationship, then examine other authors on their own terms.",
+        "sourceIds": ["sep-al-ghazali"],
+        "question": "What does Ghazali’s example suggest about the relationship between law and spiritual formation?",
+        "concepts": [
+          {
+            "id": "ghazali-1",
+            "statement": "Legal learning and spiritual formation can be treated as connected concerns.",
+            "explanation": "Legal learning and spiritual formation can be treated as connected concerns."
+          },
+          {
+            "id": "ghazali-2",
+            "statement": "A single scholar does not represent every Sufi tradition.",
+            "explanation": "A single scholar does not represent every Sufi tradition."
+          }
+        ]
+      },
+      {
+        "id": "differences",
+        "title": "Practices and claims should be examined specifically",
+        "authorArgument": "Harvard’s overview describes varied teachers, lineages and devotional forms. Some practices and metaphysical claims associated with Sufi communities have been contested by other Muslim scholars. The broad label alone cannot establish the status of each practice.",
+        "explanation": "Ask which teacher, which practice and which claim is being discussed. Remembrance, an account of sainthood and a particular ceremony are not identical questions. Neither enthusiastic praise nor blanket rejection explains their evidence. Distinguishing them makes criticism and appreciation more precise. For example, a student might learn a prayer’s required form and also notice how distraction, vanity or resentment affect their practice. These are related learning tasks. A spiritual teacher may help with the second, but the teacher’s advice remains something to examine rather than an exemption from moral responsibility.",
+        "why": "The same care protects a learner from assuming that a teacher’s charisma proves the truth of every claim. Sources, conduct and accountability still matter.",
+        "sourceIds": ["pluralism-sufism", "pluralism-diversity"],
+        "question": "Why is it better to discuss a specific Sufi practice than to judge the entire label at once?",
+        "concepts": [
+          {
+            "id": "differences-1",
+            "statement": "Sufi traditions are varied, and particular practices need specific examination.",
+            "explanation": "Sufi traditions are varied, and particular practices need specific examination."
+          },
+          {
+            "id": "differences-2",
+            "statement": "A teacher’s spiritual reputation does not make every claim infallible.",
+            "explanation": "A teacher’s spiritual reputation does not make every claim infallible."
+          }
+        ]
+      }
+    ],
+    "terms": ["dhikr", "tasawwuf", "ihsan"],
+    "disagreements": "Muslim scholars disagree about particular devotional practices, forms of authority and metaphysical teachings. This reading introduces the field without treating all practices as either approved or condemned.",
+    "conclusion": "The strongest first question is not “is Sufism one thing?” but “what kind of spiritual formation does this author describe, and how is it grounded and practised?”",
+    "sourceIds": [
+      "pluralism-sufism",
+      "pluralism-diversity",
+      "sep-al-ghazali",
+      "quran-13-28"
+    ],
+    "rights": {
+      "owner": "Qalma original explanation",
+      "licence": "Original editorial text; underlying works retain their rights",
+      "note": "An original educational explanation with references, not a reproduction or complete translation of the cited works. No external full text is hosted. Specialist editorial review pending."
+    }
+  },
+  {
+    "id": "daily-prayer",
+    "mode": "qalma-edition",
+    "author": "Qalma editorial learning edition",
+    "published": "2026-10-13",
+    "introduction": "Muslims pray five obligatory daily prayers as part of the prophetic practice transmitted in the tradition. The Qur’an connects prayer with remembrance and appointed times; hadith supplies explicit testimony to the five-prayer obligation. A clear answer distinguishes the source of the practice from the spiritual meanings Muslims find in its daily rhythm. Those are connected questions, but one does not replace the other.",
+    "sections": [
+      {
+        "id": "sources",
+        "title": "Where the five-prayer obligation comes from",
+        "authorArgument": "Sahih al-Bukhari 46 explicitly refers to five prayers in the day and night. Qur’an 4:103 describes prayer as an obligation at appointed times, and 20:14 connects establishing prayer with remembrance. The account therefore draws on both Qur’an and Sunnah.",
+        "explanation": "It would be misleading to say that a single Qur’anic sentence simply lists the five prayer names and their complete procedures. It would also be misleading to say that the practice has no scriptural grounding because those details are not presented in that form. Different sources contribute different parts of the explanation.",
+        "why": "This is a useful example of how the Qur’an and prophetic practice relate. Naming the sources lets a learner see the reasoning instead of being asked to accept an unexplained number.",
+        "sourceIds": ["bukhari-46", "quran-4-103", "quran-20-14"],
+        "question": "How do Qur’an and hadith contribute different parts of the explanation of five daily prayers?",
+        "concepts": [
+          {
+            "id": "sources-1",
+            "statement": "Hadith explicitly identifies five obligatory daily prayers.",
+            "explanation": "Hadith explicitly identifies five obligatory daily prayers."
+          },
+          {
+            "id": "sources-2",
+            "statement": "The Qur’an connects prayer with appointed times and remembrance.",
+            "explanation": "The Qur’an connects prayer with appointed times and remembrance."
+          }
+        ]
+      },
+      {
+        "id": "rhythm",
+        "title": "A repeated return during the day",
+        "authorArgument": "The Pluralism Project describes daily salat as a structured practice involving recitation and bodily postures. Qur’an 20:14 links it with remembrance. Prayer is therefore more specific than any moment in which a person privately thinks about God.",
+        "explanation": "A recurring appointment can interrupt the sense that work, worry or appetite is the whole of life. For believers, prayer creates repeated occasions to reorient attention. That is an explanation of its possible meaning, not a promise that every performance automatically produces calm or concentration.",
+        "why": "Keeping the ritual and its purpose together avoids two reductions: treating it as empty movement, or treating inward feeling as the whole practice. Learning the outward form and cultivating attention can develop together.",
+        "sourceIds": ["pluralism-prayer", "quran-20-14"],
+        "question": "How can a regular prayer rhythm support remembrance without guaranteeing a particular feeling?",
+        "concepts": [
+          {
+            "id": "rhythm-1",
+            "statement": "Daily prayer combines a structured practice with the purpose of remembrance.",
+            "explanation": "Daily prayer combines a structured practice with the purpose of remembrance."
+          },
+          {
+            "id": "rhythm-2",
+            "statement": "Performing prayer does not guarantee the same emotional experience every time.",
+            "explanation": "Performing prayer does not guarantee the same emotional experience every time."
+          }
+        ]
+      },
+      {
+        "id": "difference",
+        "title": "Five prayers and scheduling differences",
+        "authorArgument": "Traditions agree broadly on five obligatory prayers but differ over some details of performance and combining prayer times. Harvard’s overview notes differences in the practice across Muslim communities. Details require the relevant legal tradition and circumstances.",
+        "explanation": "If someone combines prayers in an accepted setting, counting the number of separate gatherings may not tell you the number of prayers performed. Likewise, an observer may see a different hand position without seeing a different religion. Describe the precise action before drawing a conclusion.",
+        "why": "This introduction explains the obligation and its meaning. A practical guide for travel, illness or missed prayers needs fuller teaching within the approach a person follows.",
+        "sourceIds": ["pluralism-prayer", "bukhari-46"],
+        "question": "Why might five prayers not always appear as five separate gatherings?",
+        "concepts": [
+          {
+            "id": "difference-1",
+            "statement": "The number of obligatory prayers and the permissibility of combining times are distinct questions.",
+            "explanation": "The number of obligatory prayers and the permissibility of combining times are distinct questions."
+          },
+          {
+            "id": "difference-2",
+            "statement": "Some details of prayer differ between legal traditions.",
+            "explanation": "Some details of prayer differ between legal traditions."
+          }
+        ]
+      }
+    ],
+    "terms": ["salah", "sunnah", "dhikr"],
+    "disagreements": "Legal schools differ on some prayer details and conditions for combining. This is an explanation of the shared foundation, not a complete manual or a personal ruling.",
+    "conclusion": "The concise answer is prophetic practice, supported by transmitted reports, with Qur’anic emphasis on appointed prayer and remembrance. The daily rhythm gives that obligation a repeated place in ordinary life.",
+    "sourceIds": [
+      "bukhari-46",
+      "quran-20-14",
+      "quran-4-103",
+      "pluralism-prayer"
+    ],
+    "rights": {
+      "owner": "Qalma original explanation",
+      "licence": "Original editorial text; underlying works retain their rights",
+      "note": "An original educational explanation with references, not a reproduction or complete translation of the cited works. No external full text is hosted. Specialist editorial review pending."
+    }
+  },
+  {
+    "id": "hadith-sunnah",
+    "mode": "qalma-edition",
+    "author": "Qalma editorial learning edition",
+    "published": "2026-10-13",
+    "introduction": "Hadith and Sunnah are closely related, but they are not exact synonyms. A hadith is a transmitted report; Sunnah often refers to the Prophet’s exemplary way. Reports are an important route through which that example is known. The distinction matters because evidence about an example and the example inferred from that evidence are not quite the same thing.",
+    "sections": [
+      {
+        "id": "report",
+        "title": "A hadith is a report",
+        "authorArgument": "Hadith scholarship examines reports about the Prophet’s words, actions and approvals. A report has wording, called matn, and a reported transmission route, called isnad. Introductory grading sources explain how reports can receive different assessments.",
+        "explanation": "When you ask “which hadith?”, you are asking for an identifiable item that can be located and examined. The collection and reference number help with that task. An unattributed sentence circulating online is not a substitute for the report and its context.",
+        "why": "The distinction encourages traceable reading. You can check the item rather than relying on a speaker’s confidence or a quotation’s popularity.",
+        "sourceIds": ["yaqeen-hadith", "sg-grading"],
+        "question": "What makes a hadith an identifiable report rather than an untraceable quotation?",
+        "concepts": [
+          {
+            "id": "report-1",
+            "statement": "A hadith is a transmitted report with wording and a transmission history.",
+            "explanation": "A hadith is a transmitted report with wording and a transmission history."
+          },
+          {
+            "id": "report-2",
+            "statement": "Collection references help readers locate and assess reports.",
+            "explanation": "Collection references help readers locate and assess reports."
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "title": "Sunnah refers to an exemplary way",
+        "authorArgument": "The lexical meaning of Sunnah includes a way or established practice. In Islamic religious usage it commonly refers to the Prophet’s example. Qur’an 16:44 describes the Messenger’s explanatory role; later disciplines discuss how that example is known and applied.",
+        "explanation": "A report may describe an action, but understanding its significance can require asking whether it was a general teaching, a response to circumstances or a personal habit. The text of a report and the legal conclusion drawn from it should remain distinguishable.",
+        "why": "This explains why two scholars can cite related evidence yet differ about what follows for a particular practice. The disagreement may concern interpretation rather than denial that the report exists.",
+        "sourceIds": ["lexicon-sunnah", "quran-16-44"],
+        "question": "Why is a transmitted action not automatically a complete legal conclusion?",
+        "concepts": [
+          {
+            "id": "example-1",
+            "statement": "Sunnah commonly refers to the Prophet’s exemplary way.",
+            "explanation": "Sunnah commonly refers to the Prophet’s exemplary way."
+          },
+          {
+            "id": "example-2",
+            "statement": "Interpreting a reported action requires attention to its significance and context.",
+            "explanation": "Interpreting a reported action requires attention to its significance and context."
+          }
+        ]
+      },
+      {
+        "id": "technical",
+        "title": "The word Sunnah also has technical uses",
+        "authorArgument": "In legal classification, sunnah can describe a recommended act rather than an obligation. That use is narrower than “the whole prophetic example.” A reader therefore needs to identify the discipline and context in which the term is used.",
+        "explanation": "If a teacher says an action is sunnah rather than obligatory, the teacher is classifying its legal status. If a book studies Qur’an and Sunnah, it is using the term more broadly as a source of guidance. Treating the two usages as identical can lead to a false conclusion that the entire prophetic example is optional. For example, a reader might find a report describing an action and then encounter two different explanations of its legal force. Before assuming that one scholar rejected the Prophet’s example, check whether the disagreement concerns authenticity, context or the inference from an action to a general recommendation.",
+        "why": "Learning a term means learning its range of uses, not merely finding one English substitute. Context is part of the definition.",
+        "sourceIds": ["lexicon-sunnah", "sg-grading"],
+        "question": "How does the legal category “sunnah” differ from the broader idea of prophetic example?",
+        "concepts": [
+          {
+            "id": "technical-1",
+            "statement": "Sunnah can mean prophetic example broadly or recommended action in legal classification.",
+            "explanation": "Sunnah can mean prophetic example broadly or recommended action in legal classification."
+          },
+          {
+            "id": "technical-2",
+            "statement": "The intended meaning depends on the discipline and context.",
+            "explanation": "The intended meaning depends on the discipline and context."
+          }
+        ]
+      }
+    ],
+    "terms": ["hadith", "sunnah", "isnad", "matn"],
+    "disagreements": "Disciplines and traditions use these terms with different scopes. The explanation here introduces common usages and does not replace a specialist definition in a particular legal or hadith text.",
+    "conclusion": "A useful memory aid is: hadith names a report; Sunnah often names the exemplary way that reports help us understand. Then ask which technical sense the writer intends.",
+    "sourceIds": [
+      "yaqeen-hadith",
+      "sg-grading",
+      "lexicon-sunnah",
+      "quran-16-44"
+    ],
+    "rights": {
+      "owner": "Qalma original explanation",
+      "licence": "Original editorial text; underlying works retain their rights",
+      "note": "An original educational explanation with references, not a reproduction or complete translation of the cited works. No external full text is hosted. Specialist editorial review pending."
+    }
+  },
+  {
+    "id": "taqwa",
+    "mode": "qalma-edition",
+    "author": "Qalma editorial learning edition",
+    "published": "2026-10-13",
+    "introduction": "Taqwa is often translated as God-consciousness or piety. Its lexical background includes guarding and protection. In Islamic use, it concerns an alertness to God that shapes conduct: not only knowing a rule, but taking care with what one does. No single English word captures every occurrence, so the surrounding passage matters.",
+    "sections": [
+      {
+        "id": "meaning",
+        "title": "Awareness with a practical consequence",
+        "authorArgument": "The lexical reference connects taqwa with guarding or protecting. Qur’an 2:197 calls taqwa the best provision in the setting of pilgrimage. This joins a moral-spiritual quality to a journey involving concrete choices and behaviour.",
+        "explanation": "Imagine someone carrying supplies but neglecting how they treat the people travelling with them. The image of provision invites a question about what else a person brings: restraint, attention and responsibility. This is an explanatory analogy, not a substitute translation of the verse.",
+        "why": "Taqwa should therefore not be reduced to an inward mood that leaves conduct untouched. Nor should fear be treated as its only possible English sense in every context.",
+        "sourceIds": ["lexicon-taqwa", "quran-2-197"],
+        "question": "How does the idea of guarding help explain taqwa as more than a feeling?",
+        "concepts": [
+          {
+            "id": "meaning-1",
+            "statement": "Taqwa concerns awareness of God that affects conduct.",
+            "explanation": "Taqwa concerns awareness of God that affects conduct."
+          },
+          {
+            "id": "meaning-2",
+            "statement": "Its lexical background includes guarding or protection.",
+            "explanation": "Its lexical background includes guarding or protection."
+          }
+        ]
+      },
+      {
+        "id": "standing",
+        "title": "Moral worth and outward status",
+        "authorArgument": "Qur’an 49:13 places taqwa in a passage addressing human diversity and honour before God. The verse challenges the use of lineage or group identity as a simple measure of human worth.",
+        "explanation": "A family name, nationality or public reputation does not give an observer direct access to someone’s standing before God. A reader can take the verse as a reason to examine their own conduct without turning it into a scoreboard for ranking other people’s inner lives.",
+        "why": "This matters for learning communities too. Knowledge, visibility and confidence should not become substitutes for humility or evidence. A platform cannot calculate a person’s piety from their activity.",
+        "sourceIds": ["quran-49-13"],
+        "question": "Why should taqwa not become a public ranking of people’s religious worth?",
+        "concepts": [
+          {
+            "id": "standing-1",
+            "statement": "Outward identity and social status do not by themselves determine honour before God.",
+            "explanation": "Outward identity and social status do not by themselves determine honour before God."
+          },
+          {
+            "id": "standing-2",
+            "statement": "Observers cannot reliably score another person’s inner piety.",
+            "explanation": "Observers cannot reliably score another person’s inner piety."
+          }
+        ]
+      },
+      {
+        "id": "practice",
+        "title": "Learning the term through choices",
+        "authorArgument": "The verses connect taqwa with conduct and moral orientation rather than merely possessing information. Reading its occurrences together helps reveal a family of meanings without forcing an identical English rendering into every passage.",
+        "explanation": "For study, choose an ordinary decision: whether to repeat an unverified accusation, whether to act fairly when angry, or whether to admit an error. Ask how awareness of accountability changes the decision. These examples illustrate a practical question; they are not a newly invented list of ritual requirements. Suppose a person receives a dramatic story about someone they dislike. They can pause, check whether the claim is supported and decide not to spread it merely because it confirms their anger. This example connects inward awareness with a visible choice. It does not prove the person’s overall spiritual standing or make them qualified to judge everyone else.",
+        "why": "The strongest explanation joins meaning and application. “God-consciousness” becomes more intelligible when you can describe how it might alter an action while acknowledging that inner motives remain difficult to judge.",
+        "sourceIds": ["quran-2-197", "quran-49-13"],
+        "question": "Give an example of how awareness of accountability could change an ordinary decision.",
+        "concepts": [
+          {
+            "id": "practice-1",
+            "statement": "Understanding taqwa includes connecting awareness with responsible choices.",
+            "explanation": "Understanding taqwa includes connecting awareness with responsible choices."
+          },
+          {
+            "id": "practice-2",
+            "statement": "Applying the concept to oneself does not give certainty about other people’s motives.",
+            "explanation": "Applying the concept to oneself does not give certainty about other people’s motives."
+          }
+        ]
+      }
+    ],
+    "terms": ["taqwa", "dhikr", "ihsan"],
+    "disagreements": "Translators choose different English renderings. This introduction offers a contextual explanation and does not claim that one English term exhausts the Arabic concept.",
+    "conclusion": "Remember the connection: awareness, care and conduct. Taqwa is not simply a label for religious appearance or a feeling that can be measured from outside.",
+    "sourceIds": ["lexicon-taqwa", "quran-2-197", "quran-49-13"],
+    "rights": {
+      "owner": "Qalma original explanation",
+      "licence": "Original editorial text; underlying works retain their rights",
+      "note": "An original educational explanation with references, not a reproduction or complete translation of the cited works. No external full text is hosted. Specialist editorial review pending."
+    }
+  },
+  {
+    "id": "palestine",
+    "mode": "qalma-edition",
+    "author": "Qalma editorial learning edition",
+    "published": "2026-10-13",
+    "introduction": "Muslim concern for Palestine has several overlapping reasons: religious attachment to Jerusalem, solidarity with Palestinians, concern about displacement and civilian suffering, and commitments to justice. People do not all hold the same political position or support the same organisations. Explaining those motivations requires separating religious significance, historical claims and current humanitarian evidence.",
+    "sections": [
+      {
+        "id": "significance",
+        "title": "Religious attachment and political judgment",
+        "authorArgument": "Qur’an 17:1 refers to the farthest mosque and a blessed surrounding area, understood in the Islamic tradition in relation to Jerusalem. That gives the place religious significance for many Muslims. It does not by itself settle every modern political or territorial claim.",
+        "explanation": "A sacred attachment can explain why a place matters deeply without functioning as a complete history or policy proposal. Religious meaning, legal claims and proposed political arrangements need different kinds of evidence. Collapsing them makes the discussion less clear.",
+        "why": "Recognising Muslim attachment also does not require denying that Jerusalem has profound significance for Jews and Christians. More than one community can have a serious relationship with the same place.",
+        "sourceIds": ["quran-17-1"],
+        "question": "Why does religious significance not by itself settle every modern political claim?",
+        "concepts": [
+          {
+            "id": "significance-1",
+            "statement": "Jerusalem has religious significance for Muslims.",
+            "explanation": "Jerusalem has religious significance for Muslims."
+          },
+          {
+            "id": "significance-2",
+            "statement": "Religious attachment and modern political or legal claims require distinct forms of reasoning.",
+            "explanation": "Religious attachment and modern political or legal claims require distinct forms of reasoning."
+          }
+        ]
+      },
+      {
+        "id": "justice",
+        "title": "Solidarity should preserve moral consistency",
+        "authorArgument": "Qur’an 4:135 calls for justice even when it is difficult for oneself or one’s close relations. Qur’an 5:8 warns against letting hostility lead to injustice. These are relevant ethical principles when discussing harm, responsibility and solidarity.",
+        "explanation": "Support for Palestinian rights need not mean approval of every action by a Palestinian organisation. Criticism of an Israeli government need not mean hostility toward Jewish people. Likewise, concern for Israeli civilians need not erase Palestinian suffering. Distinguishing people, governments and armed groups is essential to an honest moral discussion.",
+        "why": "Consistent concern for civilians makes the principle of justice more demanding than loyalty to a side. It asks the reader to assess particular actions and evidence rather than assign collective guilt.",
+        "sourceIds": ["quran-4-135", "quran-5-8"],
+        "question": "How can solidarity with a population be distinguished from approval of every organisation acting in its name?",
+        "concepts": [
+          {
+            "id": "justice-1",
+            "statement": "Concern for Palestinian rights does not imply approval of every action by a political or armed group.",
+            "explanation": "Concern for Palestinian rights does not imply approval of every action by a political or armed group."
+          },
+          {
+            "id": "justice-2",
+            "statement": "Justice requires distinguishing civilians from governments and armed groups.",
+            "explanation": "Justice requires distinguishing civilians from governments and armed groups."
+          }
+        ]
+      },
+      {
+        "id": "evidence",
+        "title": "Use dated humanitarian evidence",
+        "authorArgument": "OCHA publishes dated humanitarian updates for the occupied Palestinian territory. UNICEF UK describes its appeal and the needs it seeks to address. Such sources have operational purposes; neither should be treated as a religious authority or a complete account of every disputed political question.",
+        "explanation": "Numbers and conditions change. Open a dated update, check its reporting period and attribution, and distinguish a verified observation from a projection or allegation. This reading deliberately does not freeze a casualty total or claim to describe today’s conditions without a current check.",
+        "why": "If you choose to help, read the original provider’s appeal, allocation terms and updates. Qalma’s Give area keeps checkout with the provider; no donation outcome or endorsement should be inferred from the mere presence of a link.",
+        "sourceIds": ["ocha-palestine", "unicef-palestine"],
+        "question": "What should you check before repeating a humanitarian statistic or sharing a donation link?",
+        "concepts": [
+          {
+            "id": "evidence-1",
+            "statement": "Humanitarian claims need dated, attributed evidence.",
+            "explanation": "Humanitarian claims need dated, attributed evidence."
+          },
+          {
+            "id": "evidence-2",
+            "statement": "A humanitarian report and a religious authority serve different purposes.",
+            "explanation": "A humanitarian report and a religious authority serve different purposes."
+          }
+        ]
+      }
+    ],
+    "terms": ["ummah", "amanah"],
+    "disagreements": "Muslims differ over political strategies, organisations and proposed settlements. This reading explains common motivations and ethical distinctions without endorsing violence or resolving every historical and legal dispute.",
+    "conclusion": "A useful answer can recognise sacred attachment and solidarity while demanding accurate evidence and consistent concern for civilians. The next step is a dated source, not an undifferentiated slogan.",
+    "sourceIds": [
+      "quran-17-1",
+      "quran-4-135",
+      "quran-5-8",
+      "ocha-palestine",
+      "unicef-palestine"
+    ],
+    "rights": {
+      "owner": "Qalma original explanation",
+      "licence": "Original editorial text; underlying works retain their rights",
+      "note": "An original educational explanation with references, not a reproduction or complete translation of the cited works. No external full text is hosted. Specialist editorial review pending."
+    }
+  },
+  {
+    "id": "dhikr",
+    "mode": "qalma-edition",
+    "author": "Qalma editorial learning edition",
+    "published": "2026-10-13",
+    "introduction": "Dhikr means remembrance or mention. In Islamic practice it commonly means remembering Allah through speech, attention and the heart. It can include repeated phrases, but the concept is wider than saying words aloud. Qur’an 13:28 connects remembrance of God with tranquillity of the heart.",
+    "sections": [
+      {
+        "id": "part-1",
+        "title": "Remembrance is more than a count",
+        "authorArgument": "The root behind dhikr concerns remembering and mentioning. Qur’an 13:28 places remembrance in relation to the heart. These two references help distinguish a word’s lexical range from its use in a particular passage.",
+        "explanation": "A person can repeat a phrase while their attention wanders. Another can deliberately return attention to its meaning. That comparison does not let an observer judge either person’s inner state; it illustrates why the number of repetitions and the quality of attention are different questions. A counter can record repetitions without measuring spiritual understanding.",
+        "why": "The practical lesson is to learn the words and their meaning together. A tool can support practice, but it cannot report someone’s standing before God.",
+        "sourceIds": ["lexicon-dhikr", "quran-13-28"],
+        "question": "How is remembrance wider than counting repeated words?",
+        "concepts": [
+          {
+            "id": "dhikr-0",
+            "statement": "Dhikr includes remembrance and attention, not only a count of spoken phrases.",
+            "explanation": "Dhikr includes remembrance and attention, not only a count of spoken phrases."
+          }
+        ]
+      },
+      {
+        "id": "part-2",
+        "title": "A word takes meaning from its setting",
+        "authorArgument": "The lexical reference records a family of meanings around remembrance and mention. Qur’anic usage is contextual: a root does not require every occurrence to mean exactly the same thing.",
+        "explanation": "Think of the English word “remember.” It can mean recalling a fact, keeping a commitment in mind or mentioning someone. That is an analogy about how language works, not a claim that the English word has exactly the same range as Arabic dhikr. When reading Arabic, the sentence and passage matter as well as the dictionary.",
+        "why": "This is why Qalma separates a literal gloss from an explanation in context. A root is an entry point, not a complete interpretation of every verse.",
+        "sourceIds": ["lexicon-dhikr", "quran-13-28"],
+        "question": "Why is a root meaning a starting point rather than a complete interpretation?",
+        "concepts": [
+          {
+            "id": "dhikr-1",
+            "statement": "A word’s meaning depends on its context as well as its lexical root.",
+            "explanation": "A word’s meaning depends on its context as well as its lexical root."
+          }
+        ]
+      },
+      {
+        "id": "part-3",
+        "title": "From understanding to practice",
+        "authorArgument": "Qur’an 13:28 connects remembrance with tranquillity. The passage provides a religious orientation; it does not establish every later devotional technique or promise an identical emotional experience on each occasion.",
+        "explanation": "A learner can begin by understanding what a familiar phrase means and noticing when attention drifts. Returning attention is itself part of the learning task. For a prescribed sequence, timing or special religious claim, ask for its particular evidence rather than deriving it from a general statement about remembrance.",
+        "why": "That distinction keeps a supportive practice from becoming a performance score or an unsupported rule. It also makes room to ask a teacher about a method without rejecting the broader value of remembrance.",
+        "sourceIds": ["quran-13-28", "lexicon-dhikr"],
+        "question": "Why does a general teaching about remembrance not establish every particular method?",
+        "concepts": [
+          {
+            "id": "dhikr-2",
+            "statement": "A general teaching about remembrance and a claim about a specific devotional method need distinct evidence.",
+            "explanation": "A general teaching about remembrance and a claim about a specific devotional method need distinct evidence."
+          }
+        ]
+      }
+    ],
+    "terms": ["dhikr", "dua", "tasbih"],
+    "disagreements": "In simple terms, dhikr is a repeated turning of attention toward God. Recitation can support that attention; an impressive count is not itself proof of inner attentiveness. Qalma’s counter is a personal aid, not a measure of someone’s spiritual worth. To learn more, read the verse in context, explore the word’s range of meanings and distinguish a general teaching about remembrance from a claim that one particular method is prescribed.",
+    "conclusion": "Return to the distinctions in the three sections. Explain one in your own words, then check the original source for the fuller argument and the evidence behind it.",
+    "sourceIds": ["lexicon-dhikr", "quran-13-28"],
+    "rights": {
+      "owner": "Qalma original explanation",
+      "licence": "Original editorial text; underlying works retain their rights",
+      "note": "An original educational explanation with references, not a reproduction or complete translation of the cited works. No external full text is hosted. Specialist editorial review pending."
+    }
+  },
+  {
+    "id": "madhhab",
+    "mode": "qalma-edition",
+    "author": "Qalma editorial learning edition",
+    "published": "2026-10-13",
+    "introduction": "The four best-known Sunni madhhabs are the Hanafi, Maliki, Shafi‘i and Hanbali schools. They are traditions of legal reasoning developed around influential scholars and generations of students. Their differences concern how evidence is understood and applied, not four different Qur’ans. Other Islamic legal traditions also exist; “four” describes the prominent Sunni schools, not every Muslim approach to law.",
+    "sections": [
+      {
+        "id": "part-1",
+        "title": "A school preserves a method",
+        "authorArgument": "SeekersGuidance introduces madhhabs as developed traditions of legal interpretation. The familiar four Sunni schools have bodies of scholarship extending beyond the lives of their founders.",
+        "explanation": "Imagine learning a craft from a single instruction versus learning its principles, exceptions and worked examples. The comparison helps explain why a legal school is more than a list of answers. Students inherit ways to ask questions and assess evidence, including debates within the school. This is an analogy about structured learning, not an account of a specific classroom.",
+        "why": "A school’s name therefore gives context, but the particular argument still matters. Two statements attributed to the same school may concern different circumstances or levels of authority.",
+        "sourceIds": ["sg-madhhab", "sg-approach"],
+        "question": "Why is a madhhab more than a founder’s list of opinions?",
+        "concepts": [
+          {
+            "id": "madhhab-0",
+            "statement": "A madhhab is a developed method and body of legal scholarship, not only a list of personal opinions.",
+            "explanation": "A madhhab is a developed method and body of legal scholarship, not only a list of personal opinions."
+          }
+        ]
+      },
+      {
+        "id": "part-2",
+        "title": "Why conclusions differ",
+        "authorArgument": "The linked traditional explanations describe the need for qualified interpretation of evidence. Scholars can differ over a report’s assessment, the meaning of a text or how several pieces of evidence relate.",
+        "explanation": "Suppose one passage is general and another concerns a particular situation. Deciding whether the second limits the first is an interpretive task. Disagreement can arise even when both readers take the evidence seriously. Identifying that step explains more than simply saying that one scholar was strict and another lenient.",
+        "why": "The point is to locate the disagreement. A disputed conclusion is not automatically proof of carelessness, and sincerity alone does not establish that every conclusion is equally supported.",
+        "sourceIds": ["sg-approach", "sg-madhhab"],
+        "question": "How can two careful readers disagree while using related evidence?",
+        "concepts": [
+          {
+            "id": "madhhab-1",
+            "statement": "Different assessments and interpretive methods can lead to different legal conclusions.",
+            "explanation": "Different assessments and interpretive methods can lead to different legal conclusions."
+          }
+        ]
+      },
+      {
+        "id": "part-3",
+        "title": "Learning without becoming your own authority",
+        "authorArgument": "The traditional Sunni approach presented by SeekersGuidance explains why a non-specialist may rely on qualified scholarship. That is a perspective on responsible learning, not a declaration that no criticism of scholars is possible.",
+        "explanation": "A learner can ask what a rule means, which school is being followed and how circumstances affect its application. Asking those questions is different from claiming to derive every ruling independently. Conversely, knowing a school’s name is not enough to apply a remembered answer to an unfamiliar personal situation.",
+        "why": "A coherent learning path combines trust with intelligibility: understand what you can, recognise your limits and seek relevant expertise when the facts matter.",
+        "sourceIds": ["sg-madhhab", "sg-approach"],
+        "question": "What can a non-specialist usefully ask without claiming independent expertise?",
+        "concepts": [
+          {
+            "id": "madhhab-2",
+            "statement": "A learner can seek reasons and context while relying on qualified legal expertise.",
+            "explanation": "A learner can seek reasons and context while relying on qualified legal expertise."
+          }
+        ]
+      }
+    ],
+    "terms": ["madhhab", "fiqh", "ijtihad", "taqlid"],
+    "disagreements": "In practice, learning why a position is held is more useful than counting how many scholars support it. A difference may be recognised within the tradition without every conceivable opinion being equally supported. For your own practice, consult a qualified teacher who can explain the relevant school and circumstances.",
+    "conclusion": "Return to the distinctions in the three sections. Explain one in your own words, then check the original source for the fuller argument and the evidence behind it.",
+    "sourceIds": ["sg-madhhab", "sg-approach"],
+    "rights": {
+      "owner": "Qalma original explanation",
+      "licence": "Original editorial text; underlying works retain their rights",
+      "note": "An original educational explanation with references, not a reproduction or complete translation of the cited works. No external full text is hosted. Specialist editorial review pending."
+    }
+  },
+  {
+    "id": "al-andalus",
+    "mode": "qalma-edition",
+    "author": "Qalma editorial learning edition",
+    "published": "2026-10-13",
+    "introduction": "Al-Andalus refers to territories in the Iberian Peninsula under Muslim rule at different times, not one unchanging state. Its history includes changing dynasties, intellectual exchange, conflict and the movement of ideas across religious and linguistic boundaries. It should not be reduced either to a perfect age of harmony or to a single story of permanent hostility.",
+    "sections": [
+      {
+        "id": "part-1",
+        "title": "Start with a specific historical question",
+        "authorArgument": "The Stanford entry situates Ibn Rushd in the intellectual world of al-Andalus. Its subject is a philosopher and his work, rather than every dynasty, town or social group in Iberia.",
+        "explanation": "A history of an author is like a window into a larger building. It lets us see something real, but not every room. Reading about a philosopher does not automatically tell us how every artisan, rural household or religious minority lived. We should keep the scale of the evidence visible.",
+        "why": "This protects a valuable source from being asked to prove more than it investigates. It also gives a learner a clear next question when a broader social history is needed.",
+        "sourceIds": ["sep-ibn-rushd"],
+        "question": "Why can a philosopher’s biography illuminate a society without describing all of it?",
+        "concepts": [
+          {
+            "id": "al-andalus-0",
+            "statement": "A thinker’s biography provides a particular historical perspective, not a complete social history.",
+            "explanation": "A thinker’s biography provides a particular historical perspective, not a complete social history."
+          }
+        ]
+      },
+      {
+        "id": "part-2",
+        "title": "Ideas travel through people and texts",
+        "authorArgument": "The reference on Arabic and Islamic philosophy’s influence in Latin Europe describes transmission through translation and scholarly reception. Ideas were interpreted in new settings rather than transported as unchanged objects.",
+        "explanation": "A translator chooses words; a teacher chooses which problem to discuss; a later reader may object to the argument. These acts help explain why the same work can have different effects across languages. Intellectual exchange is therefore a chain of active decisions, not merely a book crossing a border.",
+        "why": "This makes the story more interesting than a simple claim that one civilisation handed knowledge to another. The people receiving a text also reshape the questions it answers.",
+        "sourceIds": ["sep-arabic-islamic-influence"],
+        "question": "Why does translation involve interpretation rather than merely moving a text?",
+        "concepts": [
+          {
+            "id": "al-andalus-1",
+            "statement": "Transmission across languages involves active interpretation and reception.",
+            "explanation": "Transmission across languages involves active interpretation and reception."
+          }
+        ]
+      },
+      {
+        "id": "part-3",
+        "title": "Avoid a single story of harmony or hostility",
+        "authorArgument": "The intellectual references show serious engagement across linguistic and religious boundaries. That evidence supports a history of exchange, but it does not establish identical social conditions throughout every period of al-Andalus.",
+        "explanation": "A successful collaboration and a discriminatory rule can exist in the history of the same society. One should not automatically erase the other. When evaluating a claim about tolerance, ask where, when, for whom and under what conditions. The question becomes more answerable when it is tied to a particular setting.",
+        "why": "This reading is a route into intellectual history. Political chronology and the experiences of different populations need additional specialist sources rather than conclusions drawn from an attractive general image.",
+        "sourceIds": ["sep-ibn-rushd", "sep-arabic-islamic-influence"],
+        "question": "Why does evidence of intellectual exchange not prove uniform social harmony?",
+        "concepts": [
+          {
+            "id": "al-andalus-2",
+            "statement": "Intellectual exchange does not by itself establish identical social conditions for every community.",
+            "explanation": "Intellectual exchange does not by itself establish identical social conditions for every community."
+          }
+        ]
+      }
+    ],
+    "terms": ["falsafa", "ilm"],
+    "disagreements": "When asking what happened there, specify whether you want political history, daily life, architecture or the transmission of knowledge. Those questions need different evidence. Qalma’s current reading concentrates on intellectual exchange and its limits. It distinguishes the movement of ideas from romantic claims that every period or place had the same social conditions. A fuller historical survey remains an editorial expansion.",
+    "conclusion": "Return to the distinctions in the three sections. Explain one in your own words, then check the original source for the fuller argument and the evidence behind it.",
+    "sourceIds": ["sep-ibn-rushd", "sep-arabic-islamic-influence"],
+    "rights": {
+      "owner": "Qalma original explanation",
+      "licence": "Original editorial text; underlying works retain their rights",
+      "note": "An original educational explanation with references, not a reproduction or complete translation of the cited works. No external full text is hosted. Specialist editorial review pending."
+    }
+  },
+  {
+    "id": "islam-science",
+    "mode": "qalma-edition",
+    "author": "Qalma editorial learning edition",
+    "published": "2026-10-13",
+    "introduction": "There is no single relationship called “Islam versus science.” Scientific inquiry investigates natural processes; religious and philosophical arguments may also ask about meaning, dependence, purpose and ethical limits. Whether a conflict exists depends on the particular scientific claim and the particular interpretation being compared.",
+    "sections": [
+      {
+        "id": "part-1",
+        "title": "What kind of question is being asked?",
+        "authorArgument": "The Stanford references describe natural philosophy and mathematical disciplines within Arabic and Islamic intellectual history. They show different inquiries with different methods, not one uniform position about every claim concerning nature.",
+        "explanation": "A question about the movement of a planet is different from a question about why anything exists. Evidence appropriate to the first does not automatically answer the second. The distinction is not a wall that prevents conversation; it helps identify which reasoning is doing the work in an argument.",
+        "why": "Without this distinction, a scientific result can be made to carry a metaphysical conclusion it does not establish, or a religious conviction can be used to avoid examining observations.",
+        "sourceIds": [
+          "sep-arabic-islamic-natural",
+          "sep-arabic-islamic-phil-math"
+        ],
+        "question": "Why do natural and metaphysical questions sometimes require different kinds of reasoning?",
+        "concepts": [
+          {
+            "id": "islam-science-0",
+            "statement": "Questions about natural processes and ultimate explanation are distinct, even when they interact.",
+            "explanation": "Questions about natural processes and ultimate explanation are distinct, even when they interact."
+          }
+        ]
+      },
+      {
+        "id": "part-2",
+        "title": "History does not fit one slogan",
+        "authorArgument": "The reference works discuss substantial traditions of inquiry, including mathematics and natural philosophy. Thinkers disagreed about methods and conclusions while working within intellectual cultures shaped by religion.",
+        "explanation": "The existence of a scientific achievement does not mean every religious scholar accepted every theory. Nor does one controversy show that inquiry was impossible everywhere. Historical claims become more reliable when tied to named thinkers, institutions and periods rather than a story about an entire civilisation’s permanent character.",
+        "why": "This lets us recognise achievement without turning history into advertising. It also lets us study criticism without assuming that every disagreement had the same cause.",
+        "sourceIds": [
+          "sep-arabic-islamic-natural",
+          "sep-arabic-islamic-phil-math"
+        ],
+        "question": "Why should a historical achievement or dispute not stand for every Muslim society?",
+        "concepts": [
+          {
+            "id": "islam-science-1",
+            "statement": "Historical inquiry and disagreement varied across thinkers and settings.",
+            "explanation": "Historical inquiry and disagreement varied across thinkers and settings."
+          }
+        ]
+      },
+      {
+        "id": "part-3",
+        "title": "Examine a particular proposed conflict",
+        "authorArgument": "A general history of science does not decide every contemporary issue. A modern debate needs a precise scientific proposition and a precise religious interpretation, together with the evidence and assumptions behind each.",
+        "explanation": "Write the two claims separately. Then ask whether they contradict each other or answer different questions. If they do conflict, investigate which parts are strongly established and which depend on interpretation. This is a method for making the problem clear, not a promise that every tension will disappear.",
+        "why": "A focused question about cosmology, evolution or medical ethics is more useful than asking for one verdict on all science. Qalma’s introductory sources open that investigation; they do not replace it.",
+        "sourceIds": [
+          "sep-arabic-islamic-natural",
+          "sep-arabic-islamic-phil-math"
+        ],
+        "question": "How would you make a claimed science–religion conflict precise enough to investigate?",
+        "concepts": [
+          {
+            "id": "islam-science-2",
+            "statement": "A proposed conflict should identify specific claims and the evidence or interpretation supporting each.",
+            "explanation": "A proposed conflict should identify specific claims and the evidence or interpretation supporting each."
+          }
+        ]
+      }
+    ],
+    "terms": ["falsafa", "hikmah"],
+    "disagreements": "A useful approach is to name the issue: evolution, cosmology, causation and medical ethics are not interchangeable questions. Ask what evidence supports the scientific claim and whether the religious claim is explicit in a text or depends on an interpretation. Scientific success does not by itself settle every metaphysical question; a theological conviction does not remove the need for empirical evidence about nature. Qalma can map these distinctions and point to scholarship, while a detailed answer needs a more specific question.",
+    "conclusion": "Return to the distinctions in the three sections. Explain one in your own words, then check the original source for the fuller argument and the evidence behind it.",
+    "sourceIds": ["sep-arabic-islamic-natural", "sep-arabic-islamic-phil-math"],
+    "rights": {
+      "owner": "Qalma original explanation",
+      "licence": "Original editorial text; underlying works retain their rights",
+      "note": "An original educational explanation with references, not a reproduction or complete translation of the cited works. No external full text is hosted. Specialist editorial review pending."
+    }
+  },
+  {
+    "id": "ai-ethics",
+    "mode": "qalma-edition",
+    "author": "Qalma editorial learning edition",
+    "published": "2026-10-13",
+    "introduction": "There is no single settled Islamic ruling covering every use of artificial intelligence. The relevant questions concern what a system does, who it affects and whether its use respects responsibilities such as honesty, fairness, privacy and accountability. A tool that helps organise research raises different questions from one used to deceive people or make an unreviewable decision about them.",
+    "sections": [
+      {
+        "id": "part-1",
+        "title": "Begin with what the system does",
+        "authorArgument": "The contemporary Sapience essay offers an Islamic ethical perspective on AI. The philosophical source on mind and cognition addresses a different kind of question. Neither makes a machine’s fluent output a source of religious authority.",
+        "explanation": "A system that sorts documents, one that imitates a person’s voice and one that recommends a medical decision have different consequences. “AI” names a broad family of technologies; the label alone cannot tell us whether a particular use is honest, fair or safe. Describe the action and the affected people first.",
+        "why": "This keeps an ethical assessment connected to an actual practice. It avoids both automatic enthusiasm and a blanket rejection that does not distinguish uses.",
+        "sourceIds": ["sapience-ai", "sep-arabic-islamic-mind"],
+        "question": "Why is a specific AI use case more informative than the label AI alone?",
+        "concepts": [
+          {
+            "id": "ai-ethics-0",
+            "statement": "Ethical assessment depends on a system’s purpose, effects and affected people.",
+            "explanation": "Ethical assessment depends on a system’s purpose, effects and affected people."
+          }
+        ]
+      },
+      {
+        "id": "part-2",
+        "title": "Fluency is not verification",
+        "authorArgument": "The ethical discussion requires attention to knowledge and responsibility. A generated response may sound confident while its attribution or reasoning is wrong. The relevant question is what supports the claim, not how polished the sentence sounds.",
+        "explanation": "Imagine a student producing a neat quotation with an incorrect reference. Better typography would not repair the evidence. An AI answer has the same need for a traceable source, while its automated production adds reasons to inspect whether the source actually supports the claim. This example illustrates accountability rather than a specific model’s performance.",
+        "why": "For religious learning, distinguish scripture, a scholar’s interpretation and a model’s explanation. Treating them as interchangeable would hide who is responsible for the claim.",
+        "sourceIds": ["sapience-ai", "sep-arabic-islamic-mind"],
+        "question": "Why does a confident AI explanation still need source checking?",
+        "concepts": [
+          {
+            "id": "ai-ethics-1",
+            "statement": "A fluent generated answer does not establish that its claims or citations are correct.",
+            "explanation": "A fluent generated answer does not establish that its claims or citations are correct."
+          }
+        ]
+      },
+      {
+        "id": "part-3",
+        "title": "Keep responsibility identifiable",
+        "authorArgument": "An ethical approach asks who chooses a system’s use, who can inspect its effects and who can challenge an error. A machine’s involvement does not eliminate the responsibilities of the people deploying and relying on it.",
+        "explanation": "For a study aid, useful questions include whether a learner can open the source, recognise uncertainty and correct a mistaken explanation. For a system affecting someone’s rights, the stakes and needed safeguards are different. One set of interface promises cannot establish that every application is acceptable.",
+        "why": "Qalma uses a narrow on-device language model to compare answers with supplied reading ideas. That design has limits: the model can misread a response, and it cannot determine religious truth or genuine inner understanding.",
+        "sourceIds": ["sapience-ai"],
+        "question": "What responsibilities remain with people when a system uses AI?",
+        "concepts": [
+          {
+            "id": "ai-ethics-2",
+            "statement": "People remain responsible for how AI is used and for responding to its errors.",
+            "explanation": "People remain responsible for how AI is used and for responding to its errors."
+          }
+        ]
+      }
+    ],
+    "terms": ["amanah", "ilm"],
+    "disagreements": "For study, use AI to help locate and explain material, then examine the original evidence. Distinguish the model’s output from the source and keep responsibility with identifiable people. Scholars and practitioners may disagree about particular applications and about what safeguards are sufficient. Qalma’s answer is therefore a framework for examining a use case, not a blanket declaration that all AI is either permissible or forbidden.",
+    "conclusion": "Return to the distinctions in the three sections. Explain one in your own words, then check the original source for the fuller argument and the evidence behind it.",
+    "sourceIds": ["sapience-ai", "sep-arabic-islamic-mind"],
+    "rights": {
+      "owner": "Qalma original explanation",
+      "licence": "Original editorial text; underlying works retain their rights",
+      "note": "An original educational explanation with references, not a reproduction or complete translation of the cited works. No external full text is hosted. Specialist editorial review pending."
+    }
+  },
+  {
+    "id": "al-ghazali",
+    "mode": "qalma-edition",
+    "author": "Qalma editorial learning edition",
+    "published": "2026-10-13",
+    "introduction": "Abu Hamid al-Ghazali was a major Muslim scholar whose work joined law, theology, philosophical criticism and spiritual formation. He is especially associated with the Revival of the Religious Sciences and the Incoherence of the Philosophers. Calling him simply “anti-philosophy” misses the care with which he studied and used philosophical arguments.",
+    "sections": [
+      {
+        "id": "part-1",
+        "title": "A scholar working across disciplines",
+        "authorArgument": "The Stanford entry presents al-Ghazali’s work across law, theology, philosophy and spiritual formation. Reading only one of those labels can conceal the questions that connect his writings.",
+        "explanation": "A person can study how an argument works, criticise its conclusion and ask how intellectual habits affect moral life. These are different activities, but they can belong to one project. Ghazali’s importance is easier to understand when we ask which task a particular book or passage is undertaking.",
+        "why": "This prevents a single phrase such as “opponent of philosophy” from replacing study of the actual work. It also encourages reading a text in its own genre.",
+        "sourceIds": ["sep-al-ghazali"],
+        "question": "Why is one disciplinary label insufficient to describe Ghazali’s work?",
+        "concepts": [
+          {
+            "id": "al-ghazali-0",
+            "statement": "Ghazali’s work crosses legal, theological, philosophical and spiritual concerns.",
+            "explanation": "Ghazali’s work crosses legal, theological, philosophical and spiritual concerns."
+          }
+        ]
+      },
+      {
+        "id": "part-2",
+        "title": "Using an argument and accepting its conclusion",
+        "authorArgument": "The reference on causation situates theological and philosophical disagreement within a wider history of explanation. Ghazali’s criticism of philosophical conclusions does not amount to rejection of every form of reasoning.",
+        "explanation": "Suppose you use a careful argument to show that another argument has an unsupported premise. You have not abandoned reasoning; you have used it critically. That analogy helps explain why a thinker may learn an intellectual method deeply and still reject some of the doctrines associated with it.",
+        "why": "The distinction matters when assessing the claim that Ghazali simply ended rational inquiry. Such a sweeping historical claim cannot follow from the fact that he criticised particular philosophers.",
+        "sourceIds": ["sep-al-ghazali", "sep-arabic-islamic-causation"],
+        "question": "How can a thinker use philosophical reasoning while criticising philosophers?",
+        "concepts": [
+          {
+            "id": "al-ghazali-1",
+            "statement": "Using a method does not require accepting every conclusion reached by other users of that method.",
+            "explanation": "Using a method does not require accepting every conclusion reached by other users of that method."
+          }
+        ]
+      },
+      {
+        "id": "part-3",
+        "title": "Learning and formation",
+        "authorArgument": "The account of Ghazali’s spiritual concerns places questions of intention and character alongside scholarship. Knowledge is not treated merely as the possession of information disconnected from how a person lives.",
+        "explanation": "A learner may be able to repeat a sound principle while failing to notice vanity, resentment or carelessness in their own conduct. That gap explains why an educational project might include reflection and practice as well as explanation. It does not mean that inward sincerity makes accuracy or outward obligations unnecessary.",
+        "why": "For Qalma, the useful connection is between understanding and returning to what one has learned. Recall can test an explanation, but it cannot measure virtue or certify a spiritual state.",
+        "sourceIds": ["sep-al-ghazali"],
+        "question": "How can the formation of character complement intellectual learning?",
+        "concepts": [
+          {
+            "id": "al-ghazali-2",
+            "statement": "Knowing a principle and forming the habits to live by it are related but distinct tasks.",
+            "explanation": "Knowing a principle and forming the habits to live by it are related but distinct tasks."
+          }
+        ]
+      }
+    ],
+    "terms": ["kalam", "tasawwuf", "niyyah"],
+    "disagreements": "One useful distinction is between using a method and accepting every conclusion reached through it. A thinker can employ rigorous argument while disputing another philosopher’s metaphysics. Another is between outward learning and the formation of intention and character. Qalma’s related readings place Ghazali within wider debates about causation, knowledge and spiritual practice. Later thinkers received and criticised his work in different ways; he is an influential participant in a continuing conversation, not its final or only voice.",
+    "conclusion": "Return to the distinctions in the three sections. Explain one in your own words, then check the original source for the fuller argument and the evidence behind it.",
+    "sourceIds": ["sep-al-ghazali", "sep-arabic-islamic-causation"],
+    "rights": {
+      "owner": "Qalma original explanation",
+      "licence": "Original editorial text; underlying works retain their rights",
+      "note": "An original educational explanation with references, not a reproduction or complete translation of the cited works. No external full text is hosted. Specialist editorial review pending."
+    }
+  }
+]

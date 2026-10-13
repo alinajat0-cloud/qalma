@@ -49,8 +49,11 @@ export function LearningHome({ date }: { date: string }) {
         <ContinueLearning />
         <section className="home-section">
           <h2>Featured reading</h2>
-          {[briefs[0], briefs.find((b) => b.id === "dhikr")!].map((b) => (
-            <EditorialCard key={b.id} brief={b} />
+          {[
+            briefs.find((b) => b.id === "hadith-preservation")!,
+            briefs.find((b) => b.id === "women-rights")!,
+          ].map((b) => (
+            <EditorialCard key={b.id} brief={b} featured />
           ))}
         </section>
         <section className="context-panel">

@@ -6,11 +6,13 @@ import { semanticSearch } from "@/lib/semantic/search";
 import { briefs } from "@/lib/content/corpus";
 import { ResearchSource } from "./editorial-ui";
 import { DemoToggle } from "./demo-actions";
+import { CollectionPicker } from "./content-tools";
 import { CreateFlow } from "./create-flow";
 import { AcademicLiterature } from "./academic-literature";
 import { TermText } from "./glossary";
 import { track } from "@/lib/privacy/analytics";
 const examples = [
+  "What does the Qur’an say about female rights?",
   "Is our fate written for us and to what extent is it dependent on us?",
   "Why are there different schools of law?",
   "How did hadith transmission work?",
@@ -125,29 +127,34 @@ export function AskDemo({ initial = "" }: { initial?: string }) {
             <>
               <section className="article-prose">
                 <h3>Short answer</h3>
-                <p>
-                  <TermText text={`${brief.overview} ${brief.why}`} />
-                </p>
-                {answer.sections.slice(0, 4).map((s) => (
-                  <p key={s.label}>
-                    <TermText text={s.text} />{" "}
-                    <a
-                      className="text-link"
-                      href={`/sources/${s.sourceIds[0]}`}
-                      aria-label={`Source for ${s.label}`}
-                    >
-                      [
-                      {answer.sources.findIndex(
-                        (c) => c.id === s.sourceIds[0],
-                      ) + 1}
-                      ]
-                    </a>
+                {answer.shortAnswer?.map((text, i) => (
+                  <p key={i}>
+                    <TermText text={text} />
                   </p>
                 ))}
+                <h3>Key themes</h3>
+                <ul>
+                  {answer.themes?.map((theme) => (
+                    <li key={theme}>{theme}</li>
+                  ))}
+                </ul>
+                <h3>Relevant Qur’an, hadith & scholarship</h3>
+                <div className="citation-links">
+                  {answer.sources
+                    .filter((s) => s.source_type === "PRIMARY")
+                    .slice(0, 6)
+                    .map((s) => (
+                      <Link key={s.id} href={`/sources/${s.id}`}>
+                        {s.title} ↗
+                      </Link>
+                    ))}
+                </div>
+                <h3>Where interpretations differ</h3>
+                <p>{answer.disagreement}</p>
               </section>
               <details className="reading-disclosure">
                 <summary>
-                  Different approaches · {answer.sections.length}
+                  Explore the argument · {answer.sections.length}
                 </summary>
                 {answer.sections.map((s) => (
                   <section key={s.label}>
@@ -171,6 +178,7 @@ export function AskDemo({ initial = "" }: { initial?: string }) {
               </details>
               <div className="answer-connections">
                 <DemoToggle id={`answer-${answer.topic.slug}`} />
+                <CollectionPicker item={`brief-${brief.id}`} />
                 <button
                   className="quiet-button"
                   onClick={() => {
@@ -213,10 +221,11 @@ export function AskDemo({ initial = "" }: { initial?: string }) {
                 <summary>How this answer was prepared</summary>
                 <p>{answer.note}</p>
                 <p>
-                  Sentence embeddings find related topics. The answer uses
-                  existing cited editorial summaries, not newly generated
-                  claims. Newly discovered academic records and public
-                  discussion are not used as religious authority.
+                  Explicit intent and concepts select relevant explanations;
+                  sentence embeddings expand discovery. The answer uses existing
+                  cited editorial summaries, not newly generated claims. Newly
+                  discovered academic records and public discussion are not used
+                  as religious authority.
                 </p>
               </details>
             </>

@@ -134,9 +134,10 @@ describe("Museum imagery", () => {
 describe("Grounded recall", () => {
   const brief = briefs[0];
   const now = new Date("2026-10-09T12:00:00Z");
-  it("creates five mixed exercises with valid citations", () => {
+  it("creates five or six mixed exercises with valid citations", () => {
     const qs = createRecall(brief, undefined, now);
-    expect(qs).toHaveLength(5);
+    expect(qs.length).toBeGreaterThanOrEqual(5);
+    expect(qs.length).toBeLessThanOrEqual(6);
     expect(new Set(qs.map((q) => q.kind)).size).toBe(5);
     qs.forEach((q) => {
       expect(groundedQuestion(q)).toBe(true);

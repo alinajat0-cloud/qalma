@@ -58,6 +58,51 @@ export const culturalImages: CulturalArtwork[] = [
       "An architectural tile from an Ilkhanid prayer niche in Iran. Material context for religious spaces and patronage; not a depiction of a named person.",
     topics: ["waqf"],
   },
+  {
+    id: "met-756811",
+    title: "Bound Manuscript of Hadith with Persian Translations by Jami",
+    creator: "Shah Mahmud Nishapuri",
+    date: "935 AH / 1528 CE; binding ca. 1575–1600",
+    institution: "The Metropolitan Museum of Art",
+    sourceUrl: "https://www.metmuseum.org/art/collection/search/756811",
+    licence: "Public domain / CC0",
+    licenceUrl: "https://www.metmuseum.org/policies/image-resources",
+    image: "/culture/hadith-manuscript.jpg",
+    alt: "Illuminated hadith manuscript with Arabic and Persian calligraphy",
+    caption:
+      "A Safavid manuscript copied in Tabriz. A later material example of hadith book culture, not the specific manuscript studied in every cited source.",
+    topics: ["hadith-preservation"],
+  },
+  {
+    id: "met-447048",
+    title: "Textile Fragment",
+    creator: "Maker unrecorded",
+    date: "late 14th–early 15th century",
+    institution: "The Metropolitan Museum of Art",
+    sourceUrl: "https://www.metmuseum.org/art/collection/search/447048",
+    licence: "Public domain / CC0",
+    licenceUrl: "https://www.metmuseum.org/policies/image-resources",
+    image: "/culture/nasrid-textile.jpg",
+    alt: "Nasrid silk textile with bands of red, blue and gold ornament and Arabic calligraphy",
+    caption:
+      "Silk attributed to Spain. Material context for Al-Andalus and the circulation of luxury textiles; not evidence that every community shared the same experience.",
+    topics: ["al-andalus"],
+  },
+  {
+    id: "met-449533",
+    title: "Tughra of Sultan Süleiman the Magnificent",
+    creator: "Ottoman court artists; names unrecorded",
+    date: "ca. 1555–60",
+    institution: "The Metropolitan Museum of Art",
+    sourceUrl: "https://www.metmuseum.org/art/collection/search/449533",
+    licence: "Public domain / CC0",
+    licenceUrl: "https://www.metmuseum.org/policies/image-resources",
+    image: "/culture/ottoman-tughra.jpg",
+    alt: "Gold and blue Ottoman calligraphic insignia with looping strokes and floral ornament",
+    caption:
+      "The sultan’s calligraphic insignia, associated with official documents. Shown as a material expression of Ottoman authority, not as a portrait or a complete legal document.",
+    topics: ["ottoman-law"],
+  },
 ];
 export const imageForTopic = (topic: string) =>
   culturalImages.find((image) => image.topics.includes(topic));

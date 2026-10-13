@@ -1,48 +1,107 @@
 [
   {
-    "id": "dhikr",
-    "title": "Dhikr",
-    "arabic": "ذكر",
-    "transliteration": "dhikr",
-    "root": "ذ-ك-ر",
-    "literal": "remembrance; mention",
-    "meaning": "Remembering Allah in speech, thought and attention. A word’s meaning depends on its passage; dhikr can also refer to a reminder or revelation.",
-    "topics": ["dhikr"],
-    "related": ["taqwa", "muhasabah"],
-    "aliases": ["zikr", "zikir", "remembering Allah", "remembrance of Allah"],
-    "sourceIds": ["lexicon-dhikr", "quran-13-28"],
-    "status": "Editorial introduction · specialist review pending",
-    "usageNote": "The verse is a contextual or root-family example, not necessarily the later technical term or a proof of every scholarly definition."
+    "id": "adl",
+    "title": "‘Adl",
+    "arabic": "عدل",
+    "transliteration": "ʿadl",
+    "root": "ع-د-ل",
+    "literal": "justice; fairness",
+    "meaning": "Justice or equitable conduct. Qur’anic appeals to justice challenge self-interest and hostility, rather than simply endorsing one’s own group.",
+    "category": "Ethics",
+    "topics": [
+      "palestine"
+    ],
+    "related": [
+      "amanah",
+      "taqwa"
+    ],
+    "aliases": [
+      "adl",
+      "justice"
+    ],
+    "sourceIds": [
+      "quran-4-135",
+      "quran-5-8"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
   },
   {
-    "id": "qadar",
-    "title": "Qadar",
-    "arabic": "قدر",
-    "transliteration": "qadar",
-    "root": "ق-د-ر",
-    "literal": "measure; determination",
-    "meaning": "Divine decree is discussed alongside divine knowledge and human responsibility. Theological schools do not explain their relationship in one uniform way.",
-    "topics": ["free-will-qadr"],
-    "related": ["fitrah", "taqwa"],
-    "aliases": ["qadr", "fate", "destiny", "predestination"],
-    "sourceIds": ["lexicon-qadar", "quran-54-49"],
-    "status": "Editorial introduction · specialist review pending",
-    "usageNote": "The verse is a contextual or root-family example, not necessarily the later technical term or a proof of every scholarly definition."
+    "id": "amanah",
+    "title": "Amanah",
+    "arabic": "أمانة",
+    "transliteration": "amānah",
+    "root": "أ-م-ن",
+    "literal": "trust; entrusted responsibility",
+    "meaning": "Something entrusted to a person and the responsibility of keeping that trust. Ethical application includes honesty and accountability.",
+    "category": "Ethics",
+    "topics": [
+      "ai-ethics"
+    ],
+    "related": [
+      "adl",
+      "sidq"
+    ],
+    "aliases": [],
+    "sourceIds": [
+      "sapience-ai",
+      "quran-4-135"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
   },
   {
-    "id": "taqwa",
-    "title": "Taqwa",
-    "arabic": "تقوى",
-    "transliteration": "taqwā",
-    "root": "و-ق-ي",
-    "literal": "guarding; protection",
-    "meaning": "Often rendered as God-consciousness or piety: attentiveness to Allah that shapes conduct. A single English word does not capture every Qur’anic use.",
-    "topics": ["disagreement"],
-    "related": ["dhikr", "muhasabah"],
-    "aliases": ["taqwah", "god consciousness"],
-    "sourceIds": ["lexicon-taqwa", "quran-2-197"],
-    "status": "Editorial introduction · specialist review pending",
-    "usageNote": "The verse is a contextual or root-family example, not necessarily the later technical term or a proof of every scholarly definition."
+    "id": "aqidah",
+    "title": "Aqidah",
+    "arabic": "عقيدة",
+    "transliteration": "ʿaqīdah",
+    "root": "ع-ق-د",
+    "literal": "firmly held belief",
+    "meaning": "Creed or matters of religious belief. Different theological traditions organise and explain some doctrines differently.",
+    "category": "Theology",
+    "topics": [
+      "divine-attributes"
+    ],
+    "related": [
+      "kalam",
+      "tawhid",
+      "qadar"
+    ],
+    "aliases": [
+      "aqeeda",
+      "aqeedah"
+    ],
+    "sourceIds": [
+      "sep-arabic-islamic-religion"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "ayah",
+    "title": "Ayah",
+    "arabic": "آية",
+    "transliteration": "āyah",
+    "root": "أ-ي-ي",
+    "literal": "sign; verse",
+    "meaning": "A sign, and in reference to Qur’anic structure a verse. Numbering locates a passage but does not supply its full context.",
+    "category": "Qur’an",
+    "topics": [
+      "tafsir"
+    ],
+    "related": [
+      "surah",
+      "quran"
+    ],
+    "aliases": [
+      "ayat"
+    ],
+    "sourceIds": [
+      "pluralism-quran",
+      "quran-4-82"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
   },
   {
     "id": "bidah",
@@ -52,72 +111,185 @@
     "root": "ب-د-ع",
     "literal": "innovation; bringing something into being",
     "meaning": "In religious discussion, innovation is a contested legal category. Scholars differ over definitions and classifications; the root alone cannot settle a ruling.",
-    "topics": ["madhhab"],
-    "related": ["sunnah", "ijtihad"],
-    "aliases": ["bidah", "bid a", "innovation"],
-    "sourceIds": ["lexicon-bidah", "quran-57-27"],
+    "topics": [
+      "bidah"
+    ],
+    "related": [
+      "sunnah",
+      "ijtihad"
+    ],
+    "aliases": [
+      "bidah",
+      "bid a",
+      "innovation"
+    ],
+    "sourceIds": [
+      "lexicon-bidah",
+      "quran-57-27"
+    ],
     "status": "Editorial introduction · specialist review pending",
-    "usageNote": "The verse is a contextual or root-family example, not necessarily the later technical term or a proof of every scholarly definition."
+    "usageNote": "The verse is a contextual or root-family example, not necessarily the later technical term or a proof of every scholarly definition.",
+    "category": "Law"
   },
   {
-    "id": "muhasabah",
-    "title": "Muhasabah",
-    "arabic": "محاسبة",
-    "transliteration": "muḥāsabah",
-    "root": "ح-س-ب",
-    "literal": "taking account; reckoning",
-    "meaning": "Self-examination of one’s actions and intentions. This is a contextual spiritual usage; the Qur’anic root has a wider range of meanings.",
-    "topics": ["al-ghazali", "dhikr"],
-    "related": ["taqwa", "dhikr"],
-    "aliases": ["muhasabah", "self examination", "self accounting"],
-    "sourceIds": ["lexicon-muhasabah", "quran-59-18"],
-    "status": "Editorial introduction · specialist review pending",
-    "usageNote": "The verse is a contextual or root-family example, not necessarily the later technical term or a proof of every scholarly definition."
+    "id": "daif",
+    "title": "Da’if",
+    "arabic": "ضعيف",
+    "transliteration": "ḍaʿīf",
+    "root": "ض-ع-ف",
+    "literal": "weak",
+    "meaning": "A report assessed as falling short of the criteria for acceptance. Weakness varies; weak does not automatically mean fabricated.",
+    "category": "Hadith",
+    "topics": [
+      "hadith-grading"
+    ],
+    "related": [
+      "sahih",
+      "hasan"
+    ],
+    "aliases": [
+      "daif",
+      "daeef",
+      "weak hadith"
+    ],
+    "sourceIds": [
+      "sg-grading"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
   },
   {
-    "id": "nur",
-    "title": "Nur",
-    "arabic": "نور",
-    "transliteration": "nūr",
-    "root": "ن-و-ر",
-    "literal": "light",
-    "meaning": "Light is used in physical and figurative contexts. Interpret the word in its passage rather than assuming every occurrence has the same theological meaning.",
-    "topics": ["tafsir"],
-    "related": ["taqwa", "dhikr"],
-    "aliases": ["noor", "light"],
-    "sourceIds": ["lexicon-nur", "quran-24-35"],
+    "id": "dhikr",
+    "title": "Dhikr",
+    "arabic": "ذكر",
+    "transliteration": "dhikr",
+    "root": "ذ-ك-ر",
+    "literal": "remembrance; mention",
+    "meaning": "Remembering Allah in speech, thought and attention. A word’s meaning depends on its passage; dhikr can also refer to a reminder or revelation.",
+    "topics": [
+      "dhikr"
+    ],
+    "related": [
+      "tasbih",
+      "dua",
+      "muraqabah"
+    ],
+    "aliases": [
+      "zikr",
+      "zikir",
+      "remembering Allah",
+      "remembrance of Allah"
+    ],
+    "sourceIds": [
+      "lexicon-dhikr",
+      "quran-13-28"
+    ],
     "status": "Editorial introduction · specialist review pending",
-    "usageNote": "The verse is a contextual or root-family example, not necessarily the later technical term or a proof of every scholarly definition."
+    "usageNote": "The verse is a contextual or root-family example, not necessarily the later technical term or a proof of every scholarly definition.",
+    "category": "Spirituality"
   },
   {
-    "id": "ijtihad",
-    "title": "Ijtihad",
-    "arabic": "اجتهاد",
-    "transliteration": "ijtihād",
-    "root": "ج-ه-د",
-    "literal": "exerting effort",
-    "meaning": "Qualified scholarly effort in legal reasoning. It is a technical usage, not a claim that anyone’s personal preference constitutes a legal ruling.",
-    "topics": ["madhhab", "maqasid"],
-    "related": ["ijma", "sunnah"],
-    "aliases": ["ijtihaad", "legal reasoning"],
-    "sourceIds": ["lexicon-ijtihad", "quran-29-69"],
-    "status": "Editorial introduction · specialist review pending",
-    "usageNote": "The verse is a contextual or root-family example, not necessarily the later technical term or a proof of every scholarly definition."
+    "id": "dua",
+    "title": "Dua",
+    "arabic": "دعاء",
+    "transliteration": "duʿāʾ",
+    "root": "د-ع-و",
+    "literal": "calling; asking",
+    "meaning": "Supplication: turning to God with a request or invocation. It is broader than the prescribed ritual form of salat.",
+    "category": "Spirituality",
+    "topics": [
+      "dhikr"
+    ],
+    "related": [
+      "salah",
+      "dhikr"
+    ],
+    "aliases": [
+      "du'a",
+      "supplication"
+    ],
+    "sourceIds": [
+      "quran-2-186",
+      "quran-13-28"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
   },
   {
-    "id": "ijma",
-    "title": "Ijma’",
-    "arabic": "إجماع",
-    "transliteration": "ijmāʿ",
-    "root": "ج-م-ع",
-    "literal": "gathering; agreement",
-    "meaning": "Consensus in Islamic legal theory. Questions about whose agreement counts, how it is established and what authority it has require the relevant school’s account.",
-    "topics": ["madhhab", "maqasid"],
-    "related": ["ijtihad", "sunnah"],
-    "aliases": ["ijmaa", "ijma", "consensus"],
-    "sourceIds": ["lexicon-ijma", "quran-10-71"],
-    "status": "Editorial introduction · specialist review pending",
-    "usageNote": "The verse is a contextual or root-family example, not necessarily the later technical term or a proof of every scholarly definition."
+    "id": "falsafa",
+    "title": "Falsafa",
+    "arabic": "فلسفة",
+    "transliteration": "falsafah",
+    "root": "Loanword from Greek; no native triliteral root",
+    "literal": "philosophy",
+    "meaning": "The philosophical tradition drawing on and transforming Greek learning in Arabic and related intellectual settings. It is not all Islamic reasoning.",
+    "category": "Philosophy",
+    "topics": [
+      "islamic-philosophy"
+    ],
+    "related": [
+      "kalam",
+      "hikmah"
+    ],
+    "aliases": [
+      "falsafah"
+    ],
+    "sourceIds": [
+      "sep-arabic-islamic-greek",
+      "sep-arabic-islamic-religion"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "fatwa",
+    "title": "Fatwa",
+    "arabic": "فتوى",
+    "transliteration": "fatwā",
+    "root": "ف-ت-ي",
+    "literal": "legal response",
+    "meaning": "A scholarly answer to a religious-legal question. Its application depends on the question, evidence, school and circumstances; it is not automatically a court judgment.",
+    "category": "Law",
+    "topics": [
+      "madhhab"
+    ],
+    "related": [
+      "fiqh",
+      "ijtihad"
+    ],
+    "aliases": [],
+    "sourceIds": [
+      "sg-approach"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "fiqh",
+    "title": "Fiqh",
+    "arabic": "فقه",
+    "transliteration": "fiqh",
+    "root": "ف-ق-ه",
+    "literal": "understanding",
+    "meaning": "Scholarly understanding of practical religious duties and rules. Fiqh is human interpretation and should be distinguished from the ideal of divine guidance.",
+    "category": "Law",
+    "topics": [
+      "madhhab"
+    ],
+    "related": [
+      "madhhab",
+      "ijtihad",
+      "sharia"
+    ],
+    "aliases": [
+      "jurisprudence"
+    ],
+    "sourceIds": [
+      "sg-madhhab",
+      "sg-approach"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
   },
   {
     "id": "fitrah",
@@ -127,12 +299,1049 @@
     "root": "ف-ط-ر",
     "literal": "originating; creating",
     "meaning": "An original disposition or created nature. Its religious interpretation requires context; it is not a simple biological or psychological measurement.",
-    "topics": ["prophethood", "epistemology"],
-    "related": ["qadar", "taqwa"],
-    "aliases": ["fitra", "innate disposition"],
-    "sourceIds": ["lexicon-fitrah", "quran-30-30"],
+    "topics": [
+      "prophethood",
+      "epistemology"
+    ],
+    "related": [
+      "qadar",
+      "taqwa"
+    ],
+    "aliases": [
+      "fitra",
+      "innate disposition"
+    ],
+    "sourceIds": [
+      "lexicon-fitrah",
+      "quran-30-30"
+    ],
     "status": "Editorial introduction · specialist review pending",
-    "usageNote": "The verse is a contextual or root-family example, not necessarily the later technical term or a proof of every scholarly definition."
+    "usageNote": "The verse is a contextual or root-family example, not necessarily the later technical term or a proof of every scholarly definition.",
+    "category": "Spirituality"
+  },
+  {
+    "id": "hadith",
+    "title": "Hadith",
+    "arabic": "حديث",
+    "transliteration": "ḥadīth",
+    "root": "ح-د-ث",
+    "literal": "report; speech",
+    "meaning": "A transmitted report about the Prophet’s words, actions or approvals. A report’s preservation, assessment and interpretation are distinct questions.",
+    "category": "Hadith",
+    "topics": [
+      "hadith-preservation"
+    ],
+    "related": [
+      "sunnah",
+      "isnad",
+      "matn"
+    ],
+    "aliases": [
+      "hadeeth"
+    ],
+    "sourceIds": [
+      "yaqeen-hadith",
+      "sg-grading"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "hadith-qudsi",
+    "title": "Hadith qudsi",
+    "arabic": "حديث قدسي",
+    "transliteration": "ḥadīth qudsī",
+    "root": "Compound: ح-د-ث / ق-د-س",
+    "literal": "sacred report",
+    "meaning": "A report in which a saying is attributed to God through the Prophet. It is distinguished from Qur’anic revelation and still needs hadith assessment.",
+    "category": "Hadith",
+    "topics": [
+      "hadith-grading"
+    ],
+    "related": [
+      "hadith",
+      "quran"
+    ],
+    "aliases": [],
+    "sourceIds": [
+      "sg-grading",
+      "yaqeen-hadith"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "hajj",
+    "title": "Hajj",
+    "arabic": "حج",
+    "transliteration": "ḥajj",
+    "root": "ح-ج-ج",
+    "literal": "pilgrimage",
+    "meaning": "The prescribed pilgrimage to Mecca, required for those who meet its conditions of ability. It has defined rites and a specific season.",
+    "category": "Practice",
+    "topics": [
+      "charity"
+    ],
+    "related": [
+      "ummah",
+      "salah"
+    ],
+    "aliases": [
+      "haj"
+    ],
+    "sourceIds": [
+      "quran-3-97",
+      "quran-22-27",
+      "pluralism-hajj"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "hasan",
+    "title": "Hasan",
+    "arabic": "حسن",
+    "transliteration": "ḥasan",
+    "root": "ح-س-ن",
+    "literal": "good; fine",
+    "meaning": "A hadith grading generally used for an acceptable report whose transmitters’ precision is below the highest sahih standard. Definitions have technical detail.",
+    "category": "Hadith",
+    "topics": [
+      "hadith-grading"
+    ],
+    "related": [
+      "sahih",
+      "daif"
+    ],
+    "aliases": [],
+    "sourceIds": [
+      "sg-grading"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "hikmah",
+    "title": "Hikmah",
+    "arabic": "حكمة",
+    "transliteration": "ḥikmah",
+    "root": "ح-ك-م",
+    "literal": "wisdom",
+    "meaning": "Wisdom, with meanings ranging from sound judgment to specialised philosophical or religious uses. The writer and discipline determine the sense.",
+    "category": "Philosophy",
+    "topics": [
+      "islamic-philosophy"
+    ],
+    "related": [
+      "falsafa",
+      "ilm"
+    ],
+    "aliases": [
+      "hikmat"
+    ],
+    "sourceIds": [
+      "sep-arabic-islamic-religion"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "ihsan",
+    "title": "Ihsan",
+    "arabic": "إحسان",
+    "transliteration": "iḥsān",
+    "root": "ح-س-ن",
+    "literal": "doing what is good; excellence",
+    "meaning": "Excellence or beautiful conduct, often used for the inward quality of worship and awareness of God. It connects religious practice with intention and character.",
+    "category": "Spirituality",
+    "topics": [
+      "sufism"
+    ],
+    "related": [
+      "iman",
+      "tasawwuf",
+      "taqwa"
+    ],
+    "aliases": [
+      "ehsan"
+    ],
+    "sourceIds": [
+      "pluralism-sufism",
+      "quran-16-97"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "ijma",
+    "title": "Ijma’",
+    "arabic": "إجماع",
+    "transliteration": "ijmāʿ",
+    "root": "ج-م-ع",
+    "literal": "gathering; agreement",
+    "meaning": "Consensus in Islamic legal theory. Questions about whose agreement counts, how it is established and what authority it has require the relevant school’s account.",
+    "topics": [
+      "madhhab",
+      "maqasid"
+    ],
+    "related": [
+      "ijtihad",
+      "sunnah"
+    ],
+    "aliases": [
+      "ijmaa",
+      "ijma",
+      "consensus"
+    ],
+    "sourceIds": [
+      "lexicon-ijma",
+      "quran-10-71"
+    ],
+    "status": "Editorial introduction · specialist review pending",
+    "usageNote": "The verse is a contextual or root-family example, not necessarily the later technical term or a proof of every scholarly definition.",
+    "category": "Spirituality"
+  },
+  {
+    "id": "ijtihad",
+    "title": "Ijtihad",
+    "arabic": "اجتهاد",
+    "transliteration": "ijtihād",
+    "root": "ج-ه-د",
+    "literal": "exerting effort",
+    "meaning": "Qualified scholarly effort in legal reasoning. It is a technical usage, not a claim that anyone’s personal preference constitutes a legal ruling.",
+    "topics": [
+      "madhhab",
+      "maqasid"
+    ],
+    "related": [
+      "ijma",
+      "sunnah"
+    ],
+    "aliases": [
+      "ijtihaad",
+      "legal reasoning"
+    ],
+    "sourceIds": [
+      "lexicon-ijtihad",
+      "quran-29-69"
+    ],
+    "status": "Editorial introduction · specialist review pending",
+    "usageNote": "The verse is a contextual or root-family example, not necessarily the later technical term or a proof of every scholarly definition.",
+    "category": "Spirituality"
+  },
+  {
+    "id": "ikhlas",
+    "title": "Ikhlas",
+    "arabic": "إخلاص",
+    "transliteration": "ikhlāṣ",
+    "root": "خ-ل-ص",
+    "literal": "sincerity; making pure",
+    "meaning": "Sincerity of intention toward God. It concerns the purpose of an act, which cannot be reliably measured by public visibility or a platform score.",
+    "category": "Spirituality",
+    "topics": [
+      "sufism"
+    ],
+    "related": [
+      "niyyah",
+      "ihsan"
+    ],
+    "aliases": [],
+    "sourceIds": [
+      "bukhari-1",
+      "pluralism-sufism"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "ikhtiyar",
+    "title": "Ikhtiyar",
+    "arabic": "اختيار",
+    "transliteration": "ikhtiyār",
+    "root": "خ-ي-ر",
+    "literal": "choice; selection",
+    "meaning": "Human choosing or voluntary agency. Its relation to divine power and knowledge is explained differently across theological traditions.",
+    "category": "Theology",
+    "topics": [
+      "free-will-qadr"
+    ],
+    "related": [
+      "qadar",
+      "kasb"
+    ],
+    "aliases": [],
+    "sourceIds": [
+      "sep-arabic-islamic-causation",
+      "yaqeen-qadr"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "ilm",
+    "title": "Ilm",
+    "arabic": "علم",
+    "transliteration": "ʿilm",
+    "root": "ع-ل-م",
+    "literal": "knowledge",
+    "meaning": "Knowledge or knowing. Discussions distinguish kinds of knowledge, evidence and certainty; information alone is not always understanding.",
+    "category": "Philosophy",
+    "topics": [
+      "epistemology"
+    ],
+    "related": [
+      "yaqin",
+      "hikmah"
+    ],
+    "aliases": [],
+    "sourceIds": [
+      "sep-arabic-islamic-mind",
+      "sep-arabic-islamic-language"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "imam",
+    "title": "Imam",
+    "arabic": "إمام",
+    "transliteration": "imām",
+    "root": "أ-م-م",
+    "literal": "leader; guide",
+    "meaning": "A leader: the meaning may be a prayer leader, a leading scholar, or a specific theological office in Shi‘i traditions. Context is essential.",
+    "category": "Theology",
+    "topics": [
+      "sunni-shia"
+    ],
+    "related": [
+      "ummah",
+      "salah"
+    ],
+    "aliases": [],
+    "sourceIds": [
+      "pluralism-sunni-shia",
+      "pluralism-prayer"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "iman",
+    "title": "Iman",
+    "arabic": "إيمان",
+    "transliteration": "īmān",
+    "root": "أ-م-ن",
+    "literal": "faith; belief",
+    "meaning": "Faith or belief, discussed in relation to affirmation, trust and action. Theological schools differ over its precise definition and relation to conduct.",
+    "category": "Theology",
+    "topics": [
+      "divine-attributes"
+    ],
+    "related": [
+      "islam",
+      "ihsan"
+    ],
+    "aliases": [
+      "eeman"
+    ],
+    "sourceIds": [
+      "quran-16-97",
+      "sep-arabic-islamic-religion"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "islam",
+    "title": "Islam",
+    "arabic": "إسلام",
+    "transliteration": "islām",
+    "root": "س-ل-م",
+    "literal": "submission; surrender",
+    "meaning": "Submission to God and the name of the religious tradition centred on the Qur’an and the Prophet Muhammad. The word’s setting affects its use.",
+    "category": "Theology",
+    "topics": [
+      "prophethood"
+    ],
+    "related": [
+      "iman",
+      "ihsan"
+    ],
+    "aliases": [],
+    "sourceIds": [
+      "pluralism-diversity",
+      "pluralism-quran"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "isnad",
+    "title": "Isnad",
+    "arabic": "إسناد",
+    "transliteration": "isnād",
+    "root": "س-ن-د",
+    "literal": "attribution; support",
+    "meaning": "The chain through which a report is said to have been transmitted. Studying it involves continuity and the assessment of transmitters.",
+    "category": "Hadith",
+    "topics": [
+      "hadith-preservation"
+    ],
+    "related": [
+      "hadith",
+      "matn"
+    ],
+    "aliases": [
+      "sanad"
+    ],
+    "sourceIds": [
+      "yaqeen-hadith",
+      "sg-grading"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "kalam",
+    "title": "Kalam",
+    "arabic": "كلام",
+    "transliteration": "kalām",
+    "root": "ك-ل-م",
+    "literal": "speech; discourse",
+    "meaning": "A discipline of reasoned theological argument addressing belief, divine attributes and related questions. It is not identical to every form of Islamic thought.",
+    "category": "Theology",
+    "topics": [
+      "ashari"
+    ],
+    "related": [
+      "aqidah",
+      "kasb"
+    ],
+    "aliases": [],
+    "sourceIds": [
+      "sep-arabic-islamic-religion",
+      "sep-arabic-islamic-causation"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "kasb",
+    "title": "Kasb",
+    "arabic": "كسب",
+    "transliteration": "kasb",
+    "root": "ك-س-ب",
+    "literal": "earning; acquisition",
+    "meaning": "Acquisition: a concept especially associated with Ash‘ari explanations of human acts, divine creation and responsibility. Formulations and criticisms differ.",
+    "category": "Theology",
+    "topics": [
+      "free-will-qadr"
+    ],
+    "related": [
+      "qadar",
+      "ikhtiyar"
+    ],
+    "aliases": [],
+    "sourceIds": [
+      "sep-arabic-islamic-causation",
+      "sg-causes"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "khul",
+    "title": "Khul‘",
+    "arabic": "خلع",
+    "transliteration": "khulʿ",
+    "root": "خ-ل-ع",
+    "literal": "removal; release",
+    "meaning": "A form of marital dissolution commonly involving compensation, discussed in relation to Qur’an 2:229. Conditions and procedures differ across schools and laws.",
+    "category": "Family",
+    "topics": [
+      "women-rights"
+    ],
+    "related": [
+      "nikah",
+      "fiqh"
+    ],
+    "aliases": [
+      "khula"
+    ],
+    "sourceIds": [
+      "quran-2-229"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "madhhab",
+    "title": "Madhhab",
+    "arabic": "مذهب",
+    "transliteration": "madhhab",
+    "root": "ذ-ه-ب",
+    "literal": "way followed",
+    "meaning": "A school of legal interpretation with developed methods and a body of scholarship. The four prominent Sunni schools are not the only Islamic legal traditions.",
+    "category": "Law",
+    "topics": [
+      "madhhab"
+    ],
+    "related": [
+      "fiqh",
+      "ijtihad",
+      "taqlid"
+    ],
+    "aliases": [
+      "madhab",
+      "madhahib"
+    ],
+    "sourceIds": [
+      "sg-madhhab",
+      "sg-approach"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "mahr",
+    "title": "Mahr",
+    "arabic": "مهر",
+    "transliteration": "mahr",
+    "root": "م-ه-ر",
+    "literal": "marital gift; dower",
+    "meaning": "The marital gift owed to the bride. It belongs to her and should not be described as purchasing a person.",
+    "category": "Family",
+    "topics": [
+      "women-rights"
+    ],
+    "related": [
+      "nikah",
+      "fiqh"
+    ],
+    "aliases": [
+      "mehr"
+    ],
+    "sourceIds": [
+      "quran-4-4"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "maqasid",
+    "title": "Maqasid",
+    "arabic": "مقاصد",
+    "transliteration": "maqāṣid",
+    "root": "ق-ص-د",
+    "literal": "purposes; aims",
+    "meaning": "The objectives discussed in Islamic legal thought, such as protecting important human goods. Invoking an objective does not by itself settle a ruling.",
+    "category": "Law",
+    "topics": [
+      "maqasid"
+    ],
+    "related": [
+      "fiqh",
+      "maslahah"
+    ],
+    "aliases": [
+      "maqasid al sharia"
+    ],
+    "sourceIds": [
+      "iiit-maqasid"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "maslahah",
+    "title": "Maslahah",
+    "arabic": "مصلحة",
+    "transliteration": "maṣlaḥah",
+    "root": "ص-ل-ح",
+    "literal": "benefit; welfare",
+    "meaning": "A consideration of benefit or public welfare in legal reasoning. Its use is constrained and debated within different approaches.",
+    "category": "Law",
+    "topics": [
+      "maqasid"
+    ],
+    "related": [
+      "maqasid",
+      "fiqh"
+    ],
+    "aliases": [],
+    "sourceIds": [
+      "iiit-maqasid"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "matn",
+    "title": "Matn",
+    "arabic": "متن",
+    "transliteration": "matn",
+    "root": "م-ت-ن",
+    "literal": "body of a text",
+    "meaning": "The wording or content of a report, distinguished from its transmission chain. Its interpretation needs context.",
+    "category": "Hadith",
+    "topics": [
+      "hadith-preservation"
+    ],
+    "related": [
+      "hadith",
+      "isnad"
+    ],
+    "aliases": [],
+    "sourceIds": [
+      "yaqeen-hadith",
+      "sg-grading"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "muhasabah",
+    "title": "Muhasabah",
+    "arabic": "محاسبة",
+    "transliteration": "muḥāsabah",
+    "root": "ح-س-ب",
+    "literal": "taking account; reckoning",
+    "meaning": "Self-examination of one’s actions and intentions. This is a contextual spiritual usage; the Qur’anic root has a wider range of meanings.",
+    "topics": [
+      "al-ghazali",
+      "dhikr"
+    ],
+    "related": [
+      "taqwa",
+      "dhikr"
+    ],
+    "aliases": [
+      "muhasabah",
+      "self examination",
+      "self accounting"
+    ],
+    "sourceIds": [
+      "lexicon-muhasabah",
+      "quran-59-18"
+    ],
+    "status": "Editorial introduction · specialist review pending",
+    "usageNote": "The verse is a contextual or root-family example, not necessarily the later technical term or a proof of every scholarly definition.",
+    "category": "Spirituality"
+  },
+  {
+    "id": "muraqabah",
+    "title": "Muraqabah",
+    "arabic": "مراقبة",
+    "transliteration": "murāqabah",
+    "root": "ر-ق-ب",
+    "literal": "watchfulness; attentive observation",
+    "meaning": "Watchfulness over one’s inward state and conduct in awareness of God. Spiritual traditions describe different disciplines of attention; it is not a claim that one can inspect another person’s inner life.",
+    "category": "Spirituality",
+    "topics": [
+      "sufism"
+    ],
+    "related": [
+      "dhikr",
+      "muhasabah",
+      "ihsan"
+    ],
+    "aliases": [
+      "muraqaba"
+    ],
+    "sourceIds": [
+      "pluralism-sufism",
+      "sep-al-ghazali"
+    ],
+    "status": "Editorial introduction · specialist review pending",
+    "usageNote": "The references give spiritual context; the root gloss does not establish a particular devotional method."
+  },
+  {
+    "id": "nikah",
+    "title": "Nikah",
+    "arabic": "نكاح",
+    "transliteration": "nikāḥ",
+    "root": "ن-ك-ح",
+    "literal": "marriage",
+    "meaning": "Marriage and its contract in legal discussion. Consent, conditions and procedures require attention to sources, school and jurisdiction.",
+    "category": "Family",
+    "topics": [
+      "women-rights"
+    ],
+    "related": [
+      "mahr",
+      "khul",
+      "fiqh"
+    ],
+    "aliases": [],
+    "sourceIds": [
+      "quran-4-19",
+      "bukhari-5136"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "niyyah",
+    "title": "Niyyah",
+    "arabic": "نية",
+    "transliteration": "niyyah",
+    "root": "ن-و-ي",
+    "literal": "intention",
+    "meaning": "The intention accompanying an action. Hadith about intentions explains its religious significance; a claimed good intention does not alone settle every action’s status.",
+    "category": "Spirituality",
+    "topics": [
+      "daily-prayer"
+    ],
+    "related": [
+      "ikhlas",
+      "ihsan"
+    ],
+    "aliases": [
+      "niyat"
+    ],
+    "sourceIds": [
+      "bukhari-1"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "nur",
+    "title": "Nur",
+    "arabic": "نور",
+    "transliteration": "nūr",
+    "root": "ن-و-ر",
+    "literal": "light",
+    "meaning": "Light is used in physical and figurative contexts. Interpret the word in its passage rather than assuming every occurrence has the same theological meaning.",
+    "topics": [
+      "tafsir"
+    ],
+    "related": [
+      "taqwa",
+      "dhikr"
+    ],
+    "aliases": [
+      "noor",
+      "light"
+    ],
+    "sourceIds": [
+      "lexicon-nur",
+      "quran-24-35"
+    ],
+    "status": "Editorial introduction · specialist review pending",
+    "usageNote": "The verse is a contextual or root-family example, not necessarily the later technical term or a proof of every scholarly definition.",
+    "category": "Spirituality"
+  },
+  {
+    "id": "qadar",
+    "title": "Qadar",
+    "arabic": "قدر",
+    "transliteration": "qadar",
+    "root": "ق-د-ر",
+    "literal": "measure; determination",
+    "meaning": "Divine decree is discussed alongside divine knowledge and human responsibility. Theological schools do not explain their relationship in one uniform way.",
+    "topics": [
+      "free-will-qadr"
+    ],
+    "related": [
+      "fitrah",
+      "taqwa"
+    ],
+    "aliases": [
+      "qadr",
+      "fate",
+      "destiny",
+      "predestination"
+    ],
+    "sourceIds": [
+      "lexicon-qadar",
+      "quran-54-49"
+    ],
+    "status": "Editorial introduction · specialist review pending",
+    "usageNote": "The verse is a contextual or root-family example, not necessarily the later technical term or a proof of every scholarly definition.",
+    "category": "Theology"
+  },
+  {
+    "id": "qiyas",
+    "title": "Qiyas",
+    "arabic": "قياس",
+    "transliteration": "qiyās",
+    "root": "ق-ي-س",
+    "literal": "measurement; comparison",
+    "meaning": "Analogical legal reasoning that connects a new case to an established one through a relevant shared cause. It is more precise than resemblance alone.",
+    "category": "Law",
+    "topics": [
+      "madhhab"
+    ],
+    "related": [
+      "ijtihad",
+      "fiqh"
+    ],
+    "aliases": [],
+    "sourceIds": [
+      "sg-approach"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "quran",
+    "title": "Qur’an",
+    "arabic": "قرآن",
+    "transliteration": "qurʾān",
+    "root": "ق-ر-أ",
+    "literal": "recitation",
+    "meaning": "The scripture Muslims understand as revelation to Muhammad. Translation conveys an interpretation of meaning and is distinguished from the Arabic text.",
+    "category": "Qur’an",
+    "topics": [
+      "tafsir"
+    ],
+    "related": [
+      "ayah",
+      "surah"
+    ],
+    "aliases": [
+      "Quran",
+      "Koran"
+    ],
+    "sourceIds": [
+      "pluralism-quran",
+      "yaqeen-quran"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "ramadan",
+    "title": "Ramadan",
+    "arabic": "رمضان",
+    "transliteration": "ramaḍān",
+    "root": "ر-م-ض",
+    "literal": "name of the fasting month",
+    "meaning": "The lunar month associated with the prescribed fast and Qur’anic revelation. Calendar dates shift relative to the solar year.",
+    "category": "Practice",
+    "topics": [
+      "daily-prayer"
+    ],
+    "related": [
+      "sawm",
+      "quran"
+    ],
+    "aliases": [
+      "ramazan"
+    ],
+    "sourceIds": [
+      "quran-2-185",
+      "pluralism-fasting"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "sabr",
+    "title": "Sabr",
+    "arabic": "صبر",
+    "transliteration": "ṣabr",
+    "root": "ص-ب-ر",
+    "literal": "patience; steadfastness",
+    "meaning": "Steadfastness and restraint in difficulty or duty. It should not be used to dismiss someone’s suffering or prevent appropriate help.",
+    "category": "Spirituality",
+    "topics": [
+      "taqwa"
+    ],
+    "related": [
+      "taqwa",
+      "tawakkul"
+    ],
+    "aliases": [],
+    "sourceIds": [
+      "quran-33-35"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "sadaqah",
+    "title": "Sadaqah",
+    "arabic": "صدقة",
+    "transliteration": "ṣadaqah",
+    "root": "ص-د-ق",
+    "literal": "charitable giving",
+    "meaning": "Charity, often used for voluntary giving; its scope varies by context. It should be distinguished from the technical obligations of zakat.",
+    "category": "Practice",
+    "topics": [
+      "charity"
+    ],
+    "related": [
+      "zakat",
+      "waqf"
+    ],
+    "aliases": [
+      "sadaqa"
+    ],
+    "sourceIds": [
+      "quran-2-261",
+      "quran-9-60"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "sahih",
+    "title": "Sahih",
+    "arabic": "صحيح",
+    "transliteration": "ṣaḥīḥ",
+    "root": "ص-ح-ح",
+    "literal": "sound; correct",
+    "meaning": "A technical grading indicating that a report meets specified standards of reliability. It does not remove every question about interpretation.",
+    "category": "Hadith",
+    "topics": [
+      "hadith-grading"
+    ],
+    "related": [
+      "hasan",
+      "daif",
+      "hadith"
+    ],
+    "aliases": [],
+    "sourceIds": [
+      "sg-grading"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "salah",
+    "title": "Salah",
+    "arabic": "صلاة",
+    "transliteration": "ṣalāh",
+    "root": "ص-ل-و",
+    "literal": "prayer",
+    "meaning": "The prescribed ritual prayer, distinguished from unrestricted supplication. Its times and form are discussed through Qur’an, prophetic practice and legal teaching.",
+    "category": "Practice",
+    "topics": [
+      "daily-prayer"
+    ],
+    "related": [
+      "dua",
+      "wudu",
+      "dhikr"
+    ],
+    "aliases": [
+      "salat",
+      "namaz"
+    ],
+    "sourceIds": [
+      "quran-4-103",
+      "quran-20-14",
+      "bukhari-46",
+      "pluralism-prayer"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "sawm",
+    "title": "Sawm",
+    "arabic": "صوم",
+    "transliteration": "ṣawm",
+    "root": "ص-و-م",
+    "literal": "abstention; fasting",
+    "meaning": "Fasting, especially the prescribed Ramadan fast with its defined period, conditions and exemptions. Its purpose cannot be reduced to hunger alone.",
+    "category": "Practice",
+    "topics": [
+      "daily-prayer"
+    ],
+    "related": [
+      "ramadan",
+      "taqwa"
+    ],
+    "aliases": [
+      "siyam",
+      "roza"
+    ],
+    "sourceIds": [
+      "quran-2-183",
+      "quran-2-185",
+      "pluralism-fasting"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "sharia",
+    "title": "Shari‘ah",
+    "arabic": "شريعة",
+    "transliteration": "sharīʿah",
+    "root": "ش-ر-ع",
+    "literal": "path; way",
+    "meaning": "Divine guidance understood as an encompassing religious way. The term is not identical to every historical statute or every jurist’s conclusion.",
+    "category": "Law",
+    "topics": [
+      "madhhab"
+    ],
+    "related": [
+      "fiqh",
+      "madhhab"
+    ],
+    "aliases": [
+      "shariah",
+      "shariat"
+    ],
+    "sourceIds": [
+      "sg-approach",
+      "iiit-maqasid"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "shirk",
+    "title": "Shirk",
+    "arabic": "شرك",
+    "transliteration": "shirk",
+    "root": "ش-ر-ك",
+    "literal": "association; partnership",
+    "meaning": "Associating partners with God. The term has serious theological significance; applying it to a person is not a casual label for disagreement.",
+    "category": "Theology",
+    "topics": [
+      "divine-attributes"
+    ],
+    "related": [
+      "tawhid",
+      "aqidah"
+    ],
+    "aliases": [],
+    "sourceIds": [
+      "quran-112-1",
+      "sep-arabic-islamic-religion"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "sidq",
+    "title": "Sidq",
+    "arabic": "صدق",
+    "transliteration": "ṣidq",
+    "root": "ص-د-ق",
+    "literal": "truthfulness",
+    "meaning": "Truthfulness in speech and conduct. Reporting responsibly requires distinguishing what is known from inference or rumour.",
+    "category": "Ethics",
+    "topics": [
+      "disagreement"
+    ],
+    "related": [
+      "amanah",
+      "taqwa"
+    ],
+    "aliases": [],
+    "sourceIds": [
+      "quran-49-6",
+      "quran-33-35"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
   },
   {
     "id": "sunnah",
@@ -142,12 +1351,354 @@
     "root": "س-ن-ن",
     "literal": "way; established practice",
     "meaning": "In Islamic scholarship, often the Prophet’s normative example. Hadith reports are sources for studying it, but the terms sunnah and hadith are not interchangeable in every discipline.",
-    "topics": ["hadith-preservation", "madhhab"],
-    "related": ["bidah", "ijma"],
-    "aliases": ["sunna", "prophetic practice"],
-    "sourceIds": ["lexicon-sunnah", "quran-33-62"],
+    "topics": [
+      "hadith-preservation",
+      "madhhab"
+    ],
+    "related": [
+      "bidah",
+      "ijma"
+    ],
+    "aliases": [
+      "sunna",
+      "prophetic practice"
+    ],
+    "sourceIds": [
+      "lexicon-sunnah",
+      "quran-33-62"
+    ],
     "status": "Editorial introduction · specialist review pending",
-    "usageNote": "The verse is a contextual or root-family example, not necessarily the later technical term or a proof of every scholarly definition."
+    "usageNote": "The verse is a contextual or root-family example, not necessarily the later technical term or a proof of every scholarly definition.",
+    "category": "Hadith"
+  },
+  {
+    "id": "surah",
+    "title": "Surah",
+    "arabic": "سورة",
+    "transliteration": "sūrah",
+    "root": "س-و-ر",
+    "literal": "chapter",
+    "meaning": "A chapter of the Qur’an. A chapter’s place in the written sequence is not simply its order of revelation.",
+    "category": "Qur’an",
+    "topics": [
+      "meccan-medinan"
+    ],
+    "related": [
+      "ayah",
+      "quran"
+    ],
+    "aliases": [
+      "sura"
+    ],
+    "sourceIds": [
+      "pluralism-quran",
+      "yaqeen-quran"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "taharah",
+    "title": "Taharah",
+    "arabic": "طهارة",
+    "transliteration": "ṭahārah",
+    "root": "ط-ه-ر",
+    "literal": "purity; cleanliness",
+    "meaning": "Purification in ritual and ethical contexts. Ritual purity is a legal category and should not be confused with a person’s moral worth.",
+    "category": "Practice",
+    "topics": [
+      "daily-prayer"
+    ],
+    "related": [
+      "wudu",
+      "salah"
+    ],
+    "aliases": [],
+    "sourceIds": [
+      "quran-5-6"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "talaq",
+    "title": "Talaq",
+    "arabic": "طلاق",
+    "transliteration": "ṭalāq",
+    "root": "ط-ل-ق",
+    "literal": "release; divorce",
+    "meaning": "Divorce within Islamic legal discussion. A word, intention, procedure and resulting status should not be conflated; personal cases need qualified advice.",
+    "category": "Family",
+    "topics": [
+      "women-rights"
+    ],
+    "related": [
+      "nikah",
+      "khul"
+    ],
+    "aliases": [
+      "talaaq"
+    ],
+    "sourceIds": [
+      "quran-2-229",
+      "quran-2-231"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "taqlid",
+    "title": "Taqlid",
+    "arabic": "تقليد",
+    "transliteration": "taqlīd",
+    "root": "ق-ل-د",
+    "literal": "following; placing a collar",
+    "meaning": "Following a qualified legal authority without independently deriving every judgment. Its scope and limits are debated.",
+    "category": "Law",
+    "topics": [
+      "madhhab"
+    ],
+    "related": [
+      "ijtihad",
+      "madhhab"
+    ],
+    "aliases": [],
+    "sourceIds": [
+      "sg-madhhab",
+      "sg-approach"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "taqwa",
+    "title": "Taqwa",
+    "arabic": "تقوى",
+    "transliteration": "taqwā",
+    "root": "و-ق-ي",
+    "literal": "guarding; protection",
+    "meaning": "Often rendered as God-consciousness or piety: attentiveness to Allah that shapes conduct. A single English word does not capture every Qur’anic use.",
+    "topics": [
+      "taqwa"
+    ],
+    "related": [
+      "dhikr",
+      "muhasabah"
+    ],
+    "aliases": [
+      "taqwah",
+      "god consciousness"
+    ],
+    "sourceIds": [
+      "lexicon-taqwa",
+      "quran-2-197"
+    ],
+    "status": "Editorial introduction · specialist review pending",
+    "usageNote": "The verse is a contextual or root-family example, not necessarily the later technical term or a proof of every scholarly definition.",
+    "category": "Spirituality"
+  },
+  {
+    "id": "tasawwuf",
+    "title": "Tasawwuf",
+    "arabic": "تصوف",
+    "transliteration": "taṣawwuf",
+    "root": "Etymology disputed",
+    "literal": "Sufism; spiritual formation",
+    "meaning": "Traditions of spiritual discipline and cultivation of the heart within Islam. Particular practices, teachers and metaphysical claims require separate examination.",
+    "category": "Spirituality",
+    "topics": [
+      "sufism"
+    ],
+    "related": [
+      "dhikr",
+      "ihsan"
+    ],
+    "aliases": [
+      "sufism"
+    ],
+    "sourceIds": [
+      "pluralism-sufism",
+      "sep-al-ghazali"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "tasbih",
+    "title": "Tasbih",
+    "arabic": "تسبيح",
+    "transliteration": "tasbīḥ",
+    "root": "س-ب-ح",
+    "literal": "glorification",
+    "meaning": "Declaring God’s transcendence, commonly through phrases such as subhan Allah. It is one form of dhikr, not the whole range of remembrance.",
+    "category": "Spirituality",
+    "topics": [
+      "dhikr"
+    ],
+    "related": [
+      "dhikr",
+      "dua"
+    ],
+    "aliases": [
+      "tasbeeh"
+    ],
+    "sourceIds": [
+      "quran-13-28",
+      "lexicon-dhikr"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "tawakkul",
+    "title": "Tawakkul",
+    "arabic": "توكل",
+    "transliteration": "tawakkul",
+    "root": "و-ك-ل",
+    "literal": "reliance; entrusting",
+    "meaning": "Reliance on God, discussed alongside responsible effort. It is not simply fatalism or an excuse to abandon deliberation.",
+    "category": "Spirituality",
+    "topics": [
+      "free-will-qadr"
+    ],
+    "related": [
+      "qadar",
+      "sabr"
+    ],
+    "aliases": [],
+    "sourceIds": [
+      "yaqeen-qadr",
+      "quran-13-11"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "tawhid",
+    "title": "Tawhid",
+    "arabic": "توحيد",
+    "transliteration": "tawḥīd",
+    "root": "و-ح-د",
+    "literal": "affirming oneness",
+    "meaning": "The affirmation of God’s oneness. Theological traditions discuss its implications for attributes, worship and dependence in different ways.",
+    "category": "Theology",
+    "topics": [
+      "divine-attributes"
+    ],
+    "related": [
+      "aqidah",
+      "shirk"
+    ],
+    "aliases": [
+      "tawheed"
+    ],
+    "sourceIds": [
+      "quran-112-1",
+      "quran-112-4",
+      "sep-arabic-islamic-religion"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "ummah",
+    "title": "Ummah",
+    "arabic": "أمة",
+    "transliteration": "ummah",
+    "root": "أ-م-م",
+    "literal": "community",
+    "meaning": "A community, commonly the Muslim community in religious discussion. Shared belonging does not mean uniformity of law, culture or political opinion.",
+    "category": "History",
+    "topics": [
+      "sunni-shia"
+    ],
+    "related": [
+      "imam",
+      "islam"
+    ],
+    "aliases": [
+      "umma"
+    ],
+    "sourceIds": [
+      "pluralism-diversity"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "waqf",
+    "title": "Waqf",
+    "arabic": "وقف",
+    "transliteration": "waqf",
+    "root": "و-ق-ف",
+    "literal": "stopping; holding",
+    "meaning": "An endowment in which property or its benefit is dedicated to a specified purpose under legal arrangements. Historical institutions and administration varied.",
+    "category": "History",
+    "topics": [
+      "waqf"
+    ],
+    "related": [
+      "sadaqah",
+      "zakat"
+    ],
+    "aliases": [
+      "awqaf"
+    ],
+    "sourceIds": [
+      "cambridge-waqf"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "wudu",
+    "title": "Wudu",
+    "arabic": "وضوء",
+    "transliteration": "wuḍūʾ",
+    "root": "و-ض-أ",
+    "literal": "ablution; cleanliness",
+    "meaning": "Ritual washing in preparation for prayer. Qur’an 5:6 describes washing and wiping; legal traditions explain details and conditions.",
+    "category": "Practice",
+    "topics": [
+      "daily-prayer"
+    ],
+    "related": [
+      "salah",
+      "taharah"
+    ],
+    "aliases": [
+      "wudhu",
+      "ablution"
+    ],
+    "sourceIds": [
+      "quran-5-6",
+      "pluralism-prayer"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
+  },
+  {
+    "id": "yaqin",
+    "title": "Yaqin",
+    "arabic": "يقين",
+    "transliteration": "yaqīn",
+    "root": "ي-ق-ن",
+    "literal": "certainty",
+    "meaning": "Certainty or assured knowledge. Philosophical and spiritual texts discuss it in distinct technical ways; confidence alone does not establish evidence.",
+    "category": "Philosophy",
+    "topics": [
+      "epistemology"
+    ],
+    "related": [
+      "ilm",
+      "iman"
+    ],
+    "aliases": [],
+    "sourceIds": [
+      "sep-arabic-islamic-mind"
+    ],
+    "status": "Editorial introduction · specialist lexical and subject review pending",
+    "usageNote": "References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture."
   },
   {
     "id": "zakat",
@@ -157,11 +1708,23 @@
     "root": "ز-ك-و",
     "literal": "purification; growth",
     "meaning": "An obligatory form of giving governed by rules about eligible wealth and recipients. It differs from voluntary charity; personal calculations need reliable guidance.",
-    "topics": ["charity", "islamic-finance"],
-    "related": ["taqwa"],
-    "aliases": ["zakah", "obligatory charity"],
-    "sourceIds": ["lexicon-zakat", "quran-9-60"],
+    "topics": [
+      "charity",
+      "islamic-finance"
+    ],
+    "related": [
+      "taqwa"
+    ],
+    "aliases": [
+      "zakah",
+      "obligatory charity"
+    ],
+    "sourceIds": [
+      "lexicon-zakat",
+      "quran-9-60"
+    ],
     "status": "Editorial introduction · specialist review pending",
-    "usageNote": "The verse is a contextual or root-family example, not necessarily the later technical term or a proof of every scholarly definition."
+    "usageNote": "The verse is a contextual or root-family example, not necessarily the later technical term or a proof of every scholarly definition.",
+    "category": "Spirituality"
   }
 ]

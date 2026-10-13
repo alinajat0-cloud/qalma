@@ -1,3 +1,5 @@
+import { readingEditions } from "@/lib/reading/catalog";
+import { TermText } from "@/components/glossary";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { sources, topics, briefs, authors } from "@/lib/content/corpus";
@@ -12,6 +14,7 @@ export default async function SourcePage({
   const { id } = await params;
   const s = sources.find((s) => s.id === id);
   if (!s) notFound();
+  const editions = readingEditions.filter((r) => r.sourceIds.includes(s.id));
   return (
     <div className="reading-column">
       <Link className="text-link" href="/search">
@@ -19,15 +22,56 @@ export default async function SourcePage({
       </Link>
       <div className="page-heading">
         <span className="eyebrow">SOURCE RECORD</span>
-        <h1>Read with the context intact.</h1>
+        <h1>{s.title}</h1>
       </div>
       <ResearchSource source={s} />
       <div className="post-footer">
         <CollectionPicker item={s.id} />
         <PrivateNote id={s.id} />
       </div>
-      <section className="context-panel">
-        <h2>Provenance & reuse</h2>
+      {editions.length > 0 && (
+        <section className="article-prose">
+          <h2>Understand this source in context</h2>
+          <p>
+            Original Qalma explanations, with direct links to the full readings.
+            These paragraphs explain how the source contributes; they are not
+            copied source text.
+          </p>
+          {editions.slice(0, 3).map((r) => (
+            <section key={r.id}>
+              <h3>
+                <Link href={`/briefs/${r.id}#full-reading`}>
+                  {briefs.find((b) => b.id === r.id)?.title} →
+                </Link>
+              </h3>
+              {r.sections
+                .filter((section) => section.sourceIds.includes(s.id))
+                .slice(0, 2)
+                .map((section) => (
+                  <div key={section.id}>
+                    <p>
+                      <TermText text={section.authorArgument} />
+                    </p>
+                    <p>
+                      <strong>In simple terms: </strong>
+                      <TermText text={section.explanation} />
+                    </p>
+                  </div>
+                ))}
+            </section>
+          ))}
+        </section>
+      )}
+      <a
+        className="button primary"
+        href={s.url}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Read the original at {s.institution} ↗
+      </a>
+      <details className="reading-disclosure">
+        <summary>Provenance, availability & reuse</summary>
         <dl className="provenance-grid">
           <dt>Attribution</dt>
           <dd>{s.author}</dd>
@@ -69,7 +113,7 @@ export default async function SourcePage({
         </dl>
         <p>{s.provenance.note}</p>
         <p>{reusePolicy(s).note}</p>
-      </section>
+      </details>
       <section className="home-section">
         <h2>Follow the author’s work</h2>
         {authors

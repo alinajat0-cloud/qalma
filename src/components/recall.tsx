@@ -1,4 +1,9 @@
 "use client";
+import { readingEdition, sectionPassage } from "@/lib/reading/catalog";
+import { inferUnderstanding } from "@/lib/tutor/client";
+import { composeTutorFeedback, tutorEvidence } from "@/lib/tutor/evaluate";
+import type { TutorResult } from "@/lib/tutor/types";
+import { getSources } from "@/lib/content/corpus";
 import { findTerm, termsIn } from "@/lib/learning/glossary";
 import { TermDetails } from "./glossary";
 import { useEffect, useRef, useState } from "react";
@@ -9,7 +14,6 @@ import {
   createRecall,
   createTermRecall,
   parseRecall,
-  recallFeedback,
   scheduleRecall,
   type RecallQuestion,
   type Rating,
@@ -107,7 +111,9 @@ export function RecallSession({
   const [index, setIndex] = useState(0),
     [answer, setAnswer] = useState(""),
     [checked, setChecked] = useState(false),
-    [unknown, setUnknown] = useState(false),
+    [feedback, setFeedback] = useState<TutorResult | null>(null),
+    [checking, setChecking] = useState(false),
+    [progress, setProgress] = useState(""),
     [error, setError] = useState("");
   const q = questions[index];
   if (!q)
@@ -120,7 +126,44 @@ export function RecallSession({
         </button>
       </section>
     );
-  const feedback = checked ? recallFeedback(q, answer, unknown) : null;
+  async function check(unknown = false) {
+    setError("");
+    setChecking(true);
+    setProgress(
+      "Preparing the on-device tutor. First use downloads an approximately 87 MB model; your answer stays on this device.",
+    );
+    const evidence = tutorEvidence(q);
+    let scores = null;
+    if (!unknown) {
+      try {
+        scores = await inferUnderstanding(
+          answer,
+          evidence.ideas.map((i) => i.statement),
+          (done, total, loading) =>
+            setProgress(
+              loading
+                ? `Downloading the on-device tutor: ${done}% · Your answer stays private.`
+                : `Considering idea ${done} of ${total}…`,
+            ),
+        );
+      } catch (cause) {
+        setError(
+          cause instanceof Error
+            ? cause.message
+            : "Semantic tutor unavailable.",
+        );
+      }
+    }
+    const result = composeTutorFeedback(evidence, answer, scores);
+    if (unknown)
+      result.summary =
+        "That’s okay. Start with the explanation below, then close it and try putting the central idea into your own words. No assessment was made.";
+    setFeedback(result);
+    setChecked(true);
+    setChecking(false);
+    setProgress("");
+    track("recall_answered");
+  }
   function rate(rating: Rating) {
     const current = stored.find((s) => s.id === q.id) ?? q;
     const updated = scheduleRecall(current, rating);
@@ -133,7 +176,7 @@ export function RecallSession({
     setIndex(index + 1);
     setAnswer("");
     setChecked(false);
-    setUnknown(false);
+    setFeedback(null);
     setError("");
   }
   return (
@@ -150,11 +193,11 @@ export function RecallSession({
       {!checked ? (
         <>
           <label>
-            Your answer from memory
+            Your answer from memory · up to 1,200 characters
             <textarea
               rows={4}
               value={answer}
-              maxLength={4000}
+              maxLength={1200}
               onChange={(e) => setAnswer(e.target.value)}
             />
           </label>
@@ -166,21 +209,15 @@ export function RecallSession({
           <div className="button-row">
             <button
               className="button primary"
-              disabled={!answer.trim()}
-              onClick={() => {
-                track("recall_answered");
-                setChecked(true);
-              }}
+              disabled={!answer.trim() || checking}
+              onClick={() => void check()}
             >
               Check answer
             </button>
             <button
               className="quiet-button"
-              onClick={() => {
-                track("recall_answered");
-                setUnknown(true);
-                setChecked(true);
-              }}
+              disabled={checking}
+              onClick={() => void check(true)}
             >
               I don’t know
             </button>
@@ -189,16 +226,62 @@ export function RecallSession({
       ) : (
         feedback && (
           <div className="recall-feedback">
-            <h4>What you got right</h4>
-            <p>{feedback.right}</p>
-            <h4>What to check for missing ideas</h4>
-            <p>{feedback.missed}</p>
-            <h4>What could be more precise</h4>
-            <p>{feedback.precise}</p>
-            <h4>Grounded reference answer</h4>
-            <blockquote>{feedback.model}</blockquote>
+            <span className="eyebrow">
+              {feedback.mode === "semantic"
+                ? "Semantic reading tutor"
+                : "Source-based self-review"}
+            </span>
+            <p>{feedback.summary}</p>
+            {feedback.mode === "semantic" && !feedback.copied && (
+              <p className="source-status">
+                {feedback.assessed} of {feedback.total} reading ideas recognised
+                · {feedback.revisit.length + feedback.corrections.length} to
+                revisit
+              </p>
+            )}
+            {feedback.understood.length > 0 && (
+              <>
+                <h4>What you understood</h4>
+                {feedback.understood.map((text) => (
+                  <p key={text}>{text}</p>
+                ))}
+              </>
+            )}
+            {feedback.corrections.length > 0 && (
+              <>
+                <h4>A distinction to check</h4>
+                {feedback.corrections.map((text) => (
+                  <p key={text}>{text}</p>
+                ))}
+              </>
+            )}
+            {feedback.revisit.length > 0 && (
+              <>
+                <h4>Build on your answer</h4>
+                {feedback.revisit.map((text) => (
+                  <p key={text}>{text}</p>
+                ))}
+              </>
+            )}
+            <h4>A stronger, source-grounded explanation</h4>
+            <blockquote>{feedback.strongerAnswer}</blockquote>
+            <h4>Why this matters</h4>
+            <p>{feedback.why}</p>
+            <details>
+              <summary>Scope and qualifications</summary>
+              <p>{feedback.qualification}</p>
+            </details>
+            <button
+              className="button secondary"
+              onClick={() => {
+                setChecked(false);
+                setFeedback(null);
+              }}
+            >
+              Try again in your own words
+            </button>
             <div className="citation-links">
-              {feedback.sources.map((s) => (
+              {getSources(q.sourceIds).map((s) => (
                 <Link key={s.id} href={`/sources/${s.id}`}>
                   {s.author} · {s.title} ↗
                 </Link>
@@ -212,12 +295,20 @@ export function RecallSession({
               {(["Review again", "Almost", "Got it", "Easy"] as Rating[]).map(
                 (r) => (
                   <button key={r} onClick={() => rate(r)}>
-                    {r} ·{" "}
+                    {
+                      {
+                        "Review again": "Review tomorrow",
+                        Almost: "Review in 3 days",
+                        "Got it": "I’ve got it",
+                        Easy: "This feels easy",
+                      }[r]
+                    }{" "}
+                    ·{" "}
                     {
                       scheduleRecall(stored.find((s) => s.id === q.id) ?? q, r)
                         .interval
                     }
-                    d
+                    days
                   </button>
                 ),
               )}
@@ -226,11 +317,11 @@ export function RecallSession({
         )
       )}
       <p className="demo-note">
-        Local passage-based questions and word-overlap feedback; no AI evaluator
-        is connected. Use your judgement when reviewing. The spacing schedule is
-        adjustable practice, not a claim of an optimal interval.
+        Language inference compares your meaning with the reading’s ideas on
+        this device. It can make mistakes; it does not judge religious truth.
+        Review the cited explanation and choose your own practice interval.
       </p>
-      <p role="status">{error}</p>
+      <p role="status">{progress || error}</p>
     </section>
   );
 }
@@ -246,13 +337,15 @@ export function ReadingRecall({
     setDemoValue(`reading:${brief.id}`, "opened");
   }, [brief.id]);
   const stored = parseRecall(useDemoValue(KEY));
+  const edition = readingEdition(brief.id);
   const complete = useDemoValue(`lesson:${brief.topic}`);
   const [highlight, setHighlight] = useState(""),
     [note, setNote] = useState(""),
     [showNote, setShowNote] = useState(false),
-    [explain, setExplain] = useState(false),
+    [explain, setExplain] = useState<false | "terms" | "passage">(false),
     [status, setStatus] = useState(""),
-    [session, setSession] = useState<RecallQuestion[] | null>(null);
+    [session, setSession] = useState<RecallQuestion[] | null>(null),
+    [added, setAdded] = useState<RecallQuestion[] | null>(null);
   function select() {
     const selection = window.getSelection();
     const text = selection?.toString().trim() ?? "";
@@ -261,12 +354,21 @@ export function ReadingRecall({
       root.current?.contains(selection.anchorNode) &&
       text.length >= 2 &&
       text.length <= 4000 &&
-      ([brief.overview, brief.why, ...brief.sections.map((s) => s.text)].some(
-        (p) => p.includes(text),
-      ) ||
+      ([
+        brief.overview,
+        brief.why,
+        ...brief.sections.map((s) => s.text),
+        ...(edition?.sections.flatMap((s) => [
+          s.authorArgument,
+          s.explanation,
+          s.why,
+          sectionPassage(s),
+        ]) ?? []),
+      ].some((p) => p.includes(text)) ||
         !!findTerm(text))
     ) {
       setHighlight(text);
+      setAdded(null);
       setExplain(false);
       setStatus("");
     }
@@ -284,8 +386,7 @@ export function ReadingRecall({
     }
     if (saveQuestions(stored, questions)) {
       setStatus(`${questions.length} questions saved to Recall.`);
-      setSession(questions);
-      setHighlight("");
+      setAdded(questions);
     } else setStatus("Browser storage unavailable.");
   }
   return (
@@ -326,19 +427,51 @@ export function ReadingRecall({
             >
               Remember this
             </button>
-            <button className="quiet-button" onClick={() => setExplain(true)}>
+            <button
+              className="quiet-button"
+              onClick={() => setExplain("terms")}
+            >
               Explain term
             </button>
-            <button className="quiet-button" onClick={() => setExplain(true)}>
-              Translate / clarify
+            <button
+              className="quiet-button"
+              onClick={() => setExplain("passage")}
+            >
+              Explain passage
             </button>
             <button className="quiet-button" onClick={() => setHighlight("")}>
               Dismiss
             </button>
           </div>
+          {added && (
+            <div className="button-row">
+              <p>Added to Recall.</p>
+              <button
+                className="button primary"
+                onClick={() => {
+                  setSession(added);
+                  setAdded(null);
+                  setHighlight("");
+                }}
+              >
+                Ask me now
+              </button>
+              <button
+                className="button secondary"
+                onClick={() => {
+                  setAdded(null);
+                  setHighlight("");
+                  setStatus("Saved for your next review in Library → Recall.");
+                }}
+              >
+                Review later
+              </button>
+            </div>
+          )}
           {explain && (
             <div className="highlight-explanation">
-              {(findTerm(highlight)
+              {explain === "terms" &&
+              (findTerm(highlight)
                 ? [findTerm(highlight)!]
                 : termsIn(highlight)
               ).length ? (
@@ -351,11 +484,18 @@ export function ReadingRecall({
               ) : (
                 <>
                   <h3>In simpler context</h3>
-                  <p>{brief.overview}</p>
+                  <p>
+                    {edition?.sections.find((s) =>
+                      sectionPassage(s).includes(highlight),
+                    )?.explanation ??
+                      brief.sections.find((s) => s.text.includes(highlight))
+                        ?.text ??
+                      brief.overview}
+                  </p>
                   <p className="demo-note">
-                    This is the article’s existing overview, not a new
-                    translation. No approved translation is available for the
-                    selected text; check the linked original source.
+                    This explanation comes from the selected reading’s context.
+                    It is not a new translation; open the cited original for its
+                    complete wording.
                   </p>
                 </>
               )}
@@ -388,7 +528,7 @@ export function ReadingRecall({
           )}
         </aside>
       )}
-      <section className="home-section">
+      <section className="home-section" id="recall">
         <span className="eyebrow">MAKE IT YOURS</span>
         <h2>Test your understanding</h2>
         <p>
@@ -397,12 +537,19 @@ export function ReadingRecall({
         </p>
         <details className="reading-disclosure">
           <summary>Choose a passage for Recall</summary>
-          {brief.sections.map((s) => (
+          {(edition
+            ? edition.sections.map((s) => ({
+                label: s.title,
+                text: sectionPassage(s),
+              }))
+            : brief.sections
+          ).map((s) => (
             <button
               className="rail-collection quiet-button"
               key={s.label}
               onClick={() => {
                 setHighlight(s.text);
+                setAdded(null);
                 setStatus("Passage selected. Use Remember this above.");
               }}
             >

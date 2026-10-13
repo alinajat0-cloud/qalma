@@ -85,3 +85,7 @@ The current build adds on-device semantic Ask search, live scholarly metadata di
 ### Iteration six — learning-first preview
 
 Home now leads with a clear learning promise, one daily item and subject guides. New routes cover ten subjects, eleven glossary terms, onboarding, My Qalma, two humanitarian context briefs and an admin Give workspace. Library separates highlights, glossary and recall. See [iteration-six delivery and limitations](docs/sixth-iteration.md). No new credentials or production database changes are required.
+
+## Iteration 7
+
+See [the reading, Ask and semantic tutoring report](docs/seventh-iteration.md) for shipped capabilities, actual content counts, dependencies and beta limitations. Run locally with `npm ci`, `npm run dev`, then open `http://localhost:3000`. Validate with `npm run check` and `npm run build`.

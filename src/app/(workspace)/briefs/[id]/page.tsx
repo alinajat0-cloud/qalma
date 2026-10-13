@@ -1,3 +1,5 @@
+import { FullReading } from "@/components/full-reading";
+import { readingEdition, readingWordCount } from "@/lib/reading/catalog";
 import { TermText } from "@/components/glossary";
 import { ReadingRecall } from "@/components/recall";
 import { CulturalImage } from "@/components/cultural-image";
@@ -18,6 +20,7 @@ export default async function BriefPage({
   if (!b) notFound();
   const topic = topics.find((t) => t.slug === b.topic)!;
   const sources = getSources(b.sourceIds);
+  const edition = readingEdition(id);
   const related = readingPaths.find((p) => p.topics.includes(topic.slug));
   return (
     <article className="reading-column brief-reading">
@@ -30,14 +33,26 @@ export default async function BriefPage({
             {b.type.toUpperCase()} · {topic.category}
           </span>
           <h1>{b.title}</h1>
-          <span className="eyebrow">60-SECOND OVERVIEW</span>
-          <p>
-            <TermText text={b.overview} />
+          <p className="muted">
+            Qalma editorial · {edition?.published ?? b.revision[0]?.date}{" "}
+            {edition
+              ? `· ${Math.ceil(readingWordCount(edition.id) / 200)} min read`
+              : ""}
           </p>
-          <span className="source-status">
-            Original Qalma reading map · {sources.length} linked sources ·
-            Specialist review pending
-          </span>
+          <details className="reading-disclosure">
+            <summary>
+              Quick overview · Understand this in about 60 seconds
+            </summary>
+            <p>
+              <TermText text={b.overview} />
+            </p>
+          </details>
+          <a
+            className="button primary"
+            href={edition ? "#full-reading" : "#perspectives"}
+          >
+            Read the full explanation ↓
+          </a>
         </header>
         <div className="post-footer">
           <DemoToggle id={`brief-${b.id}`} />
@@ -45,37 +60,43 @@ export default async function BriefPage({
           <DemoToggle kind="Follow" id={`topic-${topic.slug}`} />
         </div>
         <nav className="brief-contents" aria-label="On this page">
-          <a href="#perspectives">Perspectives</a>
+          <a href={edition ? "#full-reading" : "#perspectives"}>Reading</a>
           <a href="#sources">Sources</a>
           <a href="#recall">Recall</a>
         </nav>
         <CulturalImage topic={b.topic} />
-        <section className="article-prose">
-          <h2>Key ideas</h2>
-          <p>
-            <TermText text={b.why} />
-          </p>
-        </section>
-        <section className="perspective-list" id="perspectives">
-          <h2>Go deeper</h2>
-          {b.sections.map((s, i) => (
-            <details className="reading-disclosure" key={s.label}>
-              <summary>
-                {String(i + 1).padStart(2, "0")} · {s.label}
-              </summary>
+        {edition ? (
+          <FullReading reading={edition} />
+        ) : (
+          <>
+            <section className="article-prose">
+              <h2>Key ideas</h2>
               <p>
-                <TermText text={s.text} />
+                <TermText text={b.why} />
               </p>
-              <div className="citation-links">
-                {getSources(s.sourceIds).map((c) => (
-                  <a key={c.id} href={`/sources/${c.id}`}>
-                    {c.author} · {c.institution} ↓
-                  </a>
-                ))}
-              </div>
-            </details>
-          ))}
-        </section>
+            </section>
+            <section className="perspective-list" id="perspectives">
+              <h2>Go deeper</h2>
+              {b.sections.map((s, i) => (
+                <details className="reading-disclosure" key={s.label}>
+                  <summary>
+                    {String(i + 1).padStart(2, "0")} · {s.label}
+                  </summary>
+                  <p>
+                    <TermText text={s.text} />
+                  </p>
+                  <div className="citation-links">
+                    {getSources(s.sourceIds).map((c) => (
+                      <a key={c.id} href={`/sources/${c.id}`}>
+                        {c.author} · {c.institution} ↓
+                      </a>
+                    ))}
+                  </div>
+                </details>
+              ))}
+            </section>
+          </>
+        )}
         <details id="sources" className="reading-disclosure">
           <summary>Sources & further reading · {sources.length}</summary>
           <p className="muted">

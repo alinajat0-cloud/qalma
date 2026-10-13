@@ -1,5 +1,19 @@
 export const subjects = [
   {
+    slug: "women-family",
+    title: "Women & Family",
+    description: "Study rights, inheritance, consent and women’s scholarship.",
+    topics: ["women-rights", "inheritance", "women-in-islam"],
+    terms: ["mahr", "nikah", "khul"],
+  },
+  {
+    slug: "practice",
+    title: "Prayer & Practice",
+    description: "Understand worship, its sources and its place in daily life.",
+    topics: ["daily-prayer", "dhikr", "charity"],
+    terms: ["salah", "wudu", "zakat"],
+  },
+  {
     slug: "quran",
     title: "Qur’an",
     description: "Read with attention to language, context and interpretation.",
@@ -10,7 +24,7 @@ export const subjects = [
     slug: "hadith",
     title: "Hadith",
     description: "Understand transmission, collections and grading.",
-    topics: ["hadith-preservation", "hadith-grading"],
+    topics: ["hadith-preservation", "hadith-sunnah", "hadith-grading"],
     terms: ["sunnah"],
   },
   {
@@ -31,7 +45,7 @@ export const subjects = [
     slug: "law",
     title: "Law & Madhhabs",
     description: "Explore legal reasoning, schools and the purposes of law.",
-    topics: ["madhhab", "maqasid", "ottoman-law"],
+    topics: ["madhhab", "bidah", "maqasid", "ottoman-law"],
     terms: ["ijtihad", "ijma", "bidah"],
   },
   {
@@ -67,7 +81,7 @@ export const subjects = [
     slug: "spirituality",
     title: "Spirituality",
     description: "Learn about remembrance, intention and self-examination.",
-    topics: ["dhikr", "al-ghazali", "disagreement"],
+    topics: ["sufism", "taqwa", "dhikr", "al-ghazali", "disagreement"],
     terms: ["dhikr", "muhasabah", "taqwa"],
   },
   {

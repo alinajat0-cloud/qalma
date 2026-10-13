@@ -5,6 +5,7 @@ import Link from "next/link";
 import { createPortal } from "react-dom";
 import {
   splitTermText,
+  normalizeTerm,
   glossary,
   type GlossaryTerm,
 } from "@/lib/learning/glossary";
@@ -20,7 +21,9 @@ export function TermDetails({ term }: { term: GlossaryTerm }) {
   const added = useDemoValue(`glossary:${term.id}`);
   return (
     <section className="term-details">
-      <span className="eyebrow">GLOSSARY · {term.transliteration}</span>
+      <span className="eyebrow">
+        {term.category} · {term.transliteration}
+      </span>
       <h2>
         {term.title}{" "}
         <span lang="ar" dir="rtl">
@@ -182,11 +185,23 @@ export function TermText({ text }: { text: string }) {
 }
 export function GlossaryBrowser() {
   const [query, setQuery] = useState("");
-  const results = glossary.filter((t) =>
-    [t.title, t.arabic, t.meaning, ...t.aliases]
-      .join(" ")
-      .toLowerCase()
-      .includes(query.toLowerCase()),
+  const [letter, setLetter] = useState("All"),
+    [category, setCategory] = useState("All");
+  const letters = [
+    ...new Set(
+      glossary.map((t) => t.title.replace(/^[^a-zA-Z]+/, "")[0].toUpperCase()),
+    ),
+  ].sort();
+  const results = glossary.filter(
+    (t) =>
+      (letter === "All" ||
+        t.title.replace(/^[^a-zA-Z]+/, "")[0].toUpperCase() === letter) &&
+      (category === "All" || t.category === category) &&
+      normalizeTerm(
+        [t.title, t.arabic, t.transliteration, t.meaning, ...t.aliases].join(
+          " ",
+        ),
+      ).includes(normalizeTerm(query)),
   );
   return (
     <>
@@ -198,6 +213,36 @@ export function GlossaryBrowser() {
           placeholder="Search a word, Arabic term or meaning…"
         />
       </label>
+      <div className="button-row">
+        <label>
+          Subject{" "}
+          <select
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+          >
+            {["All", ...new Set(glossary.map((t) => t.category))].map((c) => (
+              <option key={c}>{c}</option>
+            ))}
+          </select>
+        </label>
+        <p>
+          {results.length} of {glossary.length} terms
+        </p>
+      </div>
+      <nav
+        className="filter-row glossary-alphabet"
+        aria-label="Browse glossary by letter"
+      >
+        {["All", ...letters].map((l) => (
+          <button
+            key={l}
+            aria-pressed={letter === l}
+            onClick={() => setLetter(l)}
+          >
+            {l}
+          </button>
+        ))}
+      </nav>
       <div className="subject-grid">
         {results.map((t) => (
           <Link href={`/glossary/${t.id}`} className="subject-card" key={t.id}>

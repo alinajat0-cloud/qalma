@@ -1,3 +1,4 @@
+import { readingEdition, sectionPassage } from "../reading/catalog";
 import { glossary, type GlossaryTerm } from "../learning/glossary";
 import { z } from "zod";
 import { briefs, getSources } from "../content/corpus";
@@ -27,7 +28,7 @@ const hash = (text: string) =>
     (n, c) => Math.imul(n ^ c.charCodeAt(0), 16777619),
     2166136261,
   ) >>> 0;
-export function createRecall(
+function createLegacyRecall(
   brief: Brief,
   highlight?: string,
   now = new Date(),
@@ -111,6 +112,82 @@ export function createRecall(
   );
   return questions;
 }
+export function createRecall(
+  brief: Brief,
+  highlight?: string,
+  now = new Date(),
+): RecallQuestion[] {
+  const edition = readingEdition(brief.id);
+  if (!edition) return createLegacyRecall(brief, highlight, now);
+  const selected = highlight?.trim();
+  const matched = edition.sections.filter((s) =>
+    [sectionPassage(s), s.authorArgument, s.explanation, s.why].some((p) =>
+      p.includes(selected ?? ""),
+    ),
+  );
+  if (selected && (selected.length < 25 || !matched.length))
+    return createLegacyRecall(brief, highlight, now);
+  const make = (
+    kind: RecallQuestion["kind"],
+    prompt: string,
+    passage: string,
+    sourceIds: string[],
+  ): RecallQuestion => ({
+    id: `${brief.id}-edition-${hash(kind + prompt + passage)}`,
+    briefId: brief.id,
+    topic: brief.topic,
+    kind,
+    prompt,
+    passage,
+    sourceIds: [...new Set(sourceIds)],
+    due: now.toISOString(),
+    reviews: 0,
+    interval: 0,
+  });
+  if (selected)
+    return [
+      make(
+        "Explanation",
+        `Explain the selected passage from “${matched[0].title}” in your own words. What does it help you understand?`,
+        selected,
+        matched[0].sourceIds,
+      ),
+    ];
+  const questions = edition.sections
+    .slice(0, 4)
+    .map((s, i) =>
+      make(
+        (["Explanation", "Recall", "Explanation", "Application"] as const)[i],
+        s.question,
+        sectionPassage(s),
+        s.sourceIds,
+      ),
+    );
+  questions.push(
+    make(
+      "Comparison",
+      `How do the first two sections of “${brief.title}” connect? Explain the relationship rather than listing two labels.`,
+      edition.sections.slice(0, 2).map(sectionPassage).join("\n\n"),
+      edition.sections.slice(0, 2).flatMap((s) => s.sourceIds),
+    ),
+  );
+  const context = `This is an original Qalma reading edition, drawing on ${getSources(
+    edition.sourceIds,
+  )
+    .filter((s) => s.source_type !== "PUBLIC_DISCUSSION")
+    .slice(0, 4)
+    .map((s) => `${s.author} (${s.institution})`)
+    .join("; ")}. ${edition.disagreements}`;
+  questions.push(
+    make(
+      "Source awareness",
+      `Which perspectives inform “${brief.title}”, and what limits should you preserve?`,
+      context,
+      edition.sourceIds,
+    ),
+  );
+  return questions;
+}
 export function createTermRecall(
   term: GlossaryTerm,
   now = new Date(),
@@ -154,14 +231,14 @@ export function groundedQuestion(q: RecallQuestion): boolean {
   )
     return false;
   return (
-    createRecall(b).some(
+    [...createRecall(b), ...createLegacyRecall(b)].some(
       (item) =>
         item.id === q.id &&
         item.prompt === q.prompt &&
         item.passage === q.passage &&
         item.sourceIds.join() === q.sourceIds.join(),
     ) ||
-    createRecall(b, q.passage).some(
+    [...createRecall(b, q.passage), ...createLegacyRecall(b, q.passage)].some(
       (item) =>
         item.id === q.id &&
         item.prompt === q.prompt &&
@@ -180,36 +257,6 @@ export function parseRecall(value: string): RecallQuestion[] {
     return [];
   }
 }
-const tokens = (value: string) =>
-  [...new Set(value.toLowerCase().match(/[a-z]{5,}/g) ?? [])].filter(
-    (t) =>
-      ![
-        "their",
-        "there",
-        "which",
-        "about",
-        "these",
-        "those",
-        "would",
-        "should",
-        "source",
-        "sources",
-        "reading",
-        "rather",
-        "matters",
-        "accounts",
-        "discusses",
-        "connects",
-        "linked",
-        "presents",
-        "alongside",
-        "every",
-        "needs",
-        "named",
-        "using",
-        "together",
-      ].includes(t),
-  );
 export function recallFeedback(
   q: RecallQuestion,
   response: string,
@@ -219,36 +266,11 @@ export function recallFeedback(
     throw new Error("The exercise no longer matches the reading.");
   if (!response.trim() && !unknown)
     throw new Error("Make an attempt or choose I don’t know first.");
-  const authorWords = tokens(
-    getSources(q.sourceIds)
-      .map((source) => source.author)
-      .join(" "),
-  );
-  const terms = tokens(q.passage).filter((term) => !authorWords.includes(term)),
-    used = tokens(response);
-  const matched = terms.filter((t) => used.includes(t));
-  const missed = (q.passage.match(/[^.!?]+[.!?]?/g) ?? [q.passage])
-    .filter((sentence) => {
-      const concepts = tokens(sentence).filter(
-        (term) => !authorWords.includes(term),
-      );
-      return (
-        concepts.length &&
-        concepts.filter((term) => used.includes(term)).length /
-          concepts.length <
-          0.35
-      );
-    })
-    .slice(0, 2);
   return {
-    right: matched.length
-      ? `You referred to these ideas from the passage: ${matched.slice(0, 6).join(", ")}. Matching words does not establish that the explanation is correct.`
-      : "No shared key terms were detected. A valid paraphrase may use different language; compare it with the passage below.",
-    missed: missed.length
-      ? `Revisit this part of the source passage: “${missed.join(" ").trim()}” Your answer may already express it differently; compare the meaning.`
-      : "The passage’s key terms are present. Check the relationships between them, not just the vocabulary.",
+    right: "Self-review: no automated assessment has been made.",
+    missed: "Compare your explanation with the source passage below.",
     precise:
-      "Check who holds each view, preserve qualifications and distinguish a source’s claim from your own inference. This local reading aid does not grade theological truth.",
+      "Preserve the source’s qualifications and distinguish interpretation from evidence.",
     model: q.passage,
     sources: getSources(q.sourceIds),
   };

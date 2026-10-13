@@ -1,3 +1,4 @@
+import { readingWordCount } from "@/lib/reading/catalog";
 import { CulturalImage } from "./cultural-image";
 import Link from "next/link";
 import { topics } from "@/lib/content/corpus";
@@ -35,11 +36,16 @@ export function EditorialCard({
         <h2>
           <Link href={`/briefs/${brief.id}`}>{brief.title}</Link>
         </h2>
-        <p className="card-description">{brief.overview}</p>
+        <p className="card-description">
+          {brief.overview.split(/(?<=[.!?])\s+/)[0]}
+        </p>
         {featured && <CulturalImage topic={brief.topic} compact />}
         <div className="source-status">
-          {brief.sections.length} perspectives · {brief.sourceIds.length}{" "}
-          sources
+          Qalma editorial ·{" "}
+          {readingWordCount(brief.id)
+            ? `${Math.ceil(readingWordCount(brief.id) / 200)} min read`
+            : "Reading introduction"}{" "}
+          · {brief.sourceIds.length} sources
         </div>
         <div className="post-footer">
           <Link className="text-link" href={`/briefs/${brief.id}`}>

@@ -1,0 +1,232 @@
+{
+  "ask": {
+    "agent": "ask",
+    "mode": "local-evidence",
+    "provider": "mock",
+    "question": "What is the difference between Hajj and Umrah?",
+    "claims": [
+      {
+        "text": "Hajj and Umrah are distinct pilgrimages associated with Mecca. Hajj has a prescribed season and a larger sequence of rites; Umrah is the lesser pilgrimage. Qur’an 2:196 names both and discusses completing them and combining them. Qur’an 3:97 grounds the duty of pilgrimage for those able to undertake it. Do not infer that every legal detail or the legal status of Umrah is agreed across schools from these references alone.",
+        "evidenceIds": [
+          "note:pilgrimage"
+        ]
+      },
+      {
+        "text": "The prescribed pilgrimage to Mecca, required for those who meet its conditions of ability. It has defined rites and a specific season. References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture.",
+        "evidenceIds": [
+          "term:hajj"
+        ]
+      }
+    ],
+    "disagreements": [],
+    "uncertainties": [
+      "Original Qalma editorial material; specialist review pending. No unrestricted generation in local mode."
+    ],
+    "citations": [
+      {
+        "id": "quran-3-97",
+        "title": "Qur’an 3:97",
+        "url": "https://quran.com/3/97",
+        "type": "PRIMARY",
+        "perspective": "Primary reference; interpretation is distinct",
+        "verification": "metadata_checked"
+      },
+      {
+        "id": "pluralism-hajj",
+        "title": "Pilgrimage and Eid al-Adha",
+        "url": "https://pluralism.org/pilgrimage-and-eid-al-adha",
+        "type": "ACADEMIC",
+        "perspective": "Source perspective; editorial interpretation requires review",
+        "verification": "metadata_checked"
+      },
+      {
+        "id": "agent-quran-2-196",
+        "title": "Qur’an 2:196",
+        "url": "https://quran.com/al-baqarah/196",
+        "type": "PRIMARY",
+        "perspective": "Primary reference; ritual details require interpretation",
+        "verification": "metadata_checked"
+      },
+      {
+        "id": "quran-22-27",
+        "title": "Qur’an 22:27",
+        "url": "https://quran.com/22/27",
+        "type": "PRIMARY",
+        "perspective": "Primary reference; interpretation is distinct",
+        "verification": "metadata_checked"
+      }
+    ],
+    "perspectives": {
+      "labels": [
+        "Primary reference; interpretation is distinct",
+        "Source perspective; editorial interpretation requires review",
+        "Primary reference; ritual details require interpretation"
+      ],
+      "coverage": [],
+      "note": "These are the perspectives represented in the retrieved material, not a claim of consensus or exhaustive coverage. Untagged sources are not assigned a tradition by inference."
+    },
+    "deeperReadings": [],
+    "retrieval": {
+      "mode": "lexical-alias",
+      "concepts": [
+        "hajj",
+        "umrah"
+      ]
+    },
+    "warnings": [
+      "No embedding backend configured; keyword and alias retrieval is active."
+    ],
+    "trace": [],
+    "educationalNote": "Educational explanation; not a personalised fatwa. Citation identity checks do not certify every generated claim."
+  },
+  "research": {
+    "agent": "research",
+    "mode": "local-evidence",
+    "provider": "mock",
+    "question": "How did ideas travel through Al-Andalus?",
+    "overview": [
+      {
+        "text": "The reference on Arabic and Islamic philosophy’s influence in Latin Europe describes transmission through translation and scholarly reception. Ideas were interpreted in new settings rather than transported as unchanged objects.\n\nA translator chooses words; a teacher chooses which problem to discuss; a later reader may object to the argument. These acts help explain why the same work can have different effects across languages. Intellectual exchange is therefore a chain of active decisions, not merely a book crossing a border.\n\nThis makes the story more interesting than a simple claim that one civilisation handed knowledge to another. The people receiving a text also reshape the questions it answers.\n\nWhen asking what happened there, specify whether you want political history, daily life, architecture or the transmission of knowledge. Those questions need different evidence. Qalma’s current reading concentrates on intellectual exchange and its limits. It distinguishes the movement of ideas from romantic claims that every period or place had the same social conditions. A fuller historical survey remains an editorial expansion.",
+        "evidenceIds": [
+          "reading:al-andalus:part-2"
+        ]
+      },
+      {
+        "text": "The Ibn Rushd entry locates a philosophical project in an Andalusian life and career.",
+        "evidenceIds": [
+          "brief:al-andalus:0"
+        ]
+      }
+    ],
+    "historicalFacts": [],
+    "importantScholars": [],
+    "chronology": [],
+    "disagreements": [],
+    "furtherResearch": [
+      "Check original works and editions against the linked source records.",
+      "Compare missing traditions and verify dates before publication."
+    ],
+    "primarySources": [],
+    "academicScholarship": [
+      {
+        "id": "sep-arabic-islamic-influence",
+        "title": "Influence of Arabic and Islamic Philosophy on the Latin West",
+        "url": "https://plato.stanford.edu/entries/arabic-islamic-influence/",
+        "type": "ACADEMIC",
+        "perspective": "Academic historical analysis",
+        "verification": "metadata_checked"
+      },
+      {
+        "id": "sep-ibn-rushd",
+        "title": "Ibn Rushd [Averroes]",
+        "url": "https://plato.stanford.edu/entries/ibn-rushd/",
+        "type": "ACADEMIC",
+        "perspective": "Academic historical analysis",
+        "verification": "metadata_checked"
+      }
+    ],
+    "booksAndPapers": [
+      {
+        "id": "sep-arabic-islamic-influence",
+        "title": "Influence of Arabic and Islamic Philosophy on the Latin West",
+        "url": "https://plato.stanford.edu/entries/arabic-islamic-influence/",
+        "type": "ACADEMIC",
+        "perspective": "Academic historical analysis",
+        "verification": "metadata_checked"
+      },
+      {
+        "id": "sep-ibn-rushd",
+        "title": "Ibn Rushd [Averroes]",
+        "url": "https://plato.stanford.edu/entries/ibn-rushd/",
+        "type": "ACADEMIC",
+        "perspective": "Academic historical analysis",
+        "verification": "metadata_checked"
+      }
+    ],
+    "glossary": [],
+    "citations": [
+      {
+        "id": "sep-arabic-islamic-influence",
+        "title": "Influence of Arabic and Islamic Philosophy on the Latin West",
+        "url": "https://plato.stanford.edu/entries/arabic-islamic-influence/",
+        "type": "ACADEMIC",
+        "perspective": "Academic historical analysis",
+        "verification": "metadata_checked"
+      },
+      {
+        "id": "sep-ibn-rushd",
+        "title": "Ibn Rushd [Averroes]",
+        "url": "https://plato.stanford.edu/entries/ibn-rushd/",
+        "type": "ACADEMIC",
+        "perspective": "Academic historical analysis",
+        "verification": "metadata_checked"
+      }
+    ],
+    "warnings": [
+      "No embedding backend configured; keyword and alias retrieval is active.",
+      "Research draft, not an approved article. Empty sections indicate missing evidence; local mode does not invent a chronology."
+    ],
+    "trace": []
+  },
+  "ingestion": {
+    "mode": "live-metadata-discovery",
+    "providers": [
+      "OpenAlex",
+      "Crossref",
+      "DOAJ"
+    ],
+    "candidateCount": 22,
+    "published": 0,
+    "example": {
+      "id": "8bd0fad5d25d91772194f3f13cc636d6bbad5c260214c9fe7f562b0e8dc8b25d",
+      "state": "pending_review",
+      "source": {
+        "id": "https://openalex.org/W3181722417",
+        "title": "The Mystics of al-Andalus",
+        "author": "Yousef Casewit",
+        "source_type": "ACADEMIC",
+        "genre": "Scholarly metadata candidate; publication type unverified",
+        "publication": "Cambridge University Press eBooks",
+        "year": 2017,
+        "language": null,
+        "school": [],
+        "tradition": [],
+        "discipline": [],
+        "topics": [
+          "Islamic Thought and Society Studies",
+          "Medieval and Classical Philosophy",
+          "Historical Studies of Medieval Iberia"
+        ],
+        "authority_level": 3,
+        "licence": "unknown",
+        "licence_url": null,
+        "open_access": false,
+        "full_text_available": false,
+        "doi": "10.1017/9781316882252",
+        "isbn": null,
+        "url": "https://doi.org/10.1017/9781316882252",
+        "verification_status": "unverified",
+        "last_verified_at": null,
+        "provenance": "Metadata discovered through OpenAlex; discovery does not establish peer review, authority or attribution.",
+        "perspective": "Academic candidate; school and tradition require review"
+      },
+      "review": {
+        "agent": "source-review",
+        "decision": "human_review_required",
+        "flags": [
+          "Unverified attribution / metadata",
+          "Missing verification date",
+          "Unclear or restrictive reuse permission; metadata/link only",
+          "School/tradition attribution is unknown; do not infer it"
+        ],
+        "duplicateId": null,
+        "rights": {
+          "metadata": true,
+          "fullText": false,
+          "note": "Open access is not permission to republish; require an item-level licence and human review."
+        },
+        "canAutoPublish": false
+      }
+    }
+  }
+}

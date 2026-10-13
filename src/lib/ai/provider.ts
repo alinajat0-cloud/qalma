@@ -5,3 +5,6 @@ import type { AIProvider } from "./types";
 export function getAIProvider(): AIProvider {
   return new MockAIProvider();
 }
+
+// New agent interface is isolated from the legacy research placeholder contract.
+export { getAgentProvider, getEmbedder } from "./agent-provider";

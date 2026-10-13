@@ -17,3 +17,5 @@ coverage/
 *.pfx
 # Locally generated review captures
 docs/*-preview.jpg
+# Agent ingestion review candidates and local evaluation output
+.qalma/

@@ -89,3 +89,7 @@ Home now leads with a clear learning promise, one daily item and subject guides.
 ## Iteration 7
 
 See [the reading, Ask and semantic tutoring report](docs/seventh-iteration.md) for shipped capabilities, actual content counts, dependencies and beta limitations. Run locally with `npm ci`, `npm run dev`, then open `http://localhost:3000`. Validate with `npm run check` and `npm run build`.
+
+## Agent foundation
+
+The new provider-agnostic agent layer is separate from the current public flows and disabled by default. See [architecture, evaluation results and local commands](docs/agent-foundation.md) and [captured examples](docs/agent-examples.json). Run `npm run agents:demo -- ask 'What is Umrah?'` for credential-free evidence retrieval. OpenAI and Anthropic require explicit server-side keys/model IDs; no credentials are needed for the public preview.

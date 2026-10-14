@@ -68,6 +68,9 @@ export async function tutorAgent(
     agent: "tutor" as const,
     backend,
     ...feedback,
+    strongerAnswer: data.expectedConcepts
+      .map((concept) => concept.statement)
+      .join(" "),
     missed: feedback.revisit,
     misconceptions: feedback.corrections,
     nuance: data.sourceContext,

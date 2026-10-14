@@ -4521,13 +4521,191 @@ progress::-moz-progress-bar {
 }
 
 /* Reading hierarchy and comfortable controls, within the locked Qalma palette. */
-.full-reading { scroll-margin-top: 6rem; }
-.reading-section { margin-block: 3.5rem; }
-.reading-section h3 { margin-top: 1.7rem; font-size: 1rem; }
-.full-reading p { line-height: 1.85; }
-.full-reading li { margin-block: 1rem; line-height: 1.75; }
-.brief-reading .post-footer, .brief-contents, .citation-links { gap: .9rem; flex-wrap: wrap; }
-.brief-reading .button, .recall-panel .filter-row button { min-height: 44px; }
-.glossary-alphabet { flex-wrap: wrap; gap: .5rem; margin-block: 1.5rem; }
-.glossary-alphabet button { min-width: 42px; min-height: 44px; }
-.glossary-alphabet button[aria-pressed="true"] { background: #0F4D3C; color: #F7F3E9; border-color: #C9A96B; }
+.full-reading {
+  scroll-margin-top: 6rem;
+}
+.reading-section {
+  margin-block: 3.5rem;
+}
+.reading-section h3 {
+  margin-top: 1.7rem;
+  font-size: 1rem;
+}
+.full-reading p {
+  line-height: 1.85;
+}
+.full-reading li {
+  margin-block: 1rem;
+  line-height: 1.75;
+}
+.brief-reading .post-footer,
+.brief-contents,
+.citation-links {
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+.brief-reading .button,
+.recall-panel .filter-row button {
+  min-height: 44px;
+}
+.glossary-alphabet {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 1.5rem;
+}
+.glossary-alphabet button {
+  min-width: 42px;
+  min-height: 44px;
+}
+.glossary-alphabet button[aria-pressed="true"] {
+  background: #0f4d3c;
+  color: #f7f3e9;
+  border-color: #c9a96b;
+}
+
+/* Task-based learning and focused source cards. */
+.learn-workflow {
+  display: grid;
+  gap: 2.5rem;
+  max-width: 900px;
+}
+.learn-next,
+.learn-reading,
+.learn-today {
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.learn-next {
+  background: color-mix(in srgb, #0f4d3c 35%, transparent);
+}
+.learn-heading h1,
+.learn-workflow h2 {
+  font-family: var(--font-sans), sans-serif;
+}
+.learn-workflow h2 {
+  font-size: 1.65rem;
+  margin: 0.75rem 0;
+}
+.learn-workflow .button {
+  min-height: 48px;
+  padding: 0.8rem 1.4rem;
+}
+.learn-progress dl {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+.learn-progress dl div {
+  padding: 1rem;
+  border-top: 1px solid var(--border);
+}
+.learn-progress dd {
+  font-size: 2rem;
+  margin: 0;
+}
+.learn-progress dt {
+  color: var(--muted);
+}
+.learning-chip {
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+}
+.agent-source-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 0.8rem;
+}
+.agent-source-card {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: grid;
+  gap: 0.5rem;
+}
+.agent-source-card small,
+.agent-source-card span,
+.privacy-note {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.recall-panel textarea {
+  min-height: 160px;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+.recall-feedback h4 {
+  font-family: var(--font-sans), sans-serif;
+}
+.reading-takeaway-label {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.9rem;
+  color: #c9a96b;
+}
+.full-reading .reading-section {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.source-review-card {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.review-json {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+  max-height: 28rem;
+  overflow: auto;
+}
+.tag-editor {
+  margin-block: 1rem;
+}
+.tag-editor fieldset {
+  border: 1px solid var(--border);
+  padding: 1rem;
+}
+.tag-editor label {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin: 0.5rem;
+}
+.tag-editor input[type="checkbox"] {
+  width: auto;
+}
+.cultural-image > a {
+  display: block;
+}
+.cultural-image > a img,
+.daily-feature .cultural-image > a img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  border-radius: 10px;
+}
+.daily-object-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+.daily-object-details dt {
+  color: var(--gold);
+  font-weight: 600;
+}
+.daily-object-details dd {
+  margin: 0.4rem 0 0;
+}
+.reading-section:nth-of-type(2) {
+  padding: 1.5rem;
+  background: var(--panel);
+  border-radius: 12px;
+}
+@media (max-width: 620px) {
+  .daily-object-details {
+    grid-template-columns: 1fr;
+  }
+}

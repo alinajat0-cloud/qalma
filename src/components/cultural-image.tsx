@@ -11,18 +11,27 @@ export function CulturalImage({
   if (!artwork) return null;
   return (
     <figure className={`cultural-image ${compact ? "compact" : ""}`}>
-      <Image
-        src={artwork.image}
-        alt={artwork.alt}
-        width={700}
-        height={460}
-        sizes="(max-width: 620px) 90vw, 600px"
-      />
+      <a
+        href={artwork.image}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Expand ${artwork.title}`}
+      >
+        <Image
+          src={artwork.image}
+          alt={artwork.alt}
+          width={700}
+          height={460}
+          sizes="(max-width: 620px) 90vw, 600px"
+        />
+      </a>
       <figcaption>
         <a href={artwork.sourceUrl} target="_blank" rel="noopener noreferrer">
           {artwork.title} ↗
         </a>
-        <span>{artwork.date} · The Met · Public domain</span>
+        <span>
+          {artwork.date} · {artwork.institution} · Public domain
+        </span>
         {!compact && (
           <details>
             <summary>About this object</summary>

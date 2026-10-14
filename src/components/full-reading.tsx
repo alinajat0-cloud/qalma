@@ -15,19 +15,18 @@ export function FullReading({ reading }: { reading: ReadingEdition }) {
       <p>
         <TermText text={reading.introduction} />
       </p>
-      {reading.sections.map((s, i) => (
+      {reading.sections.map((s) => (
         <section key={s.id} id={`reading-${s.id}`} className="reading-section">
-          <span className="eyebrow">{String(i + 1).padStart(2, "0")}</span>
           <h2>{s.title}</h2>
-          <h3>What the sources argue</h3>
+
           <p>
             <TermText text={s.authorArgument} />
           </p>
-          <h3>In simple terms</h3>
+
           <p>
             <TermText text={s.explanation} />
           </p>
-          <h3>Why it matters</h3>
+          <h3 className="reading-takeaway-label">What to take from this</h3>
           <p>
             <TermText text={s.why} />
           </p>

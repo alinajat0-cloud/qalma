@@ -1,7 +1,11 @@
 "use client";
+import { tutorReading } from "@/lib/agents/tutor-reading";
+
 import { readingEdition, sectionPassage } from "@/lib/reading/catalog";
 import { inferUnderstanding } from "@/lib/tutor/client";
-import { composeTutorFeedback, tutorEvidence } from "@/lib/tutor/evaluate";
+import { tutorEvidence } from "@/lib/tutor/evaluate";
+import { tutorAgent } from "@/lib/agents/tutor-agent";
+import { MockAgentProvider } from "@/lib/ai/agent-mock";
 import type { TutorResult } from "@/lib/tutor/types";
 import { getSources } from "@/lib/content/corpus";
 import { findTerm, termsIn } from "@/lib/learning/glossary";
@@ -12,7 +16,6 @@ import { briefs, topics } from "@/lib/content/corpus";
 import type { Brief } from "@/lib/content/types";
 import {
   createRecall,
-  createTermRecall,
   parseRecall,
   scheduleRecall,
   type RecallQuestion,
@@ -119,42 +122,59 @@ export function RecallSession({
   if (!q)
     return (
       <section className="recall-panel">
-        <h3>Review complete.</h3>
-        <p>Your next review dates are in Library → Recall.</p>
+        <h3>You’re done for now.</h3>
+        <p>Your next review dates are saved in Learn.</p>
         <button className="button secondary" onClick={onClose}>
-          Done
+          Continue
         </button>
       </section>
     );
   async function check(unknown = false) {
     setError("");
     setChecking(true);
-    setProgress(
-      "Preparing the on-device tutor. First use downloads an approximately 87 MB model; your answer stays on this device.",
-    );
+    setProgress("Thinking about your answer…");
     const evidence = tutorEvidence(q);
-    let scores = null;
-    if (!unknown) {
-      try {
-        scores = await inferUnderstanding(
-          answer,
-          evidence.ideas.map((i) => i.statement),
-          (done, total, loading) =>
-            setProgress(
-              loading
-                ? `Downloading the on-device tutor: ${done}% · Your answer stays private.`
-                : `Considering idea ${done} of ${total}…`,
-            ),
+    const payload = {
+      passage: evidence.context,
+      question: q.prompt,
+      answer,
+      sourceContext: evidence.qualification,
+      expectedConcepts: evidence.ideas,
+    };
+    let result: TutorResult;
+    try {
+      const capability = await fetch("/api/tutor", { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : { live: false }))
+        .catch(() => ({ live: false }));
+      if (capability.live && !unknown) {
+        const response = await fetch("/api/tutor", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question: q, answer }),
+        });
+        if (!response.ok) throw new Error("Checking is unavailable right now.");
+        result = await response.json();
+      } else
+        result = await tutorAgent(
+          payload,
+          new MockAgentProvider(),
+          unknown
+            ? undefined
+            : (text, claims) =>
+                inferUnderstanding(text, claims, (done, total, loading) =>
+                  setProgress(
+                    loading
+                      ? `Getting ready: ${done}%`
+                      : "Reading your explanation…",
+                  ),
+                ),
         );
-      } catch (cause) {
-        setError(
-          cause instanceof Error
-            ? cause.message
-            : "Semantic tutor unavailable.",
-        );
-      }
+    } catch {
+      result = await tutorAgent(payload, new MockAgentProvider());
+      setError(
+        "We couldn’t check this answer just now. Compare it with the explanation below.",
+      );
     }
-    const result = composeTutorFeedback(evidence, answer, scores);
     if (unknown)
       result.summary =
         "That’s okay. Start with the explanation below, then close it and try putting the central idea into your own words. No assessment was made.";
@@ -183,7 +203,7 @@ export function RecallSession({
     <section ref={panel} className="recall-panel" aria-label="Recall exercise">
       <div className="dialog-top">
         <span className="eyebrow">
-          {q.kind} · {index + 1} / {questions.length}
+          {index + 1} of {questions.length}
         </span>
         <button className="quiet-button" onClick={onClose}>
           Close review
@@ -226,22 +246,10 @@ export function RecallSession({
       ) : (
         feedback && (
           <div className="recall-feedback">
-            <span className="eyebrow">
-              {feedback.mode === "semantic"
-                ? "Semantic reading tutor"
-                : "Source-based self-review"}
-            </span>
             <p>{feedback.summary}</p>
-            {feedback.mode === "semantic" && !feedback.copied && (
-              <p className="source-status">
-                {feedback.assessed} of {feedback.total} reading ideas recognised
-                · {feedback.revisit.length + feedback.corrections.length} to
-                revisit
-              </p>
-            )}
             {feedback.understood.length > 0 && (
               <>
-                <h4>What you understood</h4>
+                <h4>You understood</h4>
                 {feedback.understood.map((text) => (
                   <p key={text}>{text}</p>
                 ))}
@@ -249,7 +257,7 @@ export function RecallSession({
             )}
             {feedback.corrections.length > 0 && (
               <>
-                <h4>A distinction to check</h4>
+                <h4>This part needs correcting</h4>
                 {feedback.corrections.map((text) => (
                   <p key={text}>{text}</p>
                 ))}
@@ -257,13 +265,13 @@ export function RecallSession({
             )}
             {feedback.revisit.length > 0 && (
               <>
-                <h4>Build on your answer</h4>
+                <h4>One thing to add</h4>
                 {feedback.revisit.map((text) => (
                   <p key={text}>{text}</p>
                 ))}
               </>
             )}
-            <h4>A stronger, source-grounded explanation</h4>
+            <h4>A stronger answer</h4>
             <blockquote>{feedback.strongerAnswer}</blockquote>
             <h4>Why this matters</h4>
             <p>{feedback.why}</p>
@@ -278,7 +286,7 @@ export function RecallSession({
                 setFeedback(null);
               }}
             >
-              Try again in your own words
+              Try again
             </button>
             <div className="citation-links">
               {getSources(q.sourceIds).map((s) => (
@@ -294,21 +302,21 @@ export function RecallSession({
             <div className="filter-row">
               {(["Review again", "Almost", "Got it", "Easy"] as Rating[]).map(
                 (r) => (
-                  <button key={r} onClick={() => rate(r)}>
+                  <button
+                    className={
+                      r === "Got it" ? "button primary" : "button secondary"
+                    }
+                    key={r}
+                    onClick={() => rate(r)}
+                  >
                     {
                       {
                         "Review again": "Review tomorrow",
                         Almost: "Review in 3 days",
-                        "Got it": "I’ve got it",
+                        "Got it": "Continue · review in 7 days",
                         Easy: "This feels easy",
                       }[r]
                     }{" "}
-                    ·{" "}
-                    {
-                      scheduleRecall(stored.find((s) => s.id === q.id) ?? q, r)
-                        .interval
-                    }
-                    days
                   </button>
                 ),
               )}
@@ -316,11 +324,6 @@ export function RecallSession({
           </div>
         )
       )}
-      <p className="demo-note">
-        Language inference compares your meaning with the reading’s ideas on
-        this device. It can make mistakes; it does not judge religious truth.
-        Review the cited explanation and choose your own practice interval.
-      </p>
       <p role="status">{progress || error}</p>
     </section>
   );
@@ -335,10 +338,13 @@ export function ReadingRecall({
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
     setDemoValue(`reading:${brief.id}`, "opened");
+    setDemoValue(`reading-last:${brief.id}`, new Date().toISOString());
   }, [brief.id]);
   const stored = parseRecall(useDemoValue(KEY));
   const edition = readingEdition(brief.id);
-  const complete = useDemoValue(`lesson:${brief.topic}`);
+  const legacyComplete = useDemoValue(`lesson:${brief.topic}`);
+  const readingComplete = useDemoValue(`completed:${brief.id}`);
+  const complete = readingComplete || legacyComplete;
   const [highlight, setHighlight] = useState(""),
     [note, setNote] = useState(""),
     [showNote, setShowNote] = useState(false),
@@ -374,10 +380,7 @@ export function ReadingRecall({
     }
   }
   function remember() {
-    const term = findTerm(highlight);
-    const questions = term
-      ? createTermRecall(term)
-      : createRecall(brief, highlight);
+    const questions = tutorReading(brief.id, highlight).questions;
     if (!questions.length) {
       setStatus(
         "Choose a passage from one perspective, at least 25 characters long.",
@@ -385,7 +388,9 @@ export function ReadingRecall({
       return;
     }
     if (saveQuestions(stored, questions)) {
-      setStatus(`${questions.length} questions saved to Recall.`);
+      setStatus(
+        `${questions.length} ${questions.length === 1 ? "question" : "questions"} saved to Recall.`,
+      );
       setAdded(questions);
     } else setStatus("Browser storage unavailable.");
   }
@@ -394,7 +399,16 @@ export function ReadingRecall({
       {children}
       {highlight && (
         <aside className="highlight-toolbar" aria-label="Selected passage">
-          <small>SELECTED PASSAGE</small>
+          <div className="dialog-top">
+            <small>SELECTED PASSAGE</small>
+            <button
+              className="quiet-button"
+              aria-label="Close selected passage"
+              onClick={() => setHighlight("")}
+            >
+              ×
+            </button>
+          </div>
           <p>
             {highlight.slice(0, 180)}
             {highlight.length > 180 ? "…" : ""}
@@ -416,7 +430,7 @@ export function ReadingRecall({
               className="quiet-button"
               onClick={() => setShowNote(!showNote)}
             >
-              Add note
+              Note
             </button>
             <button
               className="button secondary small"
@@ -425,22 +439,15 @@ export function ReadingRecall({
               }
               onClick={remember}
             >
-              Remember this
+              Remember
             </button>
             <button
               className="quiet-button"
-              onClick={() => setExplain("terms")}
+              onClick={() =>
+                setExplain(findTerm(highlight) ? "terms" : "passage")
+              }
             >
-              Explain term
-            </button>
-            <button
-              className="quiet-button"
-              onClick={() => setExplain("passage")}
-            >
-              Explain passage
-            </button>
-            <button className="quiet-button" onClick={() => setHighlight("")}>
-              Dismiss
+              Explain
             </button>
           </div>
           {added && (
@@ -484,14 +491,7 @@ export function ReadingRecall({
               ) : (
                 <>
                   <h3>In simpler context</h3>
-                  <p>
-                    {edition?.sections.find((s) =>
-                      sectionPassage(s).includes(highlight),
-                    )?.explanation ??
-                      brief.sections.find((s) => s.text.includes(highlight))
-                        ?.text ??
-                      brief.overview}
-                  </p>
+                  <p>{tutorReading(brief.id, highlight).explanation}</p>
                   <p className="demo-note">
                     This explanation comes from the selected reading’s context.
                     It is not a new translation; open the cited original for its
@@ -550,7 +550,7 @@ export function ReadingRecall({
               onClick={() => {
                 setHighlight(s.text);
                 setAdded(null);
-                setStatus("Passage selected. Use Remember this above.");
+                setStatus("Passage selected. Choose Remember above.");
               }}
             >
               {s.label} →
@@ -562,8 +562,8 @@ export function ReadingRecall({
           onClick={() =>
             setStatus(
               setDemoValue(
-                `lesson:${brief.topic}`,
-                complete === "done" ? "" : "done",
+                `completed:${brief.id}`,
+                complete === "done" ? "unread" : "done",
               )
                 ? "Reading progress saved."
                 : "Storage unavailable.",
@@ -598,7 +598,7 @@ export function ReadingRecall({
     </div>
   );
 }
-export function RecallDashboard() {
+export function RecallDashboard({ compact = false }: { compact?: boolean }) {
   const questions = parseRecall(useDemoValue(KEY));
   const [session, setSession] = useState<RecallQuestion[] | null>(null);
   const [today, setToday] = useState<Date | null>(null);
@@ -609,42 +609,50 @@ export function RecallDashboard() {
   const due = today ? questions.filter((q) => new Date(q.due) <= today) : [];
   return (
     <>
-      <h2>{due.length} ready today</h2>
+      <h2>
+        {due.length} {due.length === 1 ? "item" : "items"} ready
+      </h2>
       <p>
-        Only questions you chose to remember appear here. Stored in this
-        browser.
+        {questions.length && !due.length
+          ? `You’re caught up. Next review: ${new Date([...questions].sort((a, b) => a.due.localeCompare(b.due))[0].due).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}.`
+          : "A few minutes to make your reading stay with you."}
       </p>
       {due.length > 0 && (
         <button className="button primary" onClick={() => setSession(due)}>
           Start review →
         </button>
       )}
-      {[...new Set(questions.map((q) => q.topic))].map((slug) => {
-        const group = questions.filter((q) => q.topic === slug);
-        return (
-          <article className="library-row" key={slug}>
-            <div>
-              <h3>{topics.find((t) => t.slug === slug)?.title}</h3>
-              <p>
-                {group.length} questions ·{" "}
-                {due.filter((q) => q.topic === slug).length} due
-              </p>
-              <small>
-                Next:{" "}
-                {new Date(
-                  [...group].sort((a, b) => a.due.localeCompare(b.due))[0].due,
-                ).toLocaleDateString("en-GB")}
-              </small>
-            </div>
-            <button className="quiet-button" onClick={() => setSession(group)}>
-              Review topic →
-            </button>
-          </article>
-        );
-      })}
+      {!compact &&
+        [...new Set(questions.map((q) => q.topic))].map((slug) => {
+          const group = questions.filter((q) => q.topic === slug);
+          return (
+            <article className="library-row" key={slug}>
+              <div>
+                <h3>{topics.find((t) => t.slug === slug)?.title}</h3>
+                <p>
+                  {group.length} questions ·{" "}
+                  {due.filter((q) => q.topic === slug).length} due
+                </p>
+                <small>
+                  Next:{" "}
+                  {new Date(
+                    [...group].sort((a, b) => a.due.localeCompare(b.due))[0]
+                      .due,
+                  ).toLocaleDateString("en-GB")}
+                </small>
+              </div>
+              <button
+                className="quiet-button"
+                onClick={() => setSession(group)}
+              >
+                Review topic →
+              </button>
+            </article>
+          );
+        })}
       {!questions.length && (
-        <Link className="text-link" href={`/briefs/${briefs[0].id}`}>
-          Read a brief and remember a passage →
+        <Link className="button primary" href={`/briefs/${briefs[0].id}`}>
+          Start a reading
         </Link>
       )}
       {session && (

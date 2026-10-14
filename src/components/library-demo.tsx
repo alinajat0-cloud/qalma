@@ -2,14 +2,18 @@
 import { useState } from "react";
 import Link from "next/link";
 import { searchIndex } from "@/lib/discovery";
-import { useLocalState, DemoToggle } from "./demo-actions";
+import { useLocalState, DemoToggle, setDemoValue } from "./demo-actions";
 import { PrivateNote, CollectionPicker } from "./content-tools";
 import { glossary } from "@/lib/learning/glossary";
 import { RecallDashboard } from "./recall";
+import { savedAnswers } from "@/lib/learning/saved-answers";
 export function LibraryDemo() {
   const [tab, setTab] = useState("Saved"),
     [q, setQ] = useState("");
   const state = useLocalState();
+  const answers = savedAnswers(state).filter((a) =>
+    a.question.toLowerCase().includes(q.toLowerCase()),
+  );
   const results = searchIndex.filter(
     (i) =>
       state[`Save:${i.id}`] === "yes" &&
@@ -119,7 +123,7 @@ export function LibraryDemo() {
               placeholder="Search saved readings…"
             />
           </label>
-          <p role="status">{results.length} saved readings</p>
+          <p role="status">{results.length} saved readings · {answers.length} saved answers</p>
           {results.map((item) => (
             <article className="library-row" key={item.id}>
               <div>
@@ -135,7 +139,41 @@ export function LibraryDemo() {
               </div>
             </article>
           ))}
-          {!results.length && (
+          {answers.map((a) => (
+            <article className="library-row" key={a.key}>
+              <div>
+                <span className="eyebrow">Saved answer · private</span>
+                <h2>{a.question}</h2>
+                <details>
+                  <summary>Read saved answer</summary>
+                  {a.claims.map((text, i) => (
+                    <p key={i}>{text}</p>
+                  ))}
+                  {a.sources.map((source) => (
+                    <a
+                      className="rail-collection"
+                      key={source.url}
+                      href={source.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {source.title}
+                    </a>
+                  ))}
+                </details>
+                <Link href={`/ask?q=${encodeURIComponent(a.question)}`}>
+                  Ask again
+                </Link>
+              </div>
+              <button
+                className="quiet-button"
+                onClick={() => setDemoValue(a.key, "")}
+              >
+                Remove
+              </button>
+            </article>
+          ))}
+          {!results.length && !answers.length && (
             <div className="empty-panel">
               <h2>Save your first reading.</h2>
               <p>Save a topic, source, brief or Ask answer.</p>

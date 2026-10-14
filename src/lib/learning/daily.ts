@@ -40,7 +40,29 @@ export const dailyItems = [
     title: "A planispheric astrolabe",
     context:
       "A scientific instrument made by Muhammad Zaman al-Munajjim al-Asturlabi in 1654–55.",
-    why: "Objects help us study scientific practice alongside written intellectual history.",
+    why: "Small enough to hold, this instrument connected timekeeping with a carefully engraved model of the sky.",
+    objectDetails: [
+      {
+        label: "What is it?",
+        text: "A brass-and-steel planispheric astrolabe, made by Muhammad Zaman al-Munajjim al-Asturlabi.",
+      },
+      {
+        label: "When and where?",
+        text: "Dated 1654–55; attributed to Mashhad, Iran, in the Safavid period.",
+      },
+      {
+        label: "What did it do?",
+        text: "It could tell time and support astrological calculations. The Met cautions that an instrument this size was not precise enough for astronomical observations.",
+      },
+      {
+        label: "Why does it matter?",
+        text: "Its engraved face combines technical markings with calligraphy: scientific use and skilled metalwork meet in one object.",
+      },
+      {
+        label: "What happened later?",
+        text: "The Met acquired it in 1963. Its collection record documents the surviving components and public-domain photographs; the complete ownership history is not established here.",
+      },
+    ],
     href: "/explore/islam-science",
     brief: "islam-science",
     imageTopic: "islam-science",

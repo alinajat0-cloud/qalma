@@ -1,0 +1,130 @@
+{
+  "status": "unapproved local-evidence example; no live model call",
+  "article": {
+    "id": "3c0c78802c87de40f37cc397b6af89e321cb95b34082f1b72685a01e93460cac",
+    "title": "How did ideas travel through Al-Andalus?",
+    "mode": "qalma-edition",
+    "introduction": [
+      {
+        "text": "The Ibn Rushd entry locates a philosophical project in an Andalusian life and career.",
+        "evidenceIds": [
+          "brief:al-andalus:0"
+        ]
+      },
+      {
+        "text": "Dag Nikolaus Hasse traces the impact of Arabic philosophy in Latin scholarship. Reception is a process of reinterpretation as well as transfer.",
+        "evidenceIds": [
+          "brief:al-andalus:1"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "title": "Full explanation",
+        "claims": []
+      },
+      {
+        "title": "People and ideas",
+        "claims": []
+      },
+      {
+        "title": "Where scholars differ",
+        "claims": []
+      }
+    ],
+    "chronology": [],
+    "sourceIds": [
+      "sep-ibn-rushd",
+      "sep-arabic-islamic-influence"
+    ],
+    "citations": [
+      {
+        "id": "sep-ibn-rushd",
+        "title": "Ibn Rushd [Averroes]",
+        "url": "https://plato.stanford.edu/entries/ibn-rushd/",
+        "type": "ACADEMIC",
+        "perspective": "Academic historical analysis",
+        "verification": "metadata_checked"
+      },
+      {
+        "id": "sep-arabic-islamic-influence",
+        "title": "Influence of Arabic and Islamic Philosophy on the Latin West",
+        "url": "https://plato.stanford.edu/entries/arabic-islamic-influence/",
+        "type": "ACADEMIC",
+        "perspective": "Academic historical analysis",
+        "verification": "metadata_checked"
+      }
+    ],
+    "furtherReading": [
+      {
+        "id": "sep-ibn-rushd",
+        "title": "Ibn Rushd [Averroes]",
+        "url": "https://plato.stanford.edu/entries/ibn-rushd/",
+        "type": "ACADEMIC",
+        "perspective": "Academic historical analysis",
+        "verification": "metadata_checked"
+      },
+      {
+        "id": "sep-arabic-islamic-influence",
+        "title": "Influence of Arabic and Islamic Philosophy on the Latin West",
+        "url": "https://plato.stanford.edu/entries/arabic-islamic-influence/",
+        "type": "ACADEMIC",
+        "perspective": "Academic historical analysis",
+        "verification": "metadata_checked"
+      }
+    ],
+    "status": "needs_review",
+    "generatedWith": "local-evidence",
+    "warnings": [
+      "No embedding backend configured; keyword and alias retrieval is active.",
+      "Research draft, not an approved article. Empty sections indicate missing evidence; local mode does not invent a chronology."
+    ],
+    "rights": "Original draft. No external full text was copied. Requires editorial review and title-coverage checks."
+  },
+  "glossaryWorkflowExample": {
+    "id": "4fcbd1c4eb7228a42966381ae6bc4d1503033e6e53f6fe2f67601d3576ed6a39",
+    "title": "What is tawakkul?",
+    "candidateExplanation": [
+      {
+        "text": "Reliance on God, discussed alongside responsible effort. It is not simply fatalism or an excuse to abandon deliberation. References provide the religious or scholarly context. Root and literal gloss are editorial aids, not a claim that a later technical definition occurs verbatim in scripture.",
+        "evidenceIds": [
+          "term:tawakkul"
+        ]
+      }
+    ],
+    "arabic": null,
+    "transliteration": null,
+    "root": null,
+    "sourceIds": [
+      "yaqeen-qadr",
+      "quran-13-11"
+    ],
+    "citations": [
+      {
+        "id": "yaqeen-qadr",
+        "title": "Predestination vs. Free Will in Islam: Understanding Allah’s Qadr",
+        "url": "https://yaqeeninstitute.org/read/paper/predestination-vs-free-will-in-islam-understanding-allahs-qadr",
+        "type": "CONTEMPORARY",
+        "perspective": "Contemporary Sunni research",
+        "verification": "metadata_checked"
+      },
+      {
+        "id": "quran-13-11",
+        "title": "Qur’an 13:11",
+        "url": "https://quran.com/13/11",
+        "type": "PRIMARY",
+        "perspective": "Primary text · reference only",
+        "verification": "metadata_checked"
+      }
+    ],
+    "editorialChecks": [
+      "Confirm this is a term, not a question",
+      "Verify Arabic, transliteration and root independently",
+      "Write and check a concise definition against cited sources",
+      "Label differences of usage and tradition"
+    ],
+    "status": "needs_review",
+    "generatedWith": "local-evidence",
+    "rights": "Original draft notes, not a published definition."
+  }
+}

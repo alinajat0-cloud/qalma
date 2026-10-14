@@ -1,22 +1,19 @@
-import { LearnDemo } from "@/components/learn-demo";
 import { LearningDashboard } from "@/components/learning-dashboard";
-export const metadata = { title: "Learn & recall" };
+import { LearnDemo } from "@/components/learn-demo";
+export const metadata = { title: "Learn" };
 export default function Learn() {
   return (
     <>
-      <header className="page-heading">
+      <header className="page-heading learn-heading">
         <span className="eyebrow">LEARN</span>
-        <h1>Remember what you study.</h1>
-        <p>
-          Turn readings and highlights into recall questions, then review them
-          over time.
-        </p>
+        <h1>A little learning, remembered.</h1>
+        <p>Your next step is right here.</p>
       </header>
       <LearningDashboard />
-      <section className="home-section">
-        <h2>Learning paths</h2>
+      <details className="reading-disclosure">
+        <summary>Browse learning paths</summary>
         <LearnDemo />
-      </section>
+      </details>
     </>
   );
 }

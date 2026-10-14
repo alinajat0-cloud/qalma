@@ -280,19 +280,7 @@ export function scheduleRecall(
   rating: Rating,
   now = new Date(),
 ): RecallQuestion {
-  const base = { "Review again": 1, Almost: 3, "Got it": 7, Easy: 14 }[rating];
-  const interval =
-    rating === "Review again"
-      ? 1
-      : rating === "Almost"
-        ? 3
-        : Math.min(
-            90,
-            Math.max(
-              base,
-              Math.round(q.interval * (rating === "Easy" ? 2 : 1.4)),
-            ),
-          );
+  const interval = { "Review again": 1, Almost: 3, "Got it": 7, Easy: 14 }[rating];
   const due = new Date(now);
   due.setDate(due.getDate() + interval);
   return { ...q, due: due.toISOString(), interval, reviews: q.reviews + 1 };

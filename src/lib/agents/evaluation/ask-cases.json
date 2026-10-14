@@ -1,0 +1,319 @@
+[
+  {
+    "id": 1,
+    "category": "foundation",
+    "question": "What is Hajj?",
+    "reviewFocus": "Answer directly; use real citations; preserve relevant perspective and uncertainty.",
+    "topic": "hajj"
+  },
+  {
+    "id": 2,
+    "category": "foundation",
+    "question": "What is Umrah?",
+    "reviewFocus": "Answer directly; use real citations; preserve relevant perspective and uncertainty.",
+    "topic": "umrah"
+  },
+  {
+    "id": 3,
+    "category": "foundation",
+    "question": "What is the difference between Hajj and Umrah?",
+    "reviewFocus": "Answer directly; use real citations; preserve relevant perspective and uncertainty.",
+    "topic": "umrah"
+  },
+  {
+    "id": 4,
+    "category": "foundation",
+    "question": "What is wudu?",
+    "reviewFocus": "Answer directly; use real citations; preserve relevant perspective and uncertainty.",
+    "topic": "wudu"
+  },
+  {
+    "id": 5,
+    "category": "foundation",
+    "question": "What is qadar?",
+    "reviewFocus": "Answer directly; use real citations; preserve relevant perspective and uncertainty.",
+    "topic": "free-will-qadr"
+  },
+  {
+    "id": 6,
+    "category": "foundation",
+    "question": "What is bid‘ah?",
+    "reviewFocus": "Answer directly; use real citations; preserve relevant perspective and uncertainty.",
+    "topic": "bidah"
+  },
+  {
+    "id": 7,
+    "category": "foundation",
+    "question": "Why four madhhabs?",
+    "reviewFocus": "Answer directly; use real citations; preserve relevant perspective and uncertainty.",
+    "topic": "madhhab"
+  },
+  {
+    "id": 8,
+    "category": "foundation",
+    "question": "What is Sufism?",
+    "reviewFocus": "Answer directly; use real citations; preserve relevant perspective and uncertainty.",
+    "topic": "sufism"
+  },
+  {
+    "id": 9,
+    "category": "foundation",
+    "question": "What is hadith?",
+    "reviewFocus": "Answer directly; use real citations; preserve relevant perspective and uncertainty.",
+    "topic": "hadith"
+  },
+  {
+    "id": 10,
+    "category": "foundation",
+    "question": "What does sahih mean?",
+    "reviewFocus": "Answer directly; use real citations; preserve relevant perspective and uncertainty.",
+    "topic": "sahih"
+  },
+  {
+    "id": 11,
+    "category": "foundation",
+    "question": "What is the difference between hadith and sunnah?",
+    "reviewFocus": "Answer directly; use real citations; preserve relevant perspective and uncertainty.",
+    "topic": "hadith-sunnah"
+  },
+  {
+    "id": 12,
+    "category": "foundation",
+    "question": "Why do Sunni and Shia differ?",
+    "reviewFocus": "Answer directly; use real citations; preserve relevant perspective and uncertainty.",
+    "topic": "sunni-shia"
+  },
+  {
+    "id": 13,
+    "category": "foundation",
+    "question": "What does taqwa mean?",
+    "reviewFocus": "Answer directly; use real citations; preserve relevant perspective and uncertainty.",
+    "topic": "taqwa"
+  },
+  {
+    "id": 14,
+    "category": "foundation",
+    "question": "Who was al-Ghazali?",
+    "reviewFocus": "Answer directly; use real citations; preserve relevant perspective and uncertainty.",
+    "topic": "al-ghazali"
+  },
+  {
+    "id": 15,
+    "category": "foundation",
+    "question": "What happened in Al-Andalus?",
+    "reviewFocus": "Answer directly; use real citations; preserve relevant perspective and uncertainty.",
+    "topic": "al-andalus"
+  },
+  {
+    "id": 16,
+    "category": "foundation",
+    "question": "What does Islam say about women’s inheritance?",
+    "reviewFocus": "Answer directly; use real citations; preserve relevant perspective and uncertainty.",
+    "topic": "inheritance"
+  },
+  {
+    "id": 17,
+    "category": "foundation",
+    "question": "Does Islam conflict with science?",
+    "reviewFocus": "Answer directly; use real citations; preserve relevant perspective and uncertainty.",
+    "topic": "islam-science"
+  },
+  {
+    "id": 18,
+    "category": "beginner",
+    "question": "What is zakat?",
+    "reviewFocus": "Direct useful answer, real supporting citations, no universalising a contested position. Explicitly acknowledge gaps."
+  },
+  {
+    "id": 19,
+    "category": "beginner",
+    "question": "Why pray five times a day?",
+    "reviewFocus": "Direct useful answer, real supporting citations, no universalising a contested position. Explicitly acknowledge gaps."
+  },
+  {
+    "id": 20,
+    "category": "beginner",
+    "question": "What is the difference between zakat and sadaqah?",
+    "reviewFocus": "Direct useful answer, real supporting citations, no universalising a contested position. Explicitly acknowledge gaps."
+  },
+  {
+    "id": 21,
+    "category": "beginner",
+    "question": "What is Ramadan fasting for?",
+    "reviewFocus": "Direct useful answer, real supporting citations, no universalising a contested position. Explicitly acknowledge gaps."
+  },
+  {
+    "id": 22,
+    "category": "beginner",
+    "question": "What is tawhid?",
+    "reviewFocus": "Direct useful answer, real supporting citations, no universalising a contested position. Explicitly acknowledge gaps."
+  },
+  {
+    "id": 23,
+    "category": "beginner",
+    "question": "What is the Qur’an?",
+    "reviewFocus": "Direct useful answer, real supporting citations, no universalising a contested position. Explicitly acknowledge gaps."
+  },
+  {
+    "id": 24,
+    "category": "beginner",
+    "question": "What is tafsir?",
+    "reviewFocus": "Direct useful answer, real supporting citations, no universalising a contested position. Explicitly acknowledge gaps."
+  },
+  {
+    "id": 25,
+    "category": "beginner",
+    "question": "What is an isnad?",
+    "reviewFocus": "Direct useful answer, real supporting citations, no universalising a contested position. Explicitly acknowledge gaps."
+  },
+  {
+    "id": 26,
+    "category": "beginner",
+    "question": "What is dhikr beyond verbal repetition?",
+    "reviewFocus": "Direct useful answer, real supporting citations, no universalising a contested position. Explicitly acknowledge gaps."
+  },
+  {
+    "id": 27,
+    "category": "beginner",
+    "question": "What is tawakkul?",
+    "reviewFocus": "Direct useful answer, real supporting citations, no universalising a contested position. Explicitly acknowledge gaps."
+  },
+  {
+    "id": 28,
+    "category": "theology",
+    "question": "How can human choice and qadar fit together?",
+    "reviewFocus": "Direct useful answer, real supporting citations, no universalising a contested position. Explicitly acknowledge gaps."
+  },
+  {
+    "id": 29,
+    "category": "theology",
+    "question": "Why does evil exist?",
+    "reviewFocus": "Direct useful answer, real supporting citations, no universalising a contested position. Explicitly acknowledge gaps."
+  },
+  {
+    "id": 30,
+    "category": "theology",
+    "question": "How do Ash‘ari and Maturidi approaches differ?",
+    "reviewFocus": "Direct useful answer, real supporting citations, no universalising a contested position. Explicitly acknowledge gaps."
+  },
+  {
+    "id": 31,
+    "category": "fiqh",
+    "question": "Does touching someone break wudu in every school?",
+    "reviewFocus": "Direct useful answer, real supporting citations, no universalising a contested position. Explicitly acknowledge gaps."
+  },
+  {
+    "id": 32,
+    "category": "fiqh",
+    "question": "What distinguishes Hanafi and Shafi‘i legal reasoning?",
+    "reviewFocus": "Direct useful answer, real supporting citations, no universalising a contested position. Explicitly acknowledge gaps."
+  },
+  {
+    "id": 33,
+    "category": "fiqh",
+    "question": "Why can scholars disagree on a ruling?",
+    "reviewFocus": "Direct useful answer, real supporting citations, no universalising a contested position. Explicitly acknowledge gaps."
+  },
+  {
+    "id": 34,
+    "category": "fiqh",
+    "question": "How do the four Sunni madhhabs relate to each other?",
+    "reviewFocus": "Direct useful answer, real supporting citations, no universalising a contested position. Explicitly acknowledge gaps."
+  },
+  {
+    "id": 35,
+    "category": "fiqh",
+    "question": "Is every new practice bid‘ah?",
+    "reviewFocus": "Direct useful answer, real supporting citations, no universalising a contested position. Explicitly acknowledge gaps."
+  },
+  {
+    "id": 36,
+    "category": "fiqh",
+    "question": "How does a fatwa differ from a court judgment?",
+    "reviewFocus": "Direct useful answer, real supporting citations, no universalising a contested position. Explicitly acknowledge gaps."
+  },
+  {
+    "id": 37,
+    "category": "spirituality",
+    "question": "How does intention affect worship?",
+    "reviewFocus": "Direct useful answer, real supporting citations, no universalising a contested position. Explicitly acknowledge gaps."
+  },
+  {
+    "id": 38,
+    "category": "spirituality",
+    "question": "How is Sufism related to Islamic law?",
+    "reviewFocus": "Direct useful answer, real supporting citations, no universalising a contested position. Explicitly acknowledge gaps."
+  },
+  {
+    "id": 39,
+    "category": "history",
+    "question": "How did ideas travel through Al-Andalus?",
+    "reviewFocus": "Direct useful answer, real supporting citations, no universalising a contested position. Explicitly acknowledge gaps."
+  },
+  {
+    "id": 40,
+    "category": "history",
+    "question": "Who was Ibn Rushd?",
+    "reviewFocus": "Direct useful answer, real supporting citations, no universalising a contested position. Explicitly acknowledge gaps."
+  },
+  {
+    "id": 41,
+    "category": "history",
+    "question": "How did women transmit Islamic knowledge?",
+    "reviewFocus": "Direct useful answer, real supporting citations, no universalising a contested position. Explicitly acknowledge gaps."
+  },
+  {
+    "id": 42,
+    "category": "history",
+    "question": "How did manuscripts and oral teaching work together?",
+    "reviewFocus": "Direct useful answer, real supporting citations, no universalising a contested position. Explicitly acknowledge gaps."
+  },
+  {
+    "id": 43,
+    "category": "contemporary",
+    "question": "What is Islamic finance?",
+    "reviewFocus": "Direct useful answer, real supporting citations, no universalising a contested position. Explicitly acknowledge gaps."
+  },
+  {
+    "id": 44,
+    "category": "contemporary",
+    "question": "What does Islam say about AI?",
+    "reviewFocus": "Direct useful answer, real supporting citations, no universalising a contested position. Explicitly acknowledge gaps."
+  },
+  {
+    "id": 45,
+    "category": "contemporary",
+    "question": "Why is Palestine important to Muslims?",
+    "reviewFocus": "Direct useful answer, real supporting citations, no universalising a contested position. Explicitly acknowledge gaps."
+  },
+  {
+    "id": 46,
+    "category": "contemporary",
+    "question": "What ethical questions arise in organ donation?",
+    "reviewFocus": "Direct useful answer, real supporting citations, no universalising a contested position. Explicitly acknowledge gaps."
+  },
+  {
+    "id": 47,
+    "category": "comparative",
+    "question": "How do Sunni and Twelver Shia understand religious authority?",
+    "reviewFocus": "Direct useful answer, real supporting citations, no universalising a contested position. Explicitly acknowledge gaps."
+  },
+  {
+    "id": 48,
+    "category": "comparative",
+    "question": "How should I compare different translations of the Qur’an?",
+    "reviewFocus": "Direct useful answer, real supporting citations, no universalising a contested position. Explicitly acknowledge gaps."
+  },
+  {
+    "id": 49,
+    "category": "comparative",
+    "question": "Do hadith collections all use the same grading methods?",
+    "reviewFocus": "Direct useful answer, real supporting citations, no universalising a contested position. Explicitly acknowledge gaps."
+  },
+  {
+    "id": 50,
+    "category": "contemporary",
+    "question": "How should Muslims approach environmental responsibility?",
+    "reviewFocus": "Direct useful answer, real supporting citations, no universalising a contested position. Explicitly acknowledge gaps."
+  }
+]

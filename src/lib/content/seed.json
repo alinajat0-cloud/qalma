@@ -3504,6 +3504,37 @@
         "retrieved_at": "2026-10-13",
         "note": "Reference metadata checked; no source text or translation reproduced. Original Qalma explanation awaits editorial review."
       }
+    },
+    {
+      "id": "sep-maimonides",
+      "title": "Maimonides",
+      "url": "https://plato.stanford.edu/entries/maimonides/",
+      "author": "Kenneth Seeskin",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "source_type": "ACADEMIC_SCHOLARSHIP",
+      "published_at": null,
+      "license_type": "all-rights-reserved",
+      "license_url": null,
+      "perspective_label": "Academic historical analysis",
+      "tradition_label": null,
+      "school_label": null,
+      "peer_reviewed": null,
+      "open_access": true,
+      "authority_level": 3,
+      "verification_status": "metadata_checked",
+      "last_verified_at": "2026-10-14",
+      "doi": null,
+      "verse": null,
+      "topics": [
+        "al-andalus",
+        "islamic-philosophy"
+      ],
+      "state": "pending_review",
+      "provenance": {
+        "method": "publisher_metadata",
+        "retrieved_at": "2026-10-14",
+        "note": "Checked the SEP entry, life and works section, for the original Al-Andalus reading explanation. Reference and short paraphrase only; no external full text hosted. Specialist review pending."
+      }
     }
   ],
   "topics": [
@@ -4127,7 +4158,8 @@
       ],
       "sourceIds": [
         "sep-ibn-rushd",
-        "sep-arabic-islamic-influence"
+        "sep-arabic-islamic-influence",
+        "sep-maimonides"
       ],
       "perspectives": [
         {
@@ -5645,7 +5677,8 @@
       ],
       "sourceIds": [
         "sep-ibn-rushd",
-        "sep-arabic-islamic-influence"
+        "sep-arabic-islamic-influence",
+        "sep-maimonides"
       ],
       "prompt": "What is lost when a place is described only as a bridge between others?",
       "followUp": "How did ideas travel through Al-Andalus?",

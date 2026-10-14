@@ -38,6 +38,16 @@ export function DailyFeature({ date }: { date: string }) {
         <CulturalImage topic={item.imageTopic} compact />
       )}
       <p className="muted">{item.why}</p>
+      {"objectDetails" in item && item.objectDetails && (
+        <dl className="daily-object-details">
+          {item.objectDetails.map((detail) => (
+            <div key={detail.label}>
+              <dt>{detail.label}</dt>
+              <dd>{detail.text}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
       <small className="source-status">{item.source}</small>
       <div className="button-row">
         <Link className="button primary small" href={item.href}>

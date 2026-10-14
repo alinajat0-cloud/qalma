@@ -1,7 +1,7 @@
 {
   "name": "qalamdan",
   "version": "0.1.0",
-  "description": "Source-first Islamic knowledge platform — Phase 1 foundation",
+  "description": "Source-first Islamic knowledge platform \u2014 Phase 1 foundation",
   "scripts": {
     "dev": "next dev --hostname 0.0.0.0",
     "build": "next build",
@@ -11,7 +11,8 @@
     "test": "vitest run",
     "check": "npm run lint && npm run typecheck && npm test",
     "agents:demo": "node --env-file-if-exists=.env.local --conditions=react-server --import tsx scripts/agent-demo.ts",
-    "agents:semantic-eval": "node --conditions=react-server --import tsx scripts/agent-semantic-eval.ts"
+    "agents:semantic-eval": "node --conditions=react-server --import tsx scripts/agent-semantic-eval.ts",
+    "agents:release-eval": "node --env-file-if-exists=.env.local --conditions=react-server --import tsx scripts/agent-release-eval.ts"
   },
   "keywords": [],
   "author": "",

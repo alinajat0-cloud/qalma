@@ -329,3 +329,88 @@ describe("Fundraiser approval, audit and publication boundaries", () => {
     await expect(move("approved")).rejects.toThrow(/Fresh verification/);
   });
 });
+
+describe("Agent queue and public request quotas", () => {
+  beforeAll(async () => {
+    await db.exec(
+      readFileSync(
+        "supabase/migrations/202610140001_agent_integration.sql",
+        "utf8",
+      ),
+    );
+  });
+  it("requires editor identity, preserves review and prevents silent publication", async () => {
+    const insert =
+      "insert into agent_review_queue(id,kind,data,discovery_reason,state) values ('candidate','source','{\"title\":\"A source\"}','History research','needs_review')";
+    await expect(asUser(bob, insert)).rejects.toThrow();
+    await asUser(alice, insert);
+    expect(
+      (await asUser(bob, "select * from agent_review_queue")).rows,
+    ).toEqual([]);
+    await expect(
+      asUser(
+        alice,
+        "update agent_review_queue set state='published' where id='candidate'",
+      ),
+    ).rejects.toThrow(/transition/);
+    await expect(
+      asUser(
+        alice,
+        "update agent_review_queue set state='approved' where id='candidate'",
+      ),
+    ).rejects.toThrow(/verification/);
+    await asUser(
+      alice,
+      "update agent_review_queue set state='approved',review_note='Attribution and rights checked against original.' where id='candidate'",
+    );
+    await expect(
+      asUser(
+        alice,
+        "update agent_review_queue set data='{}' where id='candidate'",
+      ),
+    ).rejects.toThrow(/renewed review/);
+    await asUser(
+      alice,
+      "update agent_review_queue set data='{\"title\":\"Updated source\"}',state='needs_review' where id='candidate'",
+    );
+    expect(
+      (
+        await asUser<{ reviewed_by: string | null; revision: number }>(
+          alice,
+          "select reviewed_by,revision from agent_review_queue",
+        )
+      ).rows,
+    ).toEqual([{ reviewed_by: null, revision: 3 }]);
+    await expect(
+      asUser(alice, "delete from agent_review_events"),
+    ).rejects.toThrow();
+    expect(
+      (await asUser(bob, "select * from agent_review_events")).rows,
+    ).toEqual([]);
+  });
+  it("reserves atomically, limits bursts and rejects anonymous paid calls", async () => {
+    const sql = "select reserve_agent_request('ask') as allowed";
+    for (let i = 0; i < 4; i++)
+      expect(
+        (await asUser<{ allowed: boolean }>(bob, sql)).rows[0].allowed,
+      ).toBe(true);
+    expect((await asUser<{ allowed: boolean }>(bob, sql)).rows[0].allowed).toBe(
+      false,
+    );
+    await db.exec(
+      `update agent_request_limits set window_start=now()-interval '2 minutes',requests=30 where user_id='${bob}'`,
+    );
+    expect((await asUser<{ allowed: boolean }>(bob, sql)).rows[0].allowed).toBe(
+      false,
+    );
+    await expect(
+      asUser(bob, "update agent_request_limits set requests=0"),
+    ).rejects.toThrow();
+    await db.exec("set role anon");
+    try {
+      await expect(db.query(sql)).rejects.toThrow();
+    } finally {
+      await db.exec("reset role");
+    }
+  });
+});

@@ -14,7 +14,13 @@ import { createTermRecall, parseRecall } from "@/lib/recall/engine";
 import { DemoToggle, setDemoValue, useDemoValue } from "./demo-actions";
 import { RecallSession } from "./recall";
 import type { RecallQuestion } from "@/lib/recall/engine";
-export function TermDetails({ term }: { term: GlossaryTerm }) {
+export function TermDetails({
+  term,
+  compact = false,
+}: {
+  term: GlossaryTerm;
+  compact?: boolean;
+}) {
   const [status, setStatus] = useState("");
   const [session, setSession] = useState<RecallQuestion[] | null>(null);
   const stored = parseRecall(useDemoValue("recall:v1"));
@@ -40,23 +46,32 @@ export function TermDetails({ term }: { term: GlossaryTerm }) {
         <dt>In context</dt>
         <dd>{term.meaning}</dd>
       </dl>
-      <p className="demo-note">{term.usageNote}</p>
+      {!compact && <p className="demo-note">{term.usageNote}</p>}
       <div className="button-row">
         <DemoToggle id={`term-${term.id}`} />
-        <button
-          className="quiet-button"
-          onClick={() =>
-            setStatus(
-              setDemoValue(`glossary:${term.id}`, added === "yes" ? "" : "yes")
-                ? added === "yes"
-                  ? "Removed from your glossary."
-                  : "Added to your private glossary."
-                : "Storage unavailable.",
-            )
-          }
-        >
-          {added === "yes" ? "In your glossary ✓" : "Add to glossary"}
-        </button>
+        {compact ? (
+          <Link className="quiet-button" href={`/glossary/${term.id}`}>
+            Learn more
+          </Link>
+        ) : (
+          <button
+            className="quiet-button"
+            onClick={() =>
+              setStatus(
+                setDemoValue(
+                  `glossary:${term.id}`,
+                  added === "yes" ? "" : "yes",
+                )
+                  ? added === "yes"
+                    ? "Removed from your glossary."
+                    : "Added to your private glossary."
+                  : "Storage unavailable.",
+              )
+            }
+          >
+            {added === "yes" ? "In your glossary ✓" : "Add to glossary"}
+          </button>
+        )}
         <button
           className="button secondary small"
           onClick={() => {
@@ -71,39 +86,47 @@ export function TermDetails({ term }: { term: GlossaryTerm }) {
             } else setStatus("Storage unavailable.");
           }}
         >
-          Add to recall
+          Remember
         </button>
       </div>
       <p role="status">{status}</p>
-      <h3>Related concepts</h3>
-      <div className="citation-links">
-        {term.related.map((id) => (
-          <Link key={id} href={`/glossary/${id}`}>
-            {glossary.find((t) => t.id === id)?.title} →
-          </Link>
-        ))}
-      </div>
-      <h3>Read in context</h3>
-      {term.topics.map((slug) => (
-        <Link className="rail-collection" key={slug} href={`/explore/${slug}`}>
-          Explore {slug.replaceAll("-", " ")} →
-        </Link>
-      ))}
-      <details className="reading-disclosure">
-        <summary>References & editorial status</summary>
-        <p>{term.status}</p>
-        {getSources(term.sourceIds).map((s) => (
-          <a
-            className="rail-collection"
-            key={s.id}
-            href={s.url}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {s.title} ↗
-          </a>
-        ))}
-      </details>
+      {!compact && (
+        <>
+          <h3>Related concepts</h3>
+          <div className="citation-links">
+            {term.related.map((id) => (
+              <Link key={id} href={`/glossary/${id}`}>
+                {glossary.find((t) => t.id === id)?.title} →
+              </Link>
+            ))}
+          </div>
+          <h3>Read in context</h3>
+          {term.topics.map((slug) => (
+            <Link
+              className="rail-collection"
+              key={slug}
+              href={`/explore/${slug}`}
+            >
+              Explore {slug.replaceAll("-", " ")} →
+            </Link>
+          ))}
+          <details className="reading-disclosure">
+            <summary>References & editorial status</summary>
+            <p>{term.status}</p>
+            {getSources(term.sourceIds).map((s) => (
+              <a
+                className="rail-collection"
+                key={s.id}
+                href={s.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {s.title} ↗
+              </a>
+            ))}
+          </details>
+        </>
+      )}
       {session && (
         <RecallSession questions={session} onClose={() => setSession(null)} />
       )}
@@ -136,7 +159,7 @@ function TermDialog({
           Close explanation
         </button>
       </div>
-      <TermDetails term={term} />
+      <TermDetails term={term} compact />
     </dialog>
   );
 }

@@ -52,7 +52,7 @@ export function composeTutorFeedback(
     return {
       mode: "self-review",
       summary:
-        "The semantic tutor is unavailable, so I haven’t graded your answer. Compare your explanation with the ideas below, then try again in your own words.",
+        "I couldn’t check your answer this time. Compare your explanation with the ideas below, then try again in your own words.",
       understood: [],
       revisit: evidence.ideas.map((i) => i.explanation),
       corrections: [],

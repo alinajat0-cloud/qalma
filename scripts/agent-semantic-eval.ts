@@ -53,6 +53,46 @@ try {
       }),
     );
   }
+  const passage =
+    "Oral teaching and written texts continued to work together. Libraries preserved manuscripts for later readers.";
+  const concepts = [
+    {
+      id: "together",
+      statement: "Oral teaching and written texts continued to work together.",
+      explanation: "Oral and written teaching worked together.",
+    },
+    {
+      id: "libraries",
+      statement: "Libraries preserved manuscripts for later readers.",
+      explanation: "Libraries kept manuscripts for later readers.",
+    },
+  ];
+  const input = {
+    passage,
+    question: "How were texts transmitted and preserved?",
+    sourceContext: "Original editorial test example.",
+    expectedConcepts: concepts,
+  };
+  const partial = await tutorAgent(
+    {
+      ...input,
+      answer: "People learned by hearing teachers and reading texts together.",
+    },
+    new MockAgentProvider(),
+    nli.evaluate,
+  );
+  assert.equal(partial.mode, "semantic");
+  assert.equal(partial.understood.length, 1);
+  assert.equal(partial.revisit.length, 1);
+  console.log(JSON.stringify({ case: "partial answer", passed: true }));
+  const copied = await tutorAgent(
+    { ...input, answer: passage },
+    new MockAgentProvider(),
+    nli.evaluate,
+  );
+  assert.equal(copied.copied, true);
+  assert.equal(copied.mode, "semantic");
+  console.log(JSON.stringify({ case: "copied source", passed: true }));
 } finally {
   await nli.dispose();
 }

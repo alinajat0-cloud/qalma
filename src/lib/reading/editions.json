@@ -1155,67 +1155,99 @@
     "mode": "qalma-edition",
     "author": "Qalma editorial learning edition",
     "published": "2026-10-13",
-    "introduction": "Al-Andalus refers to territories in the Iberian Peninsula under Muslim rule at different times, not one unchanging state. Its history includes changing dynasties, intellectual exchange, conflict and the movement of ideas across religious and linguistic boundaries. It should not be reduced either to a perfect age of harmony or to a single story of permanent hostility.",
+    "introduction": "Ideas travelled through scholars, manuscripts and translation. Toledo and the careers of Ibn Rushd and Maimonides reveal distinct routes of exchange.",
     "sections": [
       {
         "id": "part-1",
-        "title": "Start with a specific historical question",
-        "authorArgument": "The Stanford entry situates Ibn Rushd in the intellectual world of al-Andalus. Its subject is a philosopher and his work, rather than every dynasty, town or social group in Iberia.",
-        "explanation": "A history of an author is like a window into a larger building. It lets us see something real, but not every room. Reading about a philosopher does not automatically tell us how every artisan, rural household or religious minority lived. We should keep the scale of the evidence visible.",
-        "why": "This protects a valuable source from being asked to prove more than it investigates. It also gives a learner a clear next question when a broader social history is needed.",
-        "sourceIds": ["sep-ibn-rushd"],
-        "question": "Why can a philosopher’s biography illuminate a society without describing all of it?",
+        "title": "Toledo: manuscripts become new texts",
+        "authorArgument": "In the later twelfth century, Gerard of Cremona and Dominicus Gundisalvi translated philosophical works in Toledo. Gundisalvi collaborated with the Jewish scholar Avendauth on Avicenna\u2019s account of the soul. Translators depended on available Arabic manuscripts, patronage and readers seeking scientific works.",
+        "explanation": "Translation required choices about terminology and meaning. The same manuscript could therefore generate new arguments in another language, rather than merely preserving an earlier one.",
+        "why": "Toledo connects the material availability of books with the intellectual work of translators.",
+        "sourceIds": [
+          "sep-arabic-islamic-influence"
+        ],
+        "question": "How did manuscripts, collaborators and patrons make translation possible in Toledo?",
         "concepts": [
           {
             "id": "al-andalus-0",
-            "statement": "A thinker’s biography provides a particular historical perspective, not a complete social history.",
-            "explanation": "A thinker’s biography provides a particular historical perspective, not a complete social history."
+            "statement": "Translation depended on manuscripts, skilled collaborators and patronage.",
+            "explanation": "Translation depended on manuscripts, skilled collaborators and patronage."
           }
         ]
       },
       {
         "id": "part-2",
-        "title": "Ideas travel through people and texts",
-        "authorArgument": "The reference on Arabic and Islamic philosophy’s influence in Latin Europe describes transmission through translation and scholarly reception. Ideas were interpreted in new settings rather than transported as unchanged objects.",
-        "explanation": "A translator chooses words; a teacher chooses which problem to discuss; a later reader may object to the argument. These acts help explain why the same work can have different effects across languages. Intellectual exchange is therefore a chain of active decisions, not merely a book crossing a border.",
-        "why": "This makes the story more interesting than a simple claim that one civilisation handed knowledge to another. The people receiving a text also reshape the questions it answers.",
-        "sourceIds": ["sep-arabic-islamic-influence"],
-        "question": "Why does translation involve interpretation rather than merely moving a text?",
+        "title": "Ibn Rushd: philosophy alongside medicine",
+        "authorArgument": "Ibn Rushd wrote commentaries on Aristotle as well as works on law and medicine. His General Principles of Medicine and his engagement with Galen show that this intellectual world included practical questions about health, not only abstract philosophy.",
+        "explanation": "He treated medicine as an art informed by principles and experience, whose intended result could not always be guaranteed. His work on jurisprudence likewise examined why jurists disagreed and sought general rules for reasoning about cases.",
+        "why": "These examples show a scholar working across disciplines while preserving differences between their methods.",
+        "sourceIds": [
+          "sep-ibn-rushd"
+        ],
+        "question": "What do medicine and jurisprudence reveal about the range of Ibn Rushd\u2019s work?",
         "concepts": [
           {
             "id": "al-andalus-1",
-            "statement": "Transmission across languages involves active interpretation and reception.",
-            "explanation": "Transmission across languages involves active interpretation and reception."
+            "statement": "Ibn Rushd studied medicine and jurisprudence as well as philosophy, distinguishing their methods.",
+            "explanation": "Ibn Rushd studied medicine and jurisprudence as well as philosophy, distinguishing their methods."
+          }
+        ]
+      },
+      {
+        "id": "maimonides",
+        "title": "People moved too: Maimonides",
+        "authorArgument": "Maimonides was born in C\u00f3rdoba and his family left under Almohad pressure. They reached Fez in 1160; he later settled in Egypt. His career shows how intellectual networks crossed the western and eastern Mediterranean, and how movement could be driven by displacement as well as scholarly opportunity.",
+        "explanation": "His Guide of the Perplexed, completed in 1190, addresses philosophical questions within Jewish learning, including how to understand biblical language about God. Its reception was contested. This is a particular thinker engaging religious and philosophical problems, not an anonymous link in a chain between cultures.",
+        "why": "A route between cities can be a route through a person\u2019s life. Following Maimonides makes room for both intellectual achievement and the coercion that shaped his movement. It prevents the existence of exchange from being mistaken for evidence that all communities lived under the same conditions.",
+        "sourceIds": [
+          "sep-maimonides"
+        ],
+        "question": "How does Maimonides\u2019 movement from C\u00f3rdoba change a simple story of harmonious intellectual exchange?",
+        "concepts": [
+          {
+            "id": "maimonides-displacement",
+            "statement": "Maimonides\u2019 career connects intellectual exchange with displacement under Almohad pressure.",
+            "explanation": "His family\u2019s forced departure shows that intellectual exchange could coexist with coercion."
           }
         ]
       },
       {
         "id": "part-3",
-        "title": "Avoid a single story of harmony or hostility",
-        "authorArgument": "The intellectual references show serious engagement across linguistic and religious boundaries. That evidence supports a history of exchange, but it does not establish identical social conditions throughout every period of al-Andalus.",
-        "explanation": "A successful collaboration and a discriminatory rule can exist in the history of the same society. One should not automatically erase the other. When evaluating a claim about tolerance, ask where, when, for whom and under what conditions. The question becomes more answerable when it is tied to a particular setting.",
-        "why": "This reading is a route into intellectual history. Political chronology and the experiences of different populations need additional specialist sources rather than conclusions drawn from an attractive general image.",
-        "sourceIds": ["sep-ibn-rushd", "sep-arabic-islamic-influence"],
-        "question": "Why does evidence of intellectual exchange not prove uniform social harmony?",
+        "title": "Reception: a changing conversation",
+        "authorArgument": "Arabic philosophical works influenced Latin discussions of logic, nature, the soul and metaphysics. Later translations also used Hebrew versions of Arabic works. Reception was selective: translating a work did not guarantee that all of its arguments became influential.",
+        "explanation": "The useful question is which work reached which readers, in what language. A history of exchange can then identify both new opportunities and ideas that were overlooked.",
+        "why": "Intellectual transmission continued beyond a single city or political period.",
+        "sourceIds": [
+          "sep-arabic-islamic-influence"
+        ],
+        "question": "Why is translation different from the later influence of a work?",
         "concepts": [
           {
             "id": "al-andalus-2",
-            "statement": "Intellectual exchange does not by itself establish identical social conditions for every community.",
-            "explanation": "Intellectual exchange does not by itself establish identical social conditions for every community."
+            "statement": "A translated work can be received selectively; circulation does not guarantee influence.",
+            "explanation": "A translated work can be received selectively; circulation does not guarantee influence."
           }
         ]
       }
     ],
-    "terms": ["falsafa", "ilm"],
-    "disagreements": "When asking what happened there, specify whether you want political history, daily life, architecture or the transmission of knowledge. Those questions need different evidence. Qalma’s current reading concentrates on intellectual exchange and its limits. It distinguishes the movement of ideas from romantic claims that every period or place had the same social conditions. A fuller historical survey remains an editorial expansion.",
-    "conclusion": "Return to the distinctions in the three sections. Explain one in your own words, then check the original source for the fuller argument and the evidence behind it.",
-    "sourceIds": ["sep-ibn-rushd", "sep-arabic-islamic-influence"],
+    "terms": [
+      "falsafa",
+      "ilm"
+    ],
+    "disagreements": "This account concerns intellectual transmission. It does not establish that all religious communities enjoyed equal conditions, or that every period of Iberian history was alike. Political history and the experiences of particular communities require additional evidence.",
+    "conclusion": "Follow a particular author, manuscript and translator to understand how intellectual exchange actually worked.",
+    "sourceIds": [
+      "sep-ibn-rushd",
+      "sep-arabic-islamic-influence",
+      "sep-maimonides"
+    ],
     "rights": {
       "owner": "Qalma original explanation",
       "licence": "Original editorial text; underlying works retain their rights",
       "note": "An original educational explanation with references, not a reproduction or complete translation of the cited works. No external full text is hosted. Specialist editorial review pending."
     }
   },
+
   {
     "id": "islam-science",
     "mode": "qalma-edition",

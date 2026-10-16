@@ -56,12 +56,9 @@ export default async function WorkspaceLayout({
             <details className="mobile-menu">
               <summary>Menu</summary>
               <nav aria-label="More navigation">
-                <Link href="/library">Library</Link>
-                <Link href="/my-qalma">My Qalma</Link>
-                <Link href="/glossary">Glossary</Link>
-                <Link href="/community">Discussion</Link>
-                <Link href="/give">Give</Link>
-                <Link href="/settings">Settings</Link>
+                <Link href="/my-qalma">Profile</Link>
+                <Link href="/onboarding">Learning preferences</Link>
+                <Link href="/settings">Settings</Link>{" "}
               </nav>
             </details>
             <span className="beta-pill">
@@ -73,7 +70,7 @@ export default async function WorkspaceLayout({
           {children}
         </main>
         <footer className="workspace-footer">
-          <span>Qalma · Learning preview 07</span>
+          <span>Qalma · A little learning, every day</span>
           <Link href="/about">Approach & community principles</Link>
         </footer>
       </div>

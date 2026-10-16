@@ -1,15 +1,9 @@
 import Link from "next/link";
-import { GiveDirectory } from "@/components/give-directory";
 import { createClient } from "@/lib/supabase/server";
 import { fundraiserSchema } from "@/lib/giving/model";
 import { previewAppeals } from "@/lib/giving/appeals";
 export const metadata = { title: "Give · official aid appeals" };
-export default async function Give({
-  searchParams,
-}: {
-  searchParams: Promise<{ category?: string }>;
-}) {
-  const { category } = await searchParams;
+export default async function Give() {
   const client = await createClient();
   let records = previewAppeals;
   let unavailable = false;
@@ -27,37 +21,51 @@ export default async function Give({
     });
   }
   return (
-    <>
-      <header className="page-heading">
-        <span className="eyebrow">UNDERSTAND → CARE → ACT</span>
-        <h1>Find an informed way to help.</h1>
-        <p>
-          Read humanitarian context, inspect an official appeal and donate
-          directly with its provider.
-        </p>
-      </header>
-      <p className="donation-notice">
-        Qalma does not collect card details or receive your donation. Every
-        donation button opens the original provider’s website.
+    <section className="daily">
+      <p className="daily-kicker">SMALL ACTS, REAL CARE</p>
+      <h1>
+        Make room
+        <br />
+        for kindness.
+      </h1>
+      <p className="daily-intro">
+        Support an official humanitarian appeal. Give directly through the
+        organisation you choose.
       </p>
       {unavailable && (
         <p role="status">
-          The reviewed appeal directory is temporarily unavailable. Please
-          return later.
+          Appeals are temporarily unavailable. Please return later.
         </p>
       )}
-      <GiveDirectory
-        records={records}
-        preview={!client}
-        initial={category}
-        today={new Date().toISOString().slice(0, 10)}
-      />
-      <details className="reading-disclosure">
-        <summary>For editors</summary>
-        <Link className="text-link" href="/admin/give">
-          Prepare and review fundraiser records →
-        </Link>
-      </details>
-    </>
+      {records.map((record) => (
+        <article className="daily-hero" key={record.id}>
+          <p className="daily-kicker">
+            {record.location} · {record.provider}
+          </p>
+          <h2>{record.title}</h2>
+          <p>{record.summary}</p>
+          <p className="daily-footnote">
+            {!client ? "Preview listing · editorial approval pending. " : ""}
+            Impact, current fundraising totals and allocation details are
+            provided by the organisation.
+          </p>
+          <a
+            className="button"
+            href={record.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Give with {record.provider} ↗
+          </a>
+        </article>
+      ))}
+      <p className="daily-footnote">
+        Qalma never collects payment details. No estimated impact or fundraising
+        totals are invented.
+      </p>
+      <Link className="text-link" href="/admin/give">
+        Editorial review
+      </Link>
+    </section>
   );
 }

@@ -4709,3 +4709,828 @@ progress::-moz-progress-bar {
     grid-template-columns: 1fr;
   }
 }
+
+/* Daily learning: a focused, mobile-first reading rhythm. */
+.daily {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 12px 90px;
+}
+.daily h1 {
+  font-size: clamp(2.3rem, 6vw, 4.3rem);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  font-weight: 550;
+  margin: 20px 0 28px;
+}
+.daily h2 {
+  font-size: 1.7rem;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+.daily p {
+  max-width: 62ch;
+}
+.daily-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  margin: 20px 0 12px;
+}
+.daily-intro {
+  font-size: 1.18rem;
+  color: var(--muted);
+}
+.daily .button {
+  background: var(--ivory);
+  color: var(--emerald);
+  border-radius: 30px;
+  min-height: 52px;
+  padding: 13px 26px;
+}
+.daily .text-link {
+  display: inline-block;
+  margin: 12px;
+}
+.daily progress {
+  width: 100%;
+  height: 6px;
+  accent-color: var(--gold);
+  border: 0;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.daily progress::-webkit-progress-bar {
+  background: color-mix(in srgb, var(--ivory) 10%, transparent);
+}
+.daily progress::-webkit-progress-value {
+  background: var(--gold);
+  transition: width 0.3s;
+}
+.daily-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 40px 32px;
+  border-radius: 36px;
+  background: radial-gradient(
+    ellipse at top right,
+    color-mix(in srgb, var(--gold) 25%, var(--emerald)),
+    var(--emerald) 65%
+  );
+  margin: 32px 0;
+}
+.daily-hero h2 {
+  max-width: 420px;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+}
+.journey-art {
+  position: absolute;
+  right: -12px;
+  top: 5px;
+  font-size: 190px;
+  color: color-mix(in srgb, var(--ivory) 13%, transparent);
+  line-height: 1;
+  pointer-events: none;
+}
+.review-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border);
+}
+.daily-discovery {
+  padding: 32px 0;
+}
+.daily-discovery > span {
+  float: right;
+  font-family: serif;
+  font-size: 5rem;
+  color: var(--gold);
+}
+.daily-footnote {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: 35px;
+}
+.welcome em {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  color: var(--gold);
+}
+.welcome-orbit {
+  display: flex;
+  justify-content: space-around;
+  gap: 10px;
+  padding: 50px 20px;
+  margin: 35px 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, var(--emerald), transparent 70%);
+}
+.onboarding {
+  min-height: 80vh;
+}
+.onboarding > .brand {
+  margin-bottom: 24px;
+}
+.daily-options {
+  display: grid;
+  gap: 10px;
+  margin: 30px 0;
+}
+.daily-options button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid transparent;
+  padding: 17px 20px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--ivory) 6%, var(--charcoal));
+  text-align: left;
+}
+.daily-options button[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: var(--emerald);
+}
+.daily-controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+.daily textarea,
+.daily input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--ivory) 5%, var(--charcoal));
+  padding: 20px;
+  color: var(--ivory);
+  margin: 14px 0;
+}
+.path-summary {
+  padding: 32px;
+  border-radius: 30px;
+  background: var(--emerald);
+  margin: 30px 0;
+}
+.journey-row {
+  display: flex;
+  gap: 30px;
+  padding: 35px 0;
+  border-bottom: 1px solid var(--border);
+}
+.journey-row > div {
+  flex: 1;
+}
+.journey-symbol {
+  font-size: 64px;
+  line-height: 1.5;
+  color: var(--gold);
+}
+.journey-steps {
+  padding: 0;
+  list-style: none;
+  margin: 30px 0;
+}
+.journey-steps li a {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 10px;
+  align-items: center;
+  padding: 15px 0;
+}
+.journey-steps li span {
+  grid-row: span 2;
+  border-radius: 50%;
+  background: var(--emerald);
+  text-align: center;
+  padding: 8px;
+}
+.journey-steps small {
+  color: var(--muted);
+}
+.subject-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0;
+}
+.subject-pills a,
+.subject-pills button {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 10px 16px;
+  min-height: 44px;
+}
+.subject-pills button[aria-pressed="true"] {
+  background: var(--emerald);
+  border-color: var(--gold);
+}
+.lesson-top {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+}
+.lesson-player {
+  min-height: 80vh;
+}
+.lesson-prose {
+  font-size: 1.4rem;
+  line-height: 1.65;
+}
+.arabic-word {
+  font-family: serif;
+  font-size: 6rem;
+  text-align: center;
+  color: var(--gold);
+  padding: 30px;
+}
+.concept-map {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 30px 0;
+}
+.concept-map span {
+  border-radius: 40px;
+  background: var(--emerald);
+  padding: 14px 30px;
+}
+.context-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 30px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.context-actions button {
+  background: none;
+  border: 0;
+  text-decoration: underline;
+}
+.recall-reflection {
+  padding: 25px;
+  margin-top: 25px;
+  background: color-mix(in srgb, var(--emerald) 50%, var(--charcoal));
+  border-radius: 28px;
+}
+.completion-seal {
+  border-radius: 50%;
+  width: 90px;
+  height: 90px;
+  display: grid;
+  place-items: center;
+  background: var(--emerald);
+  font-size: 40px;
+  color: var(--gold);
+  animation: daily-arrive 0.4s ease-out;
+}
+.milestone {
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--emerald);
+}
+.library-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border);
+}
+.library-line span {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+@keyframes daily-arrive {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .completion-seal {
+    animation: none;
+  }
+  .daily progress::-webkit-progress-value {
+    transition: none;
+  }
+}
+@media (min-width: 900px) {
+  .sidebar {
+    width: 190px;
+  }
+  .workspace-body {
+    margin-left: 190px;
+  }
+  .sidebar-user {
+    font-size: 0.75rem;
+  }
+}
+@media (max-width: 700px) {
+  .daily {
+    padding-top: 16px;
+  }
+  .daily-hero {
+    padding: 28px 24px;
+  }
+  .journey-row {
+    gap: 16px;
+  }
+  .journey-symbol {
+    font-size: 45px;
+  }
+  .review-strip {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .mobile-nav {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .mobile-nav a {
+    display: flex !important;
+  }
+  .library-line {
+    flex-direction: column;
+    gap: 5px;
+  }
+}
+.workspace:has(.onboarding) .sidebar,
+.workspace:has(.onboarding) .workspace-header,
+.workspace:has(.onboarding) .mobile-nav,
+.workspace:has(.onboarding) .workspace-footer,
+.workspace:has(.lesson-player) .sidebar,
+.workspace:has(.lesson-player) .workspace-header,
+.workspace:has(.lesson-player) .mobile-nav,
+.workspace:has(.lesson-player) .workspace-footer {
+  display: none !important;
+}
+.workspace:has(.onboarding) .workspace-body,
+.workspace:has(.lesson-player) .workspace-body {
+  margin-left: 0;
+}
+.workspace:has(.onboarding) .workspace-main,
+.workspace:has(.lesson-player) .workspace-main {
+  max-width: 100%;
+  padding: 24px;
+}
+.onboarding .daily-options {
+  max-height: none;
+}
+
+/* Public app website. Product UI remains available as an explicitly labelled demo. */
+.marketing {
+  overflow: clip;
+}
+.marketing-nav,
+.marketing-footer {
+  max-width: 1240px;
+  margin: auto;
+  padding: 28px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+.marketing-nav nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  font-size: 14px;
+}
+.marketing-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ivory);
+  color: var(--emerald);
+  padding: 15px 25px;
+  border-radius: 40px;
+  font-weight: 700;
+}
+.marketing-hero,
+.marketing-split {
+  max-width: 1200px;
+  margin: auto;
+  padding: 75px 40px 110px;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.marketing-eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  font-weight: 700;
+}
+.marketing h1 {
+  font-size: clamp(48px, 6.4vw, 84px);
+  letter-spacing: -0.055em;
+  line-height: 1.04;
+  margin: 25px 0;
+}
+.marketing h1 em {
+  color: var(--gold);
+  font-weight: 400;
+}
+.marketing h2 {
+  font-size: clamp(38px, 4.5vw, 62px);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  margin: 22px 0;
+}
+.marketing-lead,
+.marketing-split > div > p:not(.marketing-eyebrow) {
+  max-width: 480px;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.8;
+}
+.marketing-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 30px 0 16px;
+  font-size: 14px;
+}
+.marketing small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.phone-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+.phone-stage:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  background: var(--emerald);
+  opacity: 0.4;
+}
+.marketing-phone {
+  width: 290px;
+  min-height: 565px;
+  border: 7px solid color-mix(in srgb, var(--charcoal) 75%, var(--ivory));
+  border-radius: 43px;
+  background: var(--ivory);
+  color: var(--charcoal);
+  padding: 12px 21px 20px;
+  box-shadow: 0 32px 70px #0004;
+  position: relative;
+  text-align: left;
+}
+.phone-island {
+  position: absolute;
+  top: 10px;
+  left: 92px;
+  width: 94px;
+  height: 20px;
+  border-radius: 20px;
+  background: var(--charcoal);
+}
+.phone-status {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  margin-bottom: 34px;
+  font-weight: 700;
+}
+.phone-eyebrow {
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  color: var(--emerald);
+}
+.marketing-phone h3 {
+  font-size: 33px;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  margin: 16px 0;
+}
+.marketing-phone p {
+  font-size: 12px;
+  line-height: 1.7;
+}
+.phone-feature {
+  background: var(--emerald);
+  color: var(--ivory);
+  border-radius: 22px;
+  padding: 22px 18px;
+  margin: 22px 0;
+}
+.phone-feature span {
+  font-size: 8px;
+  color: var(--gold);
+}
+.phone-feature h4 {
+  font:
+    30px/1.12 Georgia,
+    serif;
+  margin: 15px 0;
+}
+.phone-feature b,
+.phone-next {
+  display: block;
+  border-radius: 25px;
+  background: var(--ivory);
+  color: var(--emerald);
+  padding: 12px;
+  text-align: center;
+  font-size: 11px;
+  margin-top: 18px;
+}
+.phone-tabs {
+  font-size: 10px;
+  word-spacing: 8px;
+  border-top: 1px solid #1f1f1d22;
+  padding-top: 18px;
+  margin-top: 24px;
+}
+.phone-review {
+  color: var(--emerald);
+}
+.orbit-word {
+  color: var(--gold);
+  font:
+    italic 20px Georgia,
+    serif;
+  margin-bottom: 24px;
+  transform: rotate(-7deg);
+}
+.mockup-label {
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  margin-top: 22px;
+}
+.marketing-how,
+.marketing-journeys,
+.marketing-trust,
+.marketing-download {
+  max-width: 1200px;
+  margin: auto;
+  padding: 90px 40px;
+  text-align: center;
+}
+.marketing-how ol {
+  display: flex;
+  padding: 0;
+  list-style: none;
+  gap: 24px;
+  margin-top: 60px;
+  text-align: left;
+}
+.marketing-how li {
+  flex: 1;
+  font-size: 16px;
+}
+.marketing-how li span {
+  display: block;
+  border-top: 1px solid var(--gold);
+  padding-top: 18px;
+  color: var(--gold);
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+.onboarding-preview {
+  padding: 40px;
+  background: var(--emerald);
+  border-radius: 32px;
+  transform: rotate(2deg);
+  max-width: 370px;
+}
+.onboarding-preview > span {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+}
+.onboarding-preview h3 {
+  font-size: 38px;
+  line-height: 1.15;
+  margin: 24px 0;
+}
+.onboarding-preview > div {
+  border: 1px solid #f7f3e955;
+  border-radius: 16px;
+  padding: 14px 18px;
+  margin: 12px 0;
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+}
+.onboarding-preview > div.selected {
+  background: var(--ivory);
+  color: var(--emerald);
+}
+.marketing-ivory {
+  max-width: none;
+  background: var(--ivory);
+  color: var(--charcoal);
+  padding: 90px max(40px, calc((100vw - 1120px) / 2));
+}
+.marketing-ivory > div > p:not(.marketing-eyebrow) {
+  color: var(--charcoal);
+}
+.marketing-ivory .marketing-eyebrow {
+  color: var(--emerald);
+}
+.marketing-note {
+  color: var(--emerald);
+  font-size: 12px;
+}
+.phone-progress {
+  height: 4px;
+  background: linear-gradient(to right, var(--gold) 30%, #1f1f1d22 30%);
+  margin-bottom: 28px;
+}
+.phone-arabic {
+  font-size: 70px;
+  text-align: center;
+  color: var(--emerald);
+  margin: 25px 0;
+}
+.phone-next {
+  background: var(--emerald);
+  color: var(--ivory);
+}
+.journey-path {
+  display: flex;
+  text-align: left;
+  gap: 30px;
+  margin: 60px 0 35px;
+}
+.journey-path > div {
+  flex: 1;
+  border-top: 1px solid var(--gold);
+  position: relative;
+  padding-top: 22px;
+}
+.journey-path span {
+  background: var(--emerald);
+  color: var(--gold);
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  margin-top: -40px;
+}
+.journey-path p {
+  color: var(--gold);
+  font-size: 11px;
+  margin-top: 24px;
+}
+.journey-path h3 {
+  font-size: 25px;
+  line-height: 1.2;
+}
+.phone-answer {
+  border: 1px solid #0f4d3c55;
+  border-radius: 16px;
+  padding: 24px 16px;
+  font-size: 15px;
+  margin: 30px 0;
+  min-height: 115px;
+}
+.phone-caption {
+  font-size: 10px;
+  display: block;
+  margin-top: 26px;
+  text-align: center;
+}
+.marketing-give {
+  padding: 85px 40px;
+  background: var(--emerald);
+  text-align: center;
+}
+.marketing-give p:not(.marketing-eyebrow),
+.marketing-trust > p:last-child {
+  max-width: 590px;
+  margin: 25px auto;
+}
+.marketing-give a {
+  color: var(--gold);
+}
+.marketing-download {
+  padding: 90px 30px 110px;
+  border-top: 1px solid var(--border);
+}
+.store-badges {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 30px 0 15px;
+}
+.store-badges span {
+  padding: 15px 23px;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  font-size: 14px;
+}
+.marketing-download > a {
+  color: var(--gold);
+}
+.marketing-footer {
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  flex-wrap: wrap;
+}
+@media (max-width: 760px) {
+  .marketing-nav {
+    padding: 20px;
+  }
+  .marketing-nav nav > a:not(.marketing-cta) {
+    display: none;
+  }
+  .marketing-nav .marketing-cta {
+    font-size: 11px;
+    padding: 12px 16px;
+  }
+  .marketing-hero,
+  .marketing-split {
+    grid-template-columns: 1fr;
+    padding: 45px 25px 65px;
+    gap: 45px;
+  }
+  .marketing h1 {
+    font-size: 58px;
+  }
+  .marketing-lead {
+    font-size: 16px;
+  }
+  .marketing-actions {
+    gap: 20px;
+    font-size: 12px;
+  }
+  .marketing-how,
+  .marketing-journeys,
+  .marketing-trust {
+    padding: 65px 25px;
+  }
+  .marketing-how ol {
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 35px;
+  }
+  .marketing-how li {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .marketing-how li span {
+    margin: 0;
+    border: 0;
+    padding: 0;
+  }
+  .onboarding-preview {
+    width: 100%;
+    justify-self: center;
+  }
+  .journey-path {
+    flex-direction: column;
+    gap: 45px;
+    margin-top: 55px;
+  }
+  .journey-path > div {
+    padding-left: 30px;
+    border-left: 1px solid var(--gold);
+    border-top: 0;
+  }
+  .journey-path span {
+    margin-left: -48px;
+    margin-top: 0;
+  }
+  .journey-path p {
+    margin-top: 12px;
+  }
+  .marketing-footer {
+    padding: 30px 25px;
+  }
+  .marketing-footer p {
+    width: 100%;
+  }
+  .store-badges {
+    flex-wrap: wrap;
+  }
+}

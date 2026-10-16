@@ -1,12 +1,16 @@
 export async function readProductRequest(
   request: Request,
   max = 12000,
+  allowNative = false,
 ): Promise<unknown> {
   const origin = request.headers.get("origin");
   const target = new URL(request.url);
   // Next's local listener may use 0.0.0.0 internally; the browser addresses Host.
   const host = request.headers.get("host") ?? target.host;
-  if (!origin || origin !== `${target.protocol}//${host}`)
+  if (
+    (!origin && !allowNative) ||
+    (origin && origin !== `${target.protocol}//${host}`)
+  )
     throw new Error("Invalid origin");
   if (!request.headers.get("content-type")?.startsWith("application/json"))
     throw new Error("JSON required");

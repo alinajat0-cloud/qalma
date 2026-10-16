@@ -1,5 +1,4 @@
-import { Onboarding } from "@/components/onboarding";
-export const metadata = { title: "Choose your learning interests" };
+import { DailyOnboarding } from "@/components/daily/app";
 export default function Page() {
-  return <Onboarding />;
+  return <DailyOnboarding />;
 }

@@ -12,5 +12,18 @@ export default defineConfig([
       ],
     },
   },
-  globalIgnores([".next/**", "next-env.d.ts"]),
+  {
+    files: ["apps/mobile/**/*.tsx", "apps/mobile/metro.config.js"],
+    rules: {
+      "@typescript-eslint/no-require-imports": "off",
+      "jsx-a11y/alt-text": "off",
+    },
+  },
+  globalIgnores([
+    ".next/**",
+    "next-env.d.ts",
+    "apps/mobile/node_modules/**",
+    "apps/mobile/.expo/**",
+    "apps/mobile/dist/**",
+  ]),
 ]);

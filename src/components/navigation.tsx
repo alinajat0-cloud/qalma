@@ -5,17 +5,12 @@ import { usePathname } from "next/navigation";
 import {
   HeartHandshake,
   House,
-  Compass,
   BookOpen,
-  MessageSquare,
   Library,
-  Sparkles,
   UserRound,
 } from "lucide-react";
 const items = [
-  { href: "/home", name: "Home", icon: House },
-  { href: "/ask", name: "Ask", icon: Sparkles },
-  { href: "/explore", name: "Explore", icon: Compass },
+  { href: "/home", name: "Today", icon: House },
   { href: "/learn", name: "Learn", icon: BookOpen },
   { href: "/library", name: "Library", icon: Library },
   { href: "/give", name: "Give", icon: HeartHandshake },
@@ -29,10 +24,7 @@ export function Navigation({
 }) {
   const pathname = usePathname();
   const links = secondary
-    ? [
-        { href: "/my-qalma", name: "My Qalma", icon: UserRound },
-        { href: "/community", name: "Discussion", icon: MessageSquare },
-      ]
+    ? [{ href: "/my-qalma", name: "My Qalma", icon: UserRound }]
     : items;
   return (
     <nav

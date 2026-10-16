@@ -7,3 +7,5 @@ node_modules
 *.tsbuildinfo
 docs/*-preview.jpg
 .qalma
+
+apps/mobile

@@ -43,12 +43,23 @@ export function buildProfile(
 export function finishLesson(state: LearningState, lessonId: string) {
   const lesson = lessons.find((l) => l.id === lessonId);
   if (!lesson) throw new Error("Unknown lesson");
-  return completeLesson(state, lesson.id, lesson.journey, lesson.term.id);
+  if (state.completedLessons[lesson.id]) return state;
+  const next = completeLesson(state, lesson.id, lesson.journey, lesson.term.id);
+  const due = next.reviewQueue.find((q) => q.conceptId === lesson.term.id)!.due;
+  return {
+    ...next,
+    reviewQueue: [
+      ...next.reviewQueue,
+      ...lesson.conceptIds
+        .filter((id) => !next.reviewQueue.some((q) => q.conceptId === id))
+        .map((conceptId) => ({ conceptId, due, interval: 1 })),
+    ],
+  };
 }
 export function review(
   state: LearningState,
   conceptId: string,
-  confidence: "revisit" | "comfortable",
+  confidence: "revisit" | "mostly" | "comfortable",
 ) {
   if (!state.reviewQueue.some((q) => q.conceptId === conceptId))
     throw new Error("Concept is not in your review queue");
@@ -77,3 +88,64 @@ export interface LearningRepository {
     state: LearningState,
   ): Promise<void>;
 }
+
+export function journeyStages(journey: Journey, state: LearningState) {
+  const stageTitles: Record<string, string[]> = {
+    foundations: [
+      "Belief and belonging",
+      "Oneness and intention",
+      "Excellence in practice",
+    ],
+    hadith: [
+      "Reports and prophetic practice",
+      "Chains and texts",
+      "Understanding reliability",
+    ],
+    schools: [
+      "Schools and interpretation",
+      "Reasoning and analogy",
+      "Agreement and its scope",
+    ],
+    character: [
+      "Sincerity and patience",
+      "Reliance and remembrance",
+      "Reflecting on action",
+    ],
+  };
+  const titles = stageTitles[journey.id] ?? ["Begin", "Connect", "Review"];
+  return [[0, 1], [2, 3], [4]].map((indexes, index) => {
+    const rows = lessons.filter(
+      (l) => l.journey === journey.id && indexes.includes(l.index),
+    );
+    const done = rows.filter((l) => state.completedLessons[l.id]).length;
+    return {
+      id: `${journey.id}-${index}`,
+      title: titles[index],
+      lessons: rows,
+      done,
+      total: rows.length,
+      complete: done === rows.length,
+    };
+  });
+}
+export function learningReason(
+  profile: PersonalLearningProfile,
+  state: LearningState,
+) {
+  const j =
+    journeys.find((j) => j.id === profile.primaryJourney) ?? journeys[0];
+  if ((state.journeyProgress[j.id] ?? 0) > 0)
+    return `Continuing your ${j.subject} Journey`;
+  return profile.interests.includes(j.subject)
+    ? `Because you chose ${j.subject}`
+    : "A foundations-first starting point; you can choose another Journey.";
+}
+export function memoryConcepts(state: LearningState) {
+  return [...new Set(state.reviewQueue.map((q) => q.conceptId))];
+}
+export const confidenceLabels = {
+  revisit: "Needs another look",
+  mostly: "Mostly there",
+  comfortable: "Comfortable",
+} as const;
+export type Confidence = keyof typeof confidenceLabels;

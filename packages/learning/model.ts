@@ -20,7 +20,7 @@ export const stateSchema = z.object({
     z.string(),
     z.object({
       reviews: z.number(),
-      confidence: z.enum(["revisit", "comfortable"]),
+      confidence: z.enum(["revisit", "mostly", "comfortable"]),
     }),
   ),
   weakConcepts: z.array(z.string()),
@@ -35,7 +35,7 @@ export const stateSchema = z.object({
     z.object({
       conceptId: z.string(),
       at: z.string(),
-      confidence: z.enum(["revisit", "comfortable"]),
+      confidence: z.enum(["revisit", "mostly", "comfortable"]),
     }),
   ),
 });
@@ -106,18 +106,20 @@ export function completeLesson(
 export function reviewConcept(
   state: LearningState,
   id: string,
-  confidence: "revisit" | "comfortable",
+  confidence: "revisit" | "mostly" | "comfortable",
   at = new Date(),
 ): LearningState {
   const old = state.reviewQueue.find((q) => q.conceptId === id);
   const interval =
     confidence === "revisit"
       ? 1
-      : old?.interval === 1
-        ? 3
-        : old?.interval === 3
-          ? 7
-          : 14;
+      : confidence === "mostly"
+        ? 2
+        : old?.interval === 1
+          ? 3
+          : old?.interval === 3
+            ? 7
+            : 14;
   const due = new Date(at);
   due.setDate(due.getDate() + interval);
   return {

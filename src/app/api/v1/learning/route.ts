@@ -25,7 +25,7 @@ const command = z.discriminatedUnion("action", [
   z.object({
     action: z.literal("review"),
     conceptId: z.string(),
-    confidence: z.enum(["revisit", "comfortable"]),
+    confidence: z.enum(["revisit", "mostly", "comfortable"]),
     state: stateSchema,
   }),
 ]);

@@ -1,3 +1,5 @@
+import type { LessonBlock } from "./lesson-blocks";
+import { representativeLessons } from "./representative-lessons";
 import { glossary } from "./glossary";
 export const journeys = [
   {
@@ -48,6 +50,36 @@ export const lessons = journeys.flatMap((j) =>
       title: `Understanding ${term.title}`,
       minutes: 5,
       question: `How would you explain ${term.title} to someone encountering it for the first time?`,
+      conceptIds: [id],
+      blocks: [
+        {
+          id: "opening",
+          type: "openingQuestion",
+          title: `Where does ${term.title} fit?`,
+          body: "Start with the idea, then connect it to a situation you recognise.",
+        },
+        { id: "term", type: "keyTerm", conceptId: id },
+        {
+          id: "reflection",
+          type: "reflection",
+          title: "Make a connection",
+          body: `Where might the distinction in this explanation of ${term.title} be useful? Write an example or a question you still have.`,
+        },
+        {
+          id: "context",
+          type: "sourceContext",
+          title: "Read with context",
+          body: term.usageNote,
+          sourceIds: term.sourceIds,
+        },
+        {
+          id: "recall",
+          type: "shortRecall",
+          title: `How would you explain ${term.title} in your own words?`,
+          reference: term.meaning,
+        },
+      ] as LessonBlock[],
+      ...representativeLessons[`${j.id}-${id}`],
     };
   }),
 );

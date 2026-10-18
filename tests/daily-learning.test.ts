@@ -5,7 +5,11 @@ import {
   emptyState,
   stateSchema,
 } from "../src/lib/daily/model";
-import { journeys, lessons, recommendJourney } from "../src/lib/daily/curriculum";
+import {
+  journeys,
+  lessons,
+  recommendJourney,
+} from "../src/lib/daily/curriculum";
 describe("daily learning progression", () => {
   it("has four complete five-lesson journeys with source-backed concepts", () => {
     expect(journeys).toHaveLength(4);
@@ -43,9 +47,9 @@ describe("daily learning progression", () => {
       "islam",
     );
     s = reviewConcept(s, "islam", "comfortable");
-    expect(s.reviewQueue[0].interval).toBe(3);
+    expect(s.reviewQueue[0].interval).toBe(1);
     s = reviewConcept(s, "islam", "comfortable");
-    expect(s.reviewQueue[0].interval).toBe(7);
+    expect(s.reviewQueue[0].interval).toBe(6);
     s = reviewConcept(s, "islam", "revisit");
     expect(s.reviewQueue[0].interval).toBe(1);
     expect(s.weakConcepts).toContain("islam");

@@ -1,93 +1,32 @@
-export const questions = [
-  {
-    key: "relationshipToIslam",
-    title: "Where are you starting from?",
-    note: "Every beginning belongs here. This never determines what you believe.",
-    options: [
-      "New/revert to Islam",
-      "Raised Muslim",
-      "Exploring Islam",
-      "Prefer not to say",
-    ],
-  },
+export const questions: {
+  key: string;
+  title: string;
+  note: string;
+  options: string[];
+  multi?: boolean;
+}[] = [
   {
     key: "ageRange",
-    title: "What is your age range?",
-    note: "A broad guide to a comfortable learning experience.",
-    options: [
-      "Under 18",
-      "18–24",
-      "25–34",
-      "35–49",
-      "50+",
-      "Prefer not to say",
-    ],
+    title: "A little learning, every day.",
+    note: "This first Qalma beta is for adults aged 18 and over.",
+    options: ["I am 18 or older"],
   },
   {
-    key: "knowledgeLevel",
-    title: "What feels closest to you?",
-    note: "Starting out: meet the basics. Foundations: connect familiar ideas. Intermediate: explore distinctions. Advanced: deepen and revisit.",
-    options: [
-      "Starting out",
-      "Building foundations",
-      "Intermediate",
-      "Advanced",
-    ],
+    key: "contentDepth",
+    title: "How would you like ideas explained?",
+    note: "Foundation uses concise explanations and examples. Deeper adds comparisons and source context. Available first in selected Hadith and Fiqh lessons.",
+    options: ["Foundation", "Deeper"],
   },
   {
-    key: "goals",
-    title: "What brings you to Qalma?",
-    note: "Choose a few things you want to make room for.",
-    multi: true,
-    options: [
-      "Understand Islam properly",
-      "Strengthen my foundations",
-      "Learn Islamic history",
-      "Understand Qur’an better",
-      "Learn hadith",
-      "Understand different schools of thought",
-      "Build Islamic vocabulary",
-      "Explore theology and philosophy",
-      "Learn more consistently",
-      "Remember what I learn",
-    ],
+    key: "newToTerminology",
+    title: "Make room for unfamiliar words.",
+    note: "Choose inline definitions before meeting new Islamic terms. You can change this later.",
+    options: ["Introduce terms gradually", "Familiar with the terms"],
   },
   {
     key: "interests",
-    title: "What sparks your curiosity?",
-    note: "You can change your focus whenever you like.",
-    multi: true,
-    options: [
-      "Foundations",
-      "Qur’an",
-      "Hadith",
-      "Islamic History",
-      "Theology",
-      "Fiqh & Madhhabs",
-      "Spirituality",
-      "Philosophy",
-      "Arabic / Islamic vocabulary",
-      "Muslim civilisation",
-      "Contemporary issues",
-    ],
-  },
-  {
-    key: "dailyMinutes",
-    title: "A little time, just for learning.",
-    note: "Choose a pace that fits your day. There is no penalty for missing a day.",
-    options: ["5 minutes", "10 minutes", "15 minutes", "20+ minutes"],
-  },
-  {
-    key: "optionalRegions",
-    title: "Any places close to your heart?",
-    note: "Optional country, region, heritage or place of interest. Used only for cultural and historical recommendations, never to infer beliefs.",
-    options: [],
-  },
-  {
-    key: "learningStyles",
-    title: "How do you like to learn?",
-    note: "Optional. Short reading and recall are available now; audio and other formats are future preferences.",
-    multi: true,
-    options: ["Visual", "Short reading", "Quizzes", "Audio", "Mixed"],
+    title: "Where would you like to begin?",
+    note: "Your choice selects your starting Journey.",
+    options: ["Foundations", "Hadith", "Fiqh & Madhhabs", "Spirituality"],
   },
 ];

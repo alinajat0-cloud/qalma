@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Image, Linking, Share, Text, View } from "react-native";
 import { previewAppeals } from "../../../../../packages/giving/appeals";
 import {
-  checkoutUrl,
+  donationUrl,
   progressPercent,
   type Fundraiser,
 } from "../../../../../packages/giving/model";
@@ -43,7 +43,7 @@ export default function Give() {
     };
   }, []);
   const f = campaigns[index],
-    url = f ? checkoutUrl(f) : null,
+    url = f ? donationUrl(f, status) : null,
     percent = f ? progressPercent(f) : null;
   async function open(url: string) {
     try {
@@ -111,6 +111,12 @@ export default function Give() {
               Current fundraising totals and impact estimates are available from
               the provider.
             </Text>
+          )}
+          {!url && (
+            <Body>
+              This appeal is a preview. Giving is unavailable until current
+              editorial approval is confirmed.
+            </Body>
           )}
           {url && (
             <Button

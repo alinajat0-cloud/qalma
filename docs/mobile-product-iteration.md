@@ -29,3 +29,5 @@ Native bundle export verifies compilation, not physical-device behaviour. Physic
 - Campaigns fall back to pending-review demo listings if unconfigured/unavailable. Remote success/error paths are unit-tested; no hosted credentials were provisioned.
 - Existing mobile dependency audit reports 26 advisories (7 moderate, 19 high); resolve before a store release.
 - Marketing site and existing public deployment are not a native app delivery channel. This iteration does not change the landing design.
+
+The next iteration is documented in [adaptive-learning-iteration.md](./adaptive-learning-iteration.md): migrated preferences, teaching variants, resume, shared scheduling and constrained Tutor support.

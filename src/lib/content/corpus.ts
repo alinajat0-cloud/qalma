@@ -1,4 +1,5 @@
 import seed from "./seed.json";
+import canonicalSources from "../../../packages/learning/sources.json";
 import {
   sourceSchema,
   type Topic,
@@ -6,7 +7,7 @@ import {
   type ReadingPath,
 } from "./types";
 import { orderByAuthority } from "./classify";
-export const sources = seed.sources.map((s) => sourceSchema.parse(s));
+export const sources = canonicalSources.map((s) => sourceSchema.parse(s));
 export const topics: Topic[] = seed.topics;
 export const briefs: Brief[] = seed.briefs as Brief[];
 export const readingPaths: ReadingPath[] = seed.paths;

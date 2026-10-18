@@ -24,6 +24,14 @@ export default function Onboarding() {
     (): Record<string, string[]> =>
       d.profile
         ? {
+            contentDepth: [
+              d.profile.contentDepth === "deeper" ? "Deeper" : "Foundation",
+            ],
+            newToTerminology: [
+              d.profile.newToTerminology
+                ? "Introduce terms gradually"
+                : "Familiar with the terms",
+            ],
             relationshipToIslam: [d.profile.relationshipToIslam],
             ageRange: [d.profile.ageRange],
             knowledgeLevel: [d.profile.knowledgeLevel],
@@ -112,8 +120,12 @@ export default function Onboarding() {
           <Kicker>YOUR QALMA PATH IS READY</Kicker>
           <Title>A clear place to start.</Title>
           <View style={styles.hero}>
-            <Text style={styles.heading}>{profile.dailyMinutes} min/day</Text>
-            <Body>{profile.knowledgeLevel}</Body>
+            <Text style={styles.heading}>Short lessons, one at a time</Text>
+            <Body>
+              {profile.contentDepth === "deeper"
+                ? "Deeper explanations"
+                : "Foundation explanations"}
+            </Body>
             <Kicker>YOUR FOCUS</Kicker>
             <Body>{profile.interests.join(" · ") || "Foundations"}</Body>
             <Kicker>STARTING JOURNEY</Kicker>
@@ -126,7 +138,7 @@ export default function Onboarding() {
               : "Start with foundations while we build more subjects. You can choose another Journey at any time."}
           </Text>
           <Button
-            label={d.busy ? "Saving your path…" : "Begin my first lesson"}
+            label={d.busy ? "Saving your path…" : "Start with one question"}
             disabled={d.busy}
             onPress={() => {
               void begin();

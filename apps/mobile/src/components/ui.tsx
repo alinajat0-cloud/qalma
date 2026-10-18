@@ -75,11 +75,13 @@ export function Button({
   label,
   onPress,
   secondary = false,
+  compact = false,
   disabled = false,
 }: {
   label: string;
   onPress: () => void;
   secondary?: boolean;
+  compact?: boolean;
   disabled?: boolean;
 }) {
   return (
@@ -91,6 +93,12 @@ export function Button({
       style={({ pressed }) => [
         styles.button,
         secondary && styles.secondary,
+        compact && {
+          alignSelf: "flex-start",
+          minHeight: 44,
+          borderWidth: 0,
+          paddingVertical: 8,
+        },
         (pressed || disabled) && { opacity: 0.55 },
       ]}
     >

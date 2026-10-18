@@ -71,9 +71,11 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
     lock.current = true;
     setBusy(true);
     try {
-      const next = fn(current.current);
-      profileSchema.nullable().parse(next.profile);
-      stateSchema.parse(next.state);
+      const candidate = fn(current.current);
+      const next = {
+        profile: profileSchema.nullable().parse(candidate.profile),
+        state: stateSchema.parse(candidate.state),
+      };
       await AsyncStorage.setItem("qalma.learning.v1", JSON.stringify(next));
       current.current = next;
       setData(next);

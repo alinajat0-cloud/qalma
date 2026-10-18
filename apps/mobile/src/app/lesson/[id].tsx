@@ -1,7 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Text } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
-import { finishLesson, lessons } from "../../../../../packages/learning";
+import {
+  finishLesson,
+  resolveLesson,
+  resumeLesson,
+} from "../../../../../packages/learning";
 import { useLearning } from "../../state/learning";
 import {
   Screen,
@@ -18,9 +22,64 @@ export default function Lesson() {
 }
 function Player({ id }: { id: string }) {
   const d = useLearning(),
-    lesson = lessons.find((l) => l.id === id);
-  const [step, setStep] = useState(0),
+    active = resumeLesson(d.state),
+    preferences =
+      active?.lessonId === id
+        ? {
+            contentDepth: active.depth,
+            newToTerminology: active.newToTerminology,
+          }
+        : {
+            contentDepth: d.profile?.contentDepth ?? "foundation",
+            newToTerminology: d.profile?.newToTerminology ?? true,
+          },
+    lesson = resolveLesson(id, preferences);
+  const [step, setStep] = useState(() =>
+      Math.max(
+        0,
+        lesson?.blocks.findIndex(
+          (b) => active?.lessonId === id && b.id === active.blockId,
+        ) ?? 0,
+      ),
+    ),
     [answered, setAnswered] = useState(false);
+  useEffect(() => {
+    if (!lesson || d.state.completedLessons[id] || active?.lessonId === id)
+      return;
+    void d.update((old) => ({
+      ...old,
+      state: {
+        ...old.state,
+        activeLesson: {
+          lessonId: id,
+          blockId: lesson.blocks[0].id,
+          depth: preferences.contentDepth,
+          newToTerminology: preferences.newToTerminology,
+        },
+      },
+    }));
+    // Capture the session representation once; progress changes are saved before navigation.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id]);
+  async function move(position: number) {
+    if (!lesson) return;
+    const ok = await d.update((old) => ({
+      ...old,
+      state: {
+        ...old.state,
+        activeLesson: {
+          lessonId: id,
+          blockId: lesson.blocks[position].id,
+          depth: preferences.contentDepth,
+          newToTerminology: preferences.newToTerminology,
+        },
+      },
+    }));
+    if (ok) {
+      setStep(position);
+      setAnswered(false);
+    }
+  }
   if (!lesson)
     return (
       <Screen back>
@@ -33,8 +92,7 @@ function Player({ id }: { id: string }) {
     );
   async function next() {
     if (step < lesson!.blocks.length - 1) {
-      setStep(step + 1);
-      setAnswered(false);
+      await move(step + 1);
     } else {
       const ok = await d.update((old) => ({
         ...old,
@@ -52,6 +110,12 @@ function Player({ id }: { id: string }) {
       <LessonBlockView
         key={block.id}
         block={block}
+        tutorContext={{
+          lessonId: id,
+          blockId: block.id,
+          sourceIds: lesson.sourceIds,
+          ...preferences,
+        }}
         onReady={() => setAnswered(true)}
       />
       <Button
@@ -71,15 +135,16 @@ function Player({ id }: { id: string }) {
         <Button
           label="Previous idea"
           secondary
+          compact
           onPress={() => {
-            setStep(step - 1);
-            setAnswered(false);
+            void move(step - 1);
           }}
         />
       )}
       <Button
         label={d.state.savedItems.includes(id) ? "Saved ✓" : "Save this lesson"}
         secondary
+        compact
         disabled={d.busy}
         onPress={() => {
           void d.update((old) => ({
@@ -96,6 +161,7 @@ function Player({ id }: { id: string }) {
       <Button
         label="Leave lesson"
         secondary
+        compact
         onPress={() => router.replace("/(tabs)")}
       />
       <Text style={styles.note}>

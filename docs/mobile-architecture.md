@@ -22,3 +22,7 @@ Recall is honest self-review, with a reference explanation and self-reported con
 Web: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`.
 Mobile: `npm run typecheck` in apps/mobile; `npx expo export --platform ios --platform android`.
 The Expo install reported 26 transitive advisories (7 moderate, 19 high), involving braces, node-forge and uuid chains. Suggested automatic fixes downgrade the framework; no forced downgrade was applied. Resolve before a store release.
+
+## Adaptive update — 18 October 2026
+
+[Adaptive learning](./adaptive-learning-iteration.md) supersedes earlier fixed review intervals. Source records and reading editions now have shared ownership. See [contextual Tutor](./mobile-tutor-integration.md) for authentication, evaluation and release boundaries.

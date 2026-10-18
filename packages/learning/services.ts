@@ -15,9 +15,11 @@ export function today(
   return {
     journey,
     nextLesson:
+      lessons.find((l) => l.id === resumeLesson(state)?.lessonId) ??
       lessons.find(
         (l) => l.journey === journey.id && !state.completedLessons[l.id],
-      ) ?? null,
+      ) ??
+      null,
     due: state.reviewQueue.filter((q) => new Date(q.due) <= now),
   };
 }
@@ -26,7 +28,12 @@ export function buildProfile(
 ): PersonalLearningProfile {
   const primaryJourney = recommendJourney(answers.interests ?? []);
   return {
-    version: 1,
+    version: 2,
+    learnerStage: "adult",
+    contentDepth:
+      answers.contentDepth?.[0] === "Deeper" ? "deeper" : "foundation",
+    newToTerminology:
+      answers.newToTerminology?.[0] !== "Familiar with the terms",
     relationshipToIslam:
       answers.relationshipToIslam?.[0] ?? "Prefer not to say",
     ageRange: answers.ageRange?.[0] ?? "Prefer not to say",
@@ -149,3 +156,23 @@ export const confidenceLabels = {
   comfortable: "Comfortable",
 } as const;
 export type Confidence = keyof typeof confidenceLabels;
+
+export function resumeLesson(state: LearningState) {
+  const active = state.activeLesson;
+  return active && !state.completedLessons[active.lessonId] ? active : null;
+}
+export function discovery(
+  profile: PersonalLearningProfile,
+  state: LearningState,
+) {
+  const preferred = lessons.filter((l) => l.journey === profile.primaryJourney);
+  return (
+    lessons.find((l) =>
+      l.conceptIds.some((id) => state.weakConcepts.includes(id)),
+    ) ??
+    lessons.find((l) => state.savedItems.includes(l.id)) ??
+    preferred.find((l) => !state.completedLessons[l.id]) ??
+    preferred[0] ??
+    lessons[0]
+  );
+}

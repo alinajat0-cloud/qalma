@@ -1,6 +1,6 @@
 import { sources, briefs, topics } from "../content/corpus";
 import { glossary } from "../learning/glossary";
-import editions from "../reading/editions.json";
+import editions from "../../../packages/learning/reading-editions.json";
 import { conceptAliases } from "../content/ontology";
 import {
   traditions,

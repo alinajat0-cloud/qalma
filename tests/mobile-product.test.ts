@@ -63,7 +63,7 @@ describe("mobile curriculum and memory", () => {
       "mostly",
     );
     expect(s.reviewQueue.find((q) => q.conceptId === "isnad")?.interval).toBe(
-      2,
+      1,
     );
     expect(stateSchema.safeParse(s).success).toBe(true);
     const p = buildProfile({ interests: ["Hadith"] });

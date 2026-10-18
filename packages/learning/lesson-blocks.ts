@@ -93,16 +93,10 @@ export type TutorAction =
   | "evaluateRecall"
   | "askFollowUp"
   | "identifyMisconception";
-export interface LessonTutorRequest {
-  action: TutorAction;
-  lessonId: string;
-  blockId: string;
-  sourceIds: string[];
-  learnerText?: string;
-}
+export type LessonTutorRequest =
+  import("./tutor-contract").ContextualTutorRequest;
 export interface LessonTutor {
   respond(
     request: LessonTutorRequest,
-  ): Promise<{ text: string; sourceIds: string[]; needsScholar: boolean }>;
+  ): Promise<import("./tutor-contract").ContextualTutorResponse>;
 }
-// A contract only: no provider, SDK or model call is connected.

@@ -168,9 +168,9 @@ describe("Grounded recall", () => {
   it("schedules from user rating and adjusts later successful reviews", () => {
     const q = createRecall(brief, undefined, now)[0];
     const next = scheduleRecall(q, "Got it", now);
-    expect(next.interval).toBe(7);
-    expect(next.due).toBe("2026-10-16T12:00:00.000Z");
-    expect(scheduleRecall(next, "Easy", now).interval).toBe(14);
+    expect(next.interval).toBe(1);
+    expect(next.due).toBe("2026-10-10T12:00:00.000Z");
+    expect(scheduleRecall(next, "Easy", now).interval).toBe(6);
     expect(scheduleRecall(next, "Review again", now).interval).toBe(1);
   });
 });

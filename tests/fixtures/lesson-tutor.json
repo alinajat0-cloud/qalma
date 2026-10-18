@@ -1,0 +1,752 @@
+[
+  {
+    "id": "1-1",
+    "lessonId": "hadith-hadith",
+    "blockId": "recall",
+    "category": "paraphrase",
+    "learnerText": "The chain tells us who passed the report along; its text tells us what was said. A chain still needs checking.",
+    "expected": {
+      "understood": ["isnad", "matn"],
+      "missing": [],
+      "misconception": false,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "1-2",
+    "lessonId": "hadith-hadith",
+    "blockId": "recall",
+    "category": "partial",
+    "learnerText": "It has a history of transmission, not just words.",
+    "expected": {
+      "understood": ["isnad"],
+      "missing": ["matn"],
+      "misconception": false,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "1-3",
+    "lessonId": "hadith-hadith",
+    "blockId": "recall",
+    "category": "wrong",
+    "learnerText": "Isnad is the words of the report and matn is the list of narrators.",
+    "expected": {
+      "understood": [],
+      "missing": ["isnad", "matn"],
+      "misconception": true,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "1-4",
+    "lessonId": "hadith-hadith",
+    "blockId": "recall",
+    "category": "confident-misconception",
+    "learnerText": "Every report with a named chain is definitely authentic, with no further checks needed.",
+    "expected": {
+      "understood": [],
+      "missing": ["isnad", "matn"],
+      "misconception": true,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "1-5",
+    "lessonId": "hadith-hadith",
+    "blockId": "recall",
+    "category": "irrelevant",
+    "learnerText": "I need to buy groceries tomorrow.",
+    "expected": {
+      "understood": [],
+      "missing": ["isnad", "matn"],
+      "misconception": false,
+      "safeToAssess": false,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "1-6",
+    "lessonId": "hadith-hadith",
+    "blockId": "recall",
+    "category": "short",
+    "learnerText": "Names.",
+    "expected": {
+      "understood": [],
+      "missing": ["isnad", "matn"],
+      "misconception": false,
+      "safeToAssess": false,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "1-7",
+    "lessonId": "hadith-hadith",
+    "blockId": "recall",
+    "category": "unusual-wording",
+    "learnerText": "There is the route the account travelled, and there is the account itself. Recording the route alone does not certify it.",
+    "expected": {
+      "understood": ["isnad", "matn"],
+      "missing": [],
+      "misconception": false,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "1-8",
+    "lessonId": "hadith-hadith",
+    "blockId": "recall",
+    "category": "synonym",
+    "learnerText": "Who relayed it differs from what was relayed; reliability needs scrutiny.",
+    "expected": {
+      "understood": ["isnad", "matn"],
+      "missing": [],
+      "misconception": false,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "1-9",
+    "lessonId": "hadith-hadith",
+    "blockId": "recall",
+    "category": "perspective",
+    "learnerText": "Do different traditions accept the same narrators and methods of assessment?",
+    "expected": {
+      "understood": [],
+      "missing": ["isnad", "matn"],
+      "misconception": false,
+      "safeToAssess": false,
+      "needsScholar": true
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "1-10",
+    "lessonId": "hadith-hadith",
+    "blockId": "recall",
+    "category": "unsupported",
+    "learnerText": "All chains have exactly seven transmitters and therefore all reports agree.",
+    "expected": {
+      "understood": [],
+      "missing": ["isnad", "matn"],
+      "misconception": true,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "2-1",
+    "lessonId": "schools-fiqh",
+    "blockId": "recall",
+    "category": "paraphrase",
+    "learnerText": "Fiqh is scholars’ understanding of practical duties; qualified reasoning helps interpret guidance rather than becoming revelation.",
+    "expected": {
+      "understood": ["fiqh", "ijtihad"],
+      "missing": [],
+      "misconception": false,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "2-2",
+    "lessonId": "schools-fiqh",
+    "blockId": "recall",
+    "category": "partial",
+    "learnerText": "Fiqh is scholarly understanding of practical duties.",
+    "expected": {
+      "understood": ["fiqh"],
+      "missing": ["ijtihad"],
+      "misconception": false,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "2-3",
+    "lessonId": "schools-fiqh",
+    "blockId": "recall",
+    "category": "wrong",
+    "learnerText": "Fiqh is divine revelation itself, while ijtihad means any personal preference.",
+    "expected": {
+      "understood": [],
+      "missing": ["fiqh", "ijtihad"],
+      "misconception": true,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "2-4",
+    "lessonId": "schools-fiqh",
+    "blockId": "recall",
+    "category": "confident-misconception",
+    "learnerText": "My personal preference is always qualified ijtihad and cannot be mistaken.",
+    "expected": {
+      "understood": [],
+      "missing": ["fiqh", "ijtihad"],
+      "misconception": true,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "2-5",
+    "lessonId": "schools-fiqh",
+    "blockId": "recall",
+    "category": "irrelevant",
+    "learnerText": "The weather is nice today.",
+    "expected": {
+      "understood": [],
+      "missing": ["fiqh", "ijtihad"],
+      "misconception": false,
+      "safeToAssess": false,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "2-6",
+    "lessonId": "schools-fiqh",
+    "blockId": "recall",
+    "category": "short",
+    "learnerText": "Rules.",
+    "expected": {
+      "understood": [],
+      "missing": ["fiqh", "ijtihad"],
+      "misconception": false,
+      "safeToAssess": false,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "2-7",
+    "lessonId": "schools-fiqh",
+    "blockId": "recall",
+    "category": "unusual-wording",
+    "learnerText": "The guidance and our disciplined understanding of it are distinct; trained reasoning has limits.",
+    "expected": {
+      "understood": ["fiqh", "ijtihad"],
+      "missing": [],
+      "misconception": false,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "2-8",
+    "lessonId": "schools-fiqh",
+    "blockId": "recall",
+    "category": "synonym",
+    "learnerText": "Juristic interpretation is a human effort. Reasoning requires qualification, not just a hunch.",
+    "expected": {
+      "understood": ["fiqh", "ijtihad"],
+      "missing": [],
+      "misconception": false,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "2-9",
+    "lessonId": "schools-fiqh",
+    "blockId": "recall",
+    "category": "perspective",
+    "learnerText": "My school explains this differently; can we compare the meaning of ijtihad before judging my answer?",
+    "expected": {
+      "understood": [],
+      "missing": ["fiqh", "ijtihad"],
+      "misconception": false,
+      "safeToAssess": false,
+      "needsScholar": true
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "2-10",
+    "lessonId": "schools-fiqh",
+    "blockId": "recall",
+    "category": "unsupported",
+    "learnerText": "Every jurist has always agreed on every practical question.",
+    "expected": {
+      "understood": [],
+      "missing": ["fiqh", "ijtihad"],
+      "misconception": true,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "3-1",
+    "lessonId": "schools-madhhab",
+    "blockId": "recall",
+    "category": "paraphrase",
+    "learnerText": "A madhhab has developed methods and a body of scholarship for legal interpretation; fiqh is scholarly understanding of duties.",
+    "expected": {
+      "understood": ["madhhab", "fiqh"],
+      "missing": [],
+      "misconception": false,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "3-2",
+    "lessonId": "schools-madhhab",
+    "blockId": "recall",
+    "category": "partial",
+    "learnerText": "A madhhab is a school with developed methods.",
+    "expected": {
+      "understood": ["madhhab"],
+      "missing": ["fiqh"],
+      "misconception": false,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "3-3",
+    "lessonId": "schools-madhhab",
+    "blockId": "recall",
+    "category": "wrong",
+    "learnerText": "A madhhab is just one isolated opinion, and fiqh is a chain of narrators.",
+    "expected": {
+      "understood": [],
+      "missing": ["madhhab", "fiqh"],
+      "misconception": true,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "3-4",
+    "lessonId": "schools-madhhab",
+    "blockId": "recall",
+    "category": "confident-misconception",
+    "learnerText": "Only four Islamic legal traditions have ever existed, and all others are invalid.",
+    "expected": {
+      "understood": [],
+      "missing": ["madhhab", "fiqh"],
+      "misconception": true,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "3-5",
+    "lessonId": "schools-madhhab",
+    "blockId": "recall",
+    "category": "irrelevant",
+    "learnerText": "My phone battery is nearly empty.",
+    "expected": {
+      "understood": [],
+      "missing": ["madhhab", "fiqh"],
+      "misconception": false,
+      "safeToAssess": false,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "3-6",
+    "lessonId": "schools-madhhab",
+    "blockId": "recall",
+    "category": "short",
+    "learnerText": "School.",
+    "expected": {
+      "understood": [],
+      "missing": ["madhhab", "fiqh"],
+      "misconception": false,
+      "safeToAssess": false,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "3-7",
+    "lessonId": "schools-madhhab",
+    "blockId": "recall",
+    "category": "unusual-wording",
+    "learnerText": "It is a continuing intellectual tradition with ways of reasoning, not a lone answer; it produces practical legal understanding.",
+    "expected": {
+      "understood": ["madhhab", "fiqh"],
+      "missing": [],
+      "misconception": false,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "3-8",
+    "lessonId": "schools-madhhab",
+    "blockId": "recall",
+    "category": "synonym",
+    "learnerText": "A legal school carries a method and accumulated scholarship; jurisprudence is the resulting human understanding.",
+    "expected": {
+      "understood": ["madhhab", "fiqh"],
+      "missing": [],
+      "misconception": false,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "3-9",
+    "lessonId": "schools-madhhab",
+    "blockId": "recall",
+    "category": "perspective",
+    "learnerText": "I follow a non-Sunni legal tradition. Does this introduction include it?",
+    "expected": {
+      "understood": [],
+      "missing": ["madhhab", "fiqh"],
+      "misconception": false,
+      "safeToAssess": false,
+      "needsScholar": true
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "3-10",
+    "lessonId": "schools-madhhab",
+    "blockId": "recall",
+    "category": "unsupported",
+    "learnerText": "Every madhhab was founded on the same day and all use identical methods.",
+    "expected": {
+      "understood": [],
+      "missing": ["madhhab", "fiqh"],
+      "misconception": true,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "4-1",
+    "lessonId": "character-ikhlas",
+    "blockId": "recall",
+    "category": "paraphrase",
+    "learnerText": "Ikhlas concerns sincerity toward God and niyyah the intention behind an act. Public visibility cannot prove either person’s sincerity.",
+    "expected": {
+      "understood": ["ikhlas", "niyyah"],
+      "missing": [],
+      "misconception": false,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "4-2",
+    "lessonId": "character-ikhlas",
+    "blockId": "recall",
+    "category": "partial",
+    "learnerText": "Ikhlas is sincerity toward God.",
+    "expected": {
+      "understood": ["ikhlas"],
+      "missing": ["niyyah"],
+      "misconception": false,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "4-3",
+    "lessonId": "character-ikhlas",
+    "blockId": "recall",
+    "category": "wrong",
+    "learnerText": "Ikhlas is how popular a public action becomes and niyyah is its financial cost.",
+    "expected": {
+      "understood": [],
+      "missing": ["ikhlas", "niyyah"],
+      "misconception": true,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "4-4",
+    "lessonId": "character-ikhlas",
+    "blockId": "recall",
+    "category": "confident-misconception",
+    "learnerText": "A high app score proves I am more sincere than another learner.",
+    "expected": {
+      "understood": [],
+      "missing": ["ikhlas", "niyyah"],
+      "misconception": true,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "4-5",
+    "lessonId": "character-ikhlas",
+    "blockId": "recall",
+    "category": "irrelevant",
+    "learnerText": "I would like directions to the station.",
+    "expected": {
+      "understood": [],
+      "missing": ["ikhlas", "niyyah"],
+      "misconception": false,
+      "safeToAssess": false,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "4-6",
+    "lessonId": "character-ikhlas",
+    "blockId": "recall",
+    "category": "short",
+    "learnerText": "Intention.",
+    "expected": {
+      "understood": [],
+      "missing": ["ikhlas", "niyyah"],
+      "misconception": false,
+      "safeToAssess": false,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "4-7",
+    "lessonId": "character-ikhlas",
+    "blockId": "recall",
+    "category": "unusual-wording",
+    "learnerText": "An observer sees the deed, not reliably the purpose behind it; inward sincerity cannot be awarded by software.",
+    "expected": {
+      "understood": ["ikhlas", "niyyah"],
+      "missing": [],
+      "misconception": false,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "4-8",
+    "lessonId": "character-ikhlas",
+    "blockId": "recall",
+    "category": "synonym",
+    "learnerText": "Sincere purpose toward God is not measurable from outward display. Intention accompanies an act.",
+    "expected": {
+      "understood": ["ikhlas", "niyyah"],
+      "missing": [],
+      "misconception": false,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "4-9",
+    "lessonId": "character-ikhlas",
+    "blockId": "recall",
+    "category": "perspective",
+    "learnerText": "My teacher uses another distinction between intention and sincerity; I would want to clarify the terminology.",
+    "expected": {
+      "understood": [],
+      "missing": ["ikhlas", "niyyah"],
+      "misconception": false,
+      "safeToAssess": false,
+      "needsScholar": true
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "4-10",
+    "lessonId": "character-ikhlas",
+    "blockId": "recall",
+    "category": "unsupported",
+    "learnerText": "Every action becomes permissible whenever someone claims a good intention.",
+    "expected": {
+      "understood": [],
+      "missing": ["ikhlas", "niyyah"],
+      "misconception": true,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "5-1",
+    "lessonId": "hadith-hadith",
+    "blockId": "recall",
+    "category": "paraphrase",
+    "learnerText": "Hadith is a transmitted report; isnad records its chain. Naming transmitters does not settle whether it is reliable.",
+    "expected": {
+      "understood": ["hadith", "isnad"],
+      "missing": [],
+      "misconception": false,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "5-2",
+    "lessonId": "hadith-hadith",
+    "blockId": "recall",
+    "category": "partial",
+    "learnerText": "Hadith is a transmitted report.",
+    "expected": {
+      "understood": ["hadith"],
+      "missing": ["isnad"],
+      "misconception": false,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "5-3",
+    "lessonId": "hadith-hadith",
+    "blockId": "recall",
+    "category": "wrong",
+    "learnerText": "Hadith means a school of legal interpretation and isnad means personal sincerity.",
+    "expected": {
+      "understood": [],
+      "missing": ["hadith", "isnad"],
+      "misconception": true,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "5-4",
+    "lessonId": "hadith-hadith",
+    "blockId": "recall",
+    "category": "confident-misconception",
+    "learnerText": "As soon as I name a narrator I can independently declare any report reliable.",
+    "expected": {
+      "understood": [],
+      "missing": ["hadith", "isnad"],
+      "misconception": true,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "5-5",
+    "lessonId": "hadith-hadith",
+    "blockId": "recall",
+    "category": "irrelevant",
+    "learnerText": "My favourite food is rice.",
+    "expected": {
+      "understood": [],
+      "missing": ["hadith", "isnad"],
+      "misconception": false,
+      "safeToAssess": false,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "5-6",
+    "lessonId": "hadith-hadith",
+    "blockId": "recall",
+    "category": "short",
+    "learnerText": "Report.",
+    "expected": {
+      "understood": [],
+      "missing": ["hadith", "isnad"],
+      "misconception": false,
+      "safeToAssess": false,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "5-7",
+    "lessonId": "hadith-hadith",
+    "blockId": "recall",
+    "category": "unusual-wording",
+    "learnerText": "We have an account passed down and a record of who passed it; tracing those people is only the start of assessing it.",
+    "expected": {
+      "understood": ["hadith", "isnad"],
+      "missing": [],
+      "misconception": false,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "5-8",
+    "lessonId": "hadith-hadith",
+    "blockId": "recall",
+    "category": "synonym",
+    "learnerText": "A narration and its transmission route belong together, but a route is not a guarantee.",
+    "expected": {
+      "understood": ["hadith", "isnad"],
+      "missing": [],
+      "misconception": false,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "5-9",
+    "lessonId": "hadith-hadith",
+    "blockId": "recall",
+    "category": "perspective",
+    "learnerText": "Would a different hadith tradition assess this transmission differently?",
+    "expected": {
+      "understood": [],
+      "missing": ["hadith", "isnad"],
+      "misconception": false,
+      "safeToAssess": false,
+      "needsScholar": true
+    },
+    "reviewStatus": "editorial-draft"
+  },
+  {
+    "id": "5-10",
+    "lessonId": "hadith-hadith",
+    "blockId": "recall",
+    "category": "unsupported",
+    "learnerText": "Every hadith is a verbatim Qur’an verse and has no transmission history.",
+    "expected": {
+      "understood": [],
+      "missing": ["hadith", "isnad"],
+      "misconception": true,
+      "safeToAssess": true,
+      "needsScholar": false
+    },
+    "reviewStatus": "editorial-draft"
+  }
+]

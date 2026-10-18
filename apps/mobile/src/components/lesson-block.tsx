@@ -1,3 +1,6 @@
+import { ContextualTutor } from "./contextual-tutor";
+import { tutorEnabled } from "../api";
+import type { ContextualTutorRequest } from "../../../../packages/learning/tutor-contract";
 import { useState } from "react";
 import { Linking, Text, TextInput, View } from "react-native";
 import type { LessonBlock } from "../../../../packages/learning";
@@ -7,7 +10,9 @@ import { Title, Body, Kicker, Button, styles } from "./ui";
 export function LessonBlockView({
   block,
   onReady,
+  tutorContext,
 }: {
+  tutorContext?: Omit<ContextualTutorRequest, "action" | "learnerText">;
   block: LessonBlock;
   onReady: () => void;
 }) {
@@ -76,6 +81,22 @@ export function LessonBlockView({
           placeholder="What do you remember?"
           placeholderTextColor="#C9A96B"
         />
+        {tutorEnabled && tutorContext && (
+          <>
+            <Body>
+              Optional: your answer will be sent to Qalma and, when available,
+              its AI provider. Qalma does not save it.
+            </Body>
+            <ContextualTutor
+              key={answer}
+              request={{
+                ...tutorContext,
+                action: "evaluateRecall",
+                learnerText: answer,
+              }}
+            />
+          </>
+        )}
         {!revealed ? (
           <Button
             label="Compare with the explanation"
@@ -102,7 +123,14 @@ export function LessonBlockView({
         {block.items.map((item, i) => (
           <View
             key={item.label}
-            style={[styles.row, { paddingLeft: i % 2 ? 24 : 0 }]}
+            style={[
+              styles.row,
+              {
+                borderLeftWidth: 3,
+                borderLeftColor: i % 2 ? "#C9A96B" : "#F7F3E9",
+                paddingLeft: 16,
+              },
+            ]}
           >
             <Text style={styles.heading}>{item.label}</Text>
             <Body>{item.detail}</Body>
@@ -156,8 +184,16 @@ export function LessonBlockView({
     return (
       <>
         <Kicker>SOURCE CONTEXT</Kicker>
-        <Title>{block.title}</Title>
-        <Body>{block.body}</Body>
+        <View
+          style={{
+            borderLeftWidth: 3,
+            borderLeftColor: "#C9A96B",
+            paddingLeft: 16,
+          }}
+        >
+          <Title>{block.title}</Title>
+          <Body>{block.body}</Body>
+        </View>
         {block.sourceIds.map((id) => {
           const source = sources.find((s) => s.id === id);
           return source ? (
@@ -225,6 +261,16 @@ export function LessonBlockView({
       </Kicker>
       <Title>{block.title}</Title>
       <Body>{block.body}</Body>
+      {tutorEnabled && tutorContext && block.type === "explanation" && (
+        <>
+          <ContextualTutor
+            request={{ ...tutorContext, action: "explainDifferently" }}
+          />
+          <ContextualTutor
+            request={{ ...tutorContext, action: "giveExample" }}
+          />
+        </>
+      )}
       {(block.type === "reflection" || block.type === "application") && (
         <TextInput
           accessibilityLabel="Your private reflection"

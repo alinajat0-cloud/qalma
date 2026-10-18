@@ -1,4 +1,4 @@
-import data from "./editions.json";
+import data from "../../../packages/learning/reading-editions.json";
 import type { ReadingEdition, ReadingSection } from "./types";
 export const readingEditions = data as ReadingEdition[];
 export function readingEdition(id: string) {

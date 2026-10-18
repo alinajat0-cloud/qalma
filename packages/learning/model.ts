@@ -1,6 +1,10 @@
 import { z } from "zod";
+import { scheduleReview, scheduleSchema } from "./scheduling";
 export const profileSchema = z.object({
-  version: z.literal(1),
+  version: z.union([z.literal(1), z.literal(2)]).transform(() => 2 as const),
+  learnerStage: z.literal("adult").default("adult"),
+  contentDepth: z.enum(["foundation", "deeper"]).default("foundation"),
+  newToTerminology: z.boolean().default(true),
   relationshipToIslam: z.string(),
   ageRange: z.string(),
   knowledgeLevel: z.string(),
@@ -14,7 +18,16 @@ export const profileSchema = z.object({
 });
 export type PersonalLearningProfile = z.infer<typeof profileSchema>;
 export const stateSchema = z.object({
-  version: z.literal(1),
+  version: z.union([z.literal(1), z.literal(2)]).transform(() => 2 as const),
+  activeLesson: z
+    .object({
+      lessonId: z.string(),
+      blockId: z.string(),
+      depth: z.enum(["foundation", "deeper"]),
+      newToTerminology: z.boolean(),
+    })
+    .nullable()
+    .default(null),
   completedLessons: z.record(z.string(), z.string()),
   conceptMastery: z.record(
     z.string(),
@@ -25,7 +38,12 @@ export const stateSchema = z.object({
   ),
   weakConcepts: z.array(z.string()),
   reviewQueue: z.array(
-    z.object({ conceptId: z.string(), due: z.string(), interval: z.number() }),
+    z.object({
+      conceptId: z.string(),
+      due: z.string(),
+      interval: z.number().nonnegative(),
+      schedule: scheduleSchema.optional(),
+    }),
   ),
   journeyProgress: z.record(z.string(), z.number()),
   recentInterests: z.array(z.string()),
@@ -41,7 +59,8 @@ export const stateSchema = z.object({
 });
 export type LearningState = z.infer<typeof stateSchema>;
 export const emptyState: LearningState = {
-  version: 1,
+  version: 2,
+  activeLesson: null,
   completedLessons: {},
   conceptMastery: {},
   weakConcepts: [],
@@ -84,10 +103,11 @@ export function completeLesson(
 ): LearningState {
   if (state.completedLessons[id]) return state;
   const day = at.toISOString().slice(0, 10);
-  const due = new Date(at);
-  due.setDate(due.getDate() + 1);
+  const due = new Date(at.getTime() + 86400000);
   return {
     ...state,
+    activeLesson:
+      state.activeLesson?.lessonId === id ? null : state.activeLesson,
     completedLessons: { ...state.completedLessons, [id]: at.toISOString() },
     journeyProgress: {
       ...state.journeyProgress,
@@ -110,22 +130,18 @@ export function reviewConcept(
   at = new Date(),
 ): LearningState {
   const old = state.reviewQueue.find((q) => q.conceptId === id);
-  const interval =
-    confidence === "revisit"
-      ? 1
-      : confidence === "mostly"
-        ? 2
-        : old?.interval === 1
-          ? 3
-          : old?.interval === 3
-            ? 7
-            : 14;
-  const due = new Date(at);
-  due.setDate(due.getDate() + interval);
+  if (!old) return state;
+  const scheduled = scheduleReview(
+    old,
+    ({ revisit: "again", mostly: "hard", comfortable: "good" } as const)[
+      confidence
+    ],
+    at,
+  );
   return {
     ...state,
     reviewQueue: state.reviewQueue.map((q) =>
-      q.conceptId === id ? { ...q, interval, due: due.toISOString() } : q,
+      q.conceptId === id ? { ...q, ...scheduled } : q,
     ),
     conceptMastery: {
       ...state.conceptMastery,

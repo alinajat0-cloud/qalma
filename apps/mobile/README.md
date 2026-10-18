@@ -17,3 +17,9 @@ The app imports `../../packages/learning`: onboarding, profiles, journeys, sourc
 This is a foundation, not a store release: no account/cloud sync, push notifications, native billing, signed binaries, EAS project, store IDs, or developer account submission. Native layout is implemented but physical-device and simulator QA remains required. AsyncStorage is local app storage, not encrypted secure storage. Content awaits specialist editorial review. Dependency audit advisories from Expo's transitive toolchain remain; do not apply the suggested major-version downgrades blindly.
 
 See `../../docs/mobile-product-iteration.md` for routes, lesson blocks, progression and validation of the latest iteration. `npm run web` runs the same React Native screens for local interaction review; it is not the marketing website.
+
+## Adaptive beta
+
+Foundation/Deeper and gradual terminology choices affect four pilot lessons. Unfinished lessons resume by block; answers remain transient. Version 1 state migrates through the shared schema. Both review surfaces now use a shared SM-2-based adapter; FSRS could not be installed.
+
+Optional contextual controls require EXPO_PUBLIC_CONTEXTUAL_TUTOR_ENABLED=true and an HTTPS EXPO_PUBLIC_API_URL. These are public settings only: no provider/service keys belong here. Semantic feedback also needs backend flags and a genuine authenticated session. Native sign-in is not yet provisioned, so self-review remains the default. See docs/mobile-tutor-integration.md for release blockers.

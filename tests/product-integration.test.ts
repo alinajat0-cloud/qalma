@@ -71,13 +71,13 @@ describe("Source-bound learning", () => {
       tutorReading(edition.id, "invented passage with no source"),
     ).toThrow();
   });
-  it("uses fixed intervals even after many reviews", () => {
+  it("migrates legacy reviews into the shared scheduler", () => {
     const q = { ...createRecall(briefs[0])[0], interval: 90, reviews: 10 };
     for (const [rating, interval] of [
       ["Review again", 1],
-      ["Almost", 3],
-      ["Got it", 7],
-      ["Easy", 14],
+      ["Almost", 6],
+      ["Got it", 6],
+      ["Easy", 6],
     ] as const)
       expect(scheduleRecall(q, rating).interval).toBe(interval);
   });

@@ -2,6 +2,8 @@ import { View, Text } from "react-native";
 import { router } from "expo-router";
 import {
   today,
+  discovery,
+  resumeLesson,
   learningReason,
   journeyStages,
   memoryConcepts,
@@ -22,6 +24,7 @@ export default function Today() {
   if (!d.profile) return null;
   const plan = today(d.profile, d.state),
     stages = journeyStages(plan.journey, d.state);
+  const discover = discovery(d.profile, d.state);
   const current = stages.findIndex((s) => !s.complete);
   const hour = new Date().getHours();
   return (
@@ -57,13 +60,16 @@ export default function Today() {
         </Text>
         <Body>{learningReason(d.profile, d.state)}</Body>
         {plan.nextLesson && (
-          <Text style={styles.note}>
-            {plan.nextLesson.minutes} min · your preference:{" "}
-            {d.profile.dailyMinutes} min/day
-          </Text>
+          <Text style={styles.note}>About {plan.nextLesson.minutes} min</Text>
         )}
         <Button
-          label={plan.nextLesson ? "Start lesson →" : "Choose another Journey"}
+          label={
+            plan.nextLesson
+              ? resumeLesson(d.state)
+                ? "Continue where you left off"
+                : "Start with one question"
+              : "Choose another Journey"
+          }
           onPress={() =>
             plan.nextLesson
               ? router.push(`/lesson/${plan.nextLesson.id}`)
@@ -84,13 +90,11 @@ export default function Today() {
       )}
       <View style={styles.row}>
         <Kicker>A SMALL DISCOVERY</Kicker>
-        <Body>
-          Isnad asks who transmitted a report; matn asks what it says.
-        </Body>
+        <Body>{discover.term.meaning}</Body>
         <Button
           label="Explore this distinction"
           secondary
-          onPress={() => router.push("/lesson/hadith-hadith")}
+          onPress={() => router.push(`/lesson/${discover.id}`)}
         />
       </View>
       <Body>

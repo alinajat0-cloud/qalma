@@ -8,7 +8,13 @@ export default function Profile() {
     <Screen back>
       <Title>Your learning preferences</Title>
       <Body>
-        {d.profile?.dailyMinutes} min/day · {d.profile?.knowledgeLevel}
+        {d.profile?.contentDepth === "deeper"
+          ? "Deeper explanations"
+          : "Foundation explanations"}{" "}
+        ·{" "}
+        {d.profile?.newToTerminology
+          ? "Introduce terminology gradually"
+          : "Familiar terminology"}
       </Body>
       <Body>{d.profile?.interests.join(" · ")}</Body>
       <Button

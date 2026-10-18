@@ -1,6 +1,10 @@
 import { readingEdition, sectionPassage } from "../reading/catalog";
 import { glossary, type GlossaryTerm } from "../learning/glossary";
 import { z } from "zod";
+import {
+  scheduleReview,
+  scheduleSchema,
+} from "../../../packages/learning/scheduling";
 import { briefs, getSources } from "../content/corpus";
 import type { Brief } from "../content/types";
 export const questionSchema = z.object({
@@ -20,6 +24,7 @@ export const questionSchema = z.object({
   due: z.string().datetime(),
   reviews: z.number().int().min(0),
   interval: z.number().min(0),
+  schedule: scheduleSchema.optional(),
 });
 export type RecallQuestion = z.infer<typeof questionSchema>;
 export type Rating = "Review again" | "Almost" | "Got it" | "Easy";
@@ -280,8 +285,15 @@ export function scheduleRecall(
   rating: Rating,
   now = new Date(),
 ): RecallQuestion {
-  const interval = { "Review again": 1, Almost: 3, "Got it": 7, Easy: 14 }[rating];
-  const due = new Date(now);
-  due.setDate(due.getDate() + interval);
-  return { ...q, due: due.toISOString(), interval, reviews: q.reviews + 1 };
+  const ratingMap = {
+    "Review again": "again",
+    Almost: "hard",
+    "Got it": "good",
+    Easy: "easy",
+  } as const;
+  return {
+    ...q,
+    ...scheduleReview(q, ratingMap[rating], now),
+    reviews: q.reviews + 1,
+  };
 }

@@ -44,7 +44,7 @@ export default function Completion() {
         </Text>
       ))}
       <View style={styles.hero}>
-        <Body>{l.conceptIds.length} concepts in your memory queue</Body>
+        <Body>{l.conceptIds.length} concepts added to your memory</Body>
         <Text style={styles.note}>
           {dates.length
             ? `Next review: ${new Date(Math.min(...dates.map((q) => Date.parse(q.due)))).toLocaleDateString(undefined, { month: "short", day: "numeric" })}`

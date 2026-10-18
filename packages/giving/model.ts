@@ -129,3 +129,13 @@ export function canPublish(f: Fundraiser, today = new Date()) {
     !!checkoutUrl(f)
   );
 }
+
+/** Consumer checkout requires both a live published response and current editorial approval. */
+export function donationUrl(f: Fundraiser, mode: string, now = new Date()) {
+  return mode === "published" &&
+    f.state === "published" &&
+    f.reviewNote.trim().length >= 20 &&
+    fundraiserFreshness(f, now) === "official_source_checked"
+    ? checkoutUrl(f)
+    : null;
+}

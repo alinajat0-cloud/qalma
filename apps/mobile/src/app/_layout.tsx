@@ -9,7 +9,7 @@ function ReadyRoutes() {
     <Stack
       screenOptions={{
         headerShown: false,
-        contentStyle: { backgroundColor: "#1F1F1D" },
+        contentStyle: { backgroundColor: "#F7F3E9" },
       }}
     />
   );
@@ -17,7 +17,7 @@ function ReadyRoutes() {
 export default function Layout() {
   return (
     <LearningProvider>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
       <ReadyRoutes />
     </LearningProvider>
   );

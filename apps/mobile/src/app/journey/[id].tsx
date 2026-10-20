@@ -3,6 +3,7 @@ import { Text, View } from "react-native";
 import { journeys, journeyStages } from "../../../../../packages/learning";
 import { useLearning } from "../../state/learning";
 import {
+  Immersive,
   Screen,
   Title,
   Body,
@@ -25,8 +26,7 @@ export default function Journey() {
     current = stages.findIndex((s) => !s.complete);
   return (
     <Screen back>
-      <Kicker>{j.subject}</Kicker>
-      <Title>{j.title}</Title>
+      <Immersive eyebrow={j.subject} title={j.title} />
       <Body>{j.purpose}</Body>
       <Text style={styles.note}>{j.level} · 5 learning days · 5–7 min/day</Text>
       <Progress done={d.state.journeyProgress[j.id] ?? 0} total={5} />
@@ -62,12 +62,28 @@ export default function Journey() {
             },
           ]}
         >
+          <Text
+            accessibilityLabel={`Stage ${index + 1}`}
+            style={{
+              width: 38,
+              height: 38,
+              borderRadius: 19,
+              backgroundColor:
+                stage.complete || index === current ? "#0F4D3C" : "#0F4D3C18",
+              color:
+                stage.complete || index === current ? "#F7F3E9" : "#0F4D3C",
+              textAlign: "center",
+              lineHeight: 38,
+            }}
+          >
+            {stage.complete ? "✓" : index + 1}
+          </Text>
           <Kicker>
             {stage.complete
               ? "COMPLETED"
               : index === current
                 ? "CURRENT STAGE"
-                : "UP NEXT"}{" "}
+                : "AHEAD ON YOUR PATH"}{" "}
             · {index + 1}
           </Kicker>
           <Text style={styles.heading}>{stage.title}</Text>

@@ -42,7 +42,7 @@ describe("adaptive learning boundaries", () => {
       expect(a.blocks.map((b) => b.id)).toContain("everyday-example");
       expect(
         resolveLesson(id, { ...p, newToTerminology: false })!.blocks,
-      ).not.toEqual(a.blocks);
+      ).toEqual(a.blocks);
     },
   );
   it("migrates v1 without demographic inference or lost progress", () => {

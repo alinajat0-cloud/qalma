@@ -5,7 +5,6 @@ import {
   lessons,
   memoryConcepts,
   milestones,
-  journeys,
 } from "../../../../../packages/learning";
 import { glossary } from "../../../../../packages/learning/glossary";
 import { useLearning } from "../../state/learning";
@@ -17,14 +16,7 @@ import {
   Button,
   styles,
 } from "../../components/ui";
-const sections = [
-  "Learned",
-  "Saved",
-  "Concepts",
-  "Glossary",
-  "Journeys",
-  "Another look",
-] as const;
+const sections = ["Saved", "Learned", "Review"] as const;
 export default function Library() {
   const d = useLearning(),
     [section, setSection] = useState<(typeof sections)[number]>("Learned");
@@ -34,10 +26,7 @@ export default function Library() {
     section === "Saved"
       ? lessons.filter((l) => d.state.savedItems.includes(l.id))
       : lessons.filter((l) => d.state.completedLessons[l.id]);
-  const terms =
-    section === "Another look"
-      ? glossary.filter((t) => d.state.weakConcepts.includes(t.id))
-      : glossary.filter((t) => concepts.includes(t.id));
+  const terms = glossary.filter((t) => concepts.includes(t.id));
   return (
     <Screen>
       <Title>Your growing knowledge</Title>
@@ -79,38 +68,6 @@ export default function Library() {
               : "Your first completed lesson will appear here."}
           </Body>
         )
-      ) : section === "Journeys" ? (
-        earned.completedJourneys.length ? (
-          journeys
-            .filter((j) => earned.completedJourneys.includes(j.id))
-            .map((j) => (
-              <View key={j.id} style={styles.row}>
-                <Body>✓ {j.title}</Body>
-                <Button
-                  label="Revisit Journey"
-                  secondary
-                  onPress={() => router.push(`/journey/${j.id}`)}
-                />
-              </View>
-            ))
-        ) : (
-          <Body>Complete the stages in a Journey to add it here.</Body>
-        )
-      ) : section === "Glossary" ? (
-        <>
-          <Body>Words from your learning, with a short explanation.</Body>
-          {terms.map((t) => (
-            <View key={t.id} style={styles.row}>
-              <Text style={styles.heading}>
-                {t.title} · {t.arabic}
-              </Text>
-              <Body>{t.meaning}</Body>
-            </View>
-          ))}
-          {!terms.length && (
-            <Body>Start a lesson to grow your personal glossary.</Body>
-          )}
-        </>
       ) : terms.length ? (
         terms.map((t) => (
           <View key={t.id} style={styles.row}>
@@ -128,11 +85,7 @@ export default function Library() {
           </View>
         ))
       ) : (
-        <Body>
-          {section === "Another look"
-            ? "Nothing marked for another look yet."
-            : "Concepts from your completed lessons will appear here."}
-        </Body>
+        <Body>Concepts from your completed lessons will appear here.</Body>
       )}
       <Kicker>YOUR MILESTONES</Kicker>
       <Body>

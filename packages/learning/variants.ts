@@ -1,6 +1,5 @@
 import editions from "./reading-editions.json";
 import { lessons } from "./curriculum";
-import { glossary } from "./glossary";
 import type { PersonalLearningProfile } from "./model";
 import type { LessonBlock } from "./lesson-blocks";
 
@@ -53,7 +52,7 @@ export function resolveLesson(
   if (variant) {
     if (preferences.contentDepth === "foundation") {
       blocks = blocks.filter(
-        (b) => !["comparison", "relationship", "keyTerm"].includes(b.type),
+        (b) => !["keyTerm", "reflection", "summary"].includes(b.type),
       );
       blocks.splice(
         1,
@@ -90,19 +89,6 @@ export function resolveLesson(
           : b,
       );
     }
-  }
-  if (preferences.newToTerminology) {
-    const terms = glossary.filter((t) => lesson.conceptIds.includes(t.id));
-    blocks.splice(
-      1,
-      0,
-      ...terms.map((t): LessonBlock => ({
-        id: `introduce-${t.id}`,
-        type: "explanation",
-        title: `${t.title} · a word to meet`,
-        body: t.meaning,
-      })),
-    );
   }
   const reading =
     preferences.contentDepth === "deeper" && variant
@@ -147,6 +133,7 @@ export function resolveLesson(
         ),
       ]),
     ],
+    terminology: preferences.newToTerminology ? lesson.conceptIds : [],
     variant: variant ? preferences.contentDepth : ("shared" as const),
   };
 }

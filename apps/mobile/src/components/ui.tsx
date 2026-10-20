@@ -1,6 +1,8 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   ActivityIndicator,
+  Animated,
+  AccessibilityInfo,
   Image,
   KeyboardAvoidingView,
   Platform,
@@ -102,7 +104,9 @@ export function Button({
         (pressed || disabled) && { opacity: 0.55 },
       ]}
     >
-      <Text style={[styles.buttonText, secondary && { color: colors.ivory }]}>
+      <Text
+        style={[styles.buttonText, secondary && { color: colors.charcoal }]}
+      >
         {label}
       </Text>
     </Pressable>
@@ -144,43 +148,49 @@ export function Progress({ done, total }: { done: number; total: number }) {
   );
 }
 export const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: colors.charcoal },
-  content: { padding: 24, paddingBottom: 44 },
+  root: { flex: 1, backgroundColor: colors.ivory },
+  content: {
+    padding: 24,
+    paddingBottom: 44,
+    width: "100%",
+    maxWidth: 600,
+    alignSelf: "center",
+  },
   title: {
     fontFamily: Platform.OS === "ios" ? "Georgia" : "serif",
     fontSize: 35,
     lineHeight: 42,
-    color: colors.ivory,
+    color: colors.charcoal,
     marginVertical: 18,
   },
   heading: {
     fontSize: 23,
     lineHeight: 30,
     fontWeight: "600",
-    color: colors.ivory,
+    color: colors.charcoal,
     marginVertical: 12,
   },
   body: {
     fontSize: 17,
     lineHeight: 27,
-    color: colors.ivory,
+    color: colors.charcoal,
     marginVertical: 9,
   },
   note: {
     fontSize: 13,
     lineHeight: 21,
-    color: colors.gold,
+    color: colors.emerald,
     marginVertical: 10,
   },
   kicker: {
     fontSize: 11,
     lineHeight: 18,
     letterSpacing: 1.4,
-    color: colors.gold,
+    color: colors.emerald,
     marginTop: 16,
   },
   hero: {
-    backgroundColor: colors.emerald,
+    backgroundColor: "#0F4D3C0C",
     padding: 24,
     borderRadius: 26,
     marginVertical: 20,
@@ -189,7 +199,7 @@ export const styles = StyleSheet.create({
     minHeight: 52,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: colors.ivory,
+    backgroundColor: colors.emerald,
     padding: 16,
     borderRadius: 28,
     marginVertical: 9,
@@ -198,7 +208,7 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 22,
     fontWeight: "600",
-    color: colors.emerald,
+    color: colors.ivory,
   },
   secondary: { backgroundColor: "transparent" },
   row: { paddingVertical: 19, borderBottomWidth: 1, borderColor: "#C9A96B40" },
@@ -210,22 +220,22 @@ export const styles = StyleSheet.create({
     borderRadius: 16,
     fontSize: 17,
     lineHeight: 26,
-    color: colors.ivory,
+    color: colors.charcoal,
     textAlignVertical: "top",
     marginVertical: 16,
   },
   track: {
     height: 6,
     borderRadius: 4,
-    backgroundColor: "#F7F3E922",
+    backgroundColor: "#0F4D3C18",
     overflow: "hidden",
     marginVertical: 14,
   },
-  fill: { height: 6, backgroundColor: colors.gold },
+  fill: { height: 6, backgroundColor: colors.emerald },
   arabic: {
     fontSize: 68,
     lineHeight: 95,
-    color: colors.gold,
+    color: colors.emerald,
     textAlign: "center",
     marginVertical: 20,
   },
@@ -237,7 +247,61 @@ export function NativeBrand() {
       source={require("../../assets/qalma-wordmark.png")}
       accessibilityLabel="Qalma"
       resizeMode="contain"
-      style={{ width: 112, height: 38, marginBottom: 8 }}
+      style={{
+        width: 112,
+        height: 38,
+        marginBottom: 8,
+        backgroundColor: colors.emerald,
+        borderRadius: 8,
+      }}
     />
+  );
+}
+
+export function Immersive({
+  eyebrow,
+  title,
+  children,
+}: {
+  eyebrow: string;
+  title: string;
+  children?: React.ReactNode;
+}) {
+  const [opacity] = useState(() => new Animated.Value(1));
+  useEffect(() => {
+    let live = true;
+    void AccessibilityInfo.isReduceMotionEnabled().then((reduced) => {
+      if (!live || reduced) return;
+      opacity.setValue(0);
+      Animated.timing(opacity, {
+        toValue: 1,
+        duration: 220,
+        useNativeDriver: true,
+      }).start();
+    });
+    return () => {
+      live = false;
+      opacity.stopAnimation();
+    };
+  }, [opacity]);
+  return (
+    <Animated.View
+      style={{
+        opacity,
+        backgroundColor: colors.emerald,
+        borderRadius: 30,
+        padding: 28,
+        marginVertical: 20,
+      }}
+    >
+      <Text style={[styles.kicker, { color: colors.gold }]}>{eyebrow}</Text>
+      <Text
+        accessibilityRole="header"
+        style={[styles.title, { color: colors.ivory }]}
+      >
+        {title}
+      </Text>
+      {children}
+    </Animated.View>
   );
 }

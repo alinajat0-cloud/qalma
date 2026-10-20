@@ -1,5 +1,7 @@
+import { trackLearningEvent } from "../../../../../packages/learning/analytics";
+import { LessonContext } from "../../components/lesson-context";
 import { useEffect, useState } from "react";
-import { Text } from "react-native";
+import { Text, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import {
   finishLesson,
@@ -44,6 +46,7 @@ function Player({ id }: { id: string }) {
     ),
     [answered, setAnswered] = useState(false);
   useEffect(() => {
+    if (active?.lessonId === id) trackLearningEvent({ name: "lesson_resume" });
     if (!lesson || d.state.completedLessons[id] || active?.lessonId === id)
       return;
     void d.update((old) => ({
@@ -98,7 +101,11 @@ function Player({ id }: { id: string }) {
         ...old,
         state: finishLesson(old.state, id),
       }));
-      if (ok) router.replace({ pathname: "/completion", params: { id } });
+      if (ok) {
+        if (!Object.keys(d.state.completedLessons).length)
+          trackLearningEvent({ name: "first_lesson_complete" });
+        router.replace({ pathname: "/completion", params: { id } });
+      }
     }
   }
   return (
@@ -131,39 +138,51 @@ function Player({ id }: { id: string }) {
           void next();
         }}
       />
-      {step > 0 && (
+      <LessonContext id={id} sourceIds={lesson.sourceIds} />
+      <View
+        style={{
+          flexDirection: "row",
+          flexWrap: "wrap",
+          justifyContent: "space-between",
+        }}
+      >
+        {step > 0 && (
+          <Button
+            label="Previous"
+            secondary
+            compact
+            onPress={() => {
+              void move(step - 1);
+            }}
+          />
+        )}
         <Button
-          label="Previous idea"
+          label={d.state.savedItems.includes(id) ? "Saved ✓" : "Save"}
+          secondary
+          compact
+          disabled={d.busy}
+          onPress={() => {
+            void d.update((old) => ({
+              ...old,
+              state: {
+                ...old.state,
+                savedItems: old.state.savedItems.includes(id)
+                  ? old.state.savedItems.filter((x) => x !== id)
+                  : [...old.state.savedItems, id],
+              },
+            }));
+          }}
+        />
+        <Button
+          label="Leave"
           secondary
           compact
           onPress={() => {
-            void move(step - 1);
+            trackLearningEvent({ name: "lesson_abandon" });
+            router.replace("/(tabs)");
           }}
         />
-      )}
-      <Button
-        label={d.state.savedItems.includes(id) ? "Saved ✓" : "Save this lesson"}
-        secondary
-        compact
-        disabled={d.busy}
-        onPress={() => {
-          void d.update((old) => ({
-            ...old,
-            state: {
-              ...old.state,
-              savedItems: old.state.savedItems.includes(id)
-                ? old.state.savedItems.filter((x) => x !== id)
-                : [...old.state.savedItems, id],
-            },
-          }));
-        }}
-      />
-      <Button
-        label="Leave lesson"
-        secondary
-        compact
-        onPress={() => router.replace("/(tabs)")}
-      />
+      </View>
       <Text style={styles.note}>
         Reflections stay in this session. Completed lessons are saved on this
         device.

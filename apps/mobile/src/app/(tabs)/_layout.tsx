@@ -9,10 +9,10 @@ export default function Layout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: colors.gold,
-        tabBarInactiveTintColor: colors.ivory,
+        tabBarActiveTintColor: colors.emerald,
+        tabBarInactiveTintColor: colors.charcoal,
         tabBarStyle: {
-          backgroundColor: colors.charcoal,
+          backgroundColor: colors.ivory,
           borderTopColor: "#C9A96B40",
           minHeight: 66,
         },

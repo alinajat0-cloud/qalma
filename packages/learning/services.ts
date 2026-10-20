@@ -11,7 +11,12 @@ export function today(
   now = new Date(),
 ) {
   const journey =
-    journeys.find((j) => j.id === profile.primaryJourney) ?? journeys[0];
+    journeys.find(
+      (j) =>
+        j.id ===
+        (lessons.find((l) => l.id === resumeLesson(state)?.lessonId)?.journey ??
+          profile.primaryJourney),
+    ) ?? journeys[0];
   return {
     journey,
     nextLesson:
@@ -140,7 +145,12 @@ export function learningReason(
   state: LearningState,
 ) {
   const j =
-    journeys.find((j) => j.id === profile.primaryJourney) ?? journeys[0];
+    journeys.find(
+      (j) =>
+        j.id ===
+        (lessons.find((l) => l.id === resumeLesson(state)?.lessonId)?.journey ??
+          profile.primaryJourney),
+    ) ?? journeys[0];
   if ((state.journeyProgress[j.id] ?? 0) > 0)
     return `Continuing your ${j.subject} Journey`;
   return profile.interests.includes(j.subject)

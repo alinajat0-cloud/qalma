@@ -5,6 +5,10 @@ export const learningEventSchema = z.discriminatedUnion("name", [
     .object({
       name: z.enum([
         "onboarding_complete",
+        "lesson_resume",
+        "source_opened",
+        "disagreement_opened",
+        "daily_complete",
         "first_lesson_complete",
         "journey_continue",
         "review_complete",
@@ -35,4 +39,20 @@ export function emitLearningEvent(
   sink?: LearningEventSink,
 ) {
   if (consent && sink) sink(learningEventSchema.parse(event));
+}
+
+// The host can attach an explicitly consented beta collector. Default is no collection.
+let betaSink: LearningEventSink | undefined;
+export function configureLearningAnalytics(
+  consent: boolean,
+  sink?: LearningEventSink,
+) {
+  betaSink = consent ? sink : undefined;
+}
+export function trackLearningEvent(event: LearningEvent) {
+  try {
+    emitLearningEvent(event, Boolean(betaSink), betaSink);
+  } catch {
+    /* Optional telemetry must never block learning. */
+  }
 }

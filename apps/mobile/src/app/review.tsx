@@ -1,3 +1,4 @@
+import { trackLearningEvent } from "../../../../packages/learning/analytics";
 import { useState } from "react";
 import { Text, TextInput, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
@@ -31,7 +32,10 @@ export default function Review() {
       )!.due;
       return { ...old, state };
     });
-    if (ok) setScheduled(date);
+    if (ok) {
+      trackLearningEvent({ name: "review_complete" });
+      setScheduled(date);
+    }
   }
   return (
     <Screen back>

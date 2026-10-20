@@ -6,12 +6,6 @@ export const questions: {
   multi?: boolean;
 }[] = [
   {
-    key: "ageRange",
-    title: "A little learning, every day.",
-    note: "This first Qalma beta is for adults aged 18 and over.",
-    options: ["I am 18 or older"],
-  },
-  {
     key: "contentDepth",
     title: "How would you like ideas explained?",
     note: "Foundation uses concise explanations and examples. Deeper adds comparisons and source context. Available first in selected Hadith and Fiqh lessons.",

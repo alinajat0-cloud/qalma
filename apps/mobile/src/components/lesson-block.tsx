@@ -1,3 +1,4 @@
+import { TermBody } from "./context-sheet";
 import { ContextualTutor } from "./contextual-tutor";
 import { tutorEnabled } from "../api";
 import type { ContextualTutorRequest } from "../../../../packages/learning/tutor-contract";
@@ -6,7 +7,7 @@ import { Linking, Text, TextInput, View } from "react-native";
 import type { LessonBlock } from "../../../../packages/learning";
 import { glossary } from "../../../../packages/learning/glossary";
 import sources from "../../../../packages/learning/sources.json";
-import { Title, Body, Kicker, Button, styles } from "./ui";
+import { Title, Body, Kicker, Button, Immersive, styles } from "./ui";
 export function LessonBlockView({
   block,
   onReady,
@@ -16,10 +17,18 @@ export function LessonBlockView({
   block: LessonBlock;
   onReady: () => void;
 }) {
+  const Prose = tutorContext?.newToTerminology === false ? Body : TermBody;
   const [choice, setChoice] = useState<number | null>(null),
     [answer, setAnswer] = useState(""),
     [revealed, setRevealed] = useState(false),
     [linkError, setLinkError] = useState("");
+  if (block.type === "openingQuestion")
+    return (
+      <>
+        <Immersive eyebrow="START WITH ONE QUESTION" title={block.title} />
+        <Prose>{block.body}</Prose>
+      </>
+    );
   if (block.type === "keyTerm") {
     const t = glossary.find((t) => t.id === block.conceptId);
     return t ? (
@@ -127,13 +136,13 @@ export function LessonBlockView({
               styles.row,
               {
                 borderLeftWidth: 3,
-                borderLeftColor: i % 2 ? "#C9A96B" : "#F7F3E9",
+                borderLeftColor: i % 2 ? "#C9A96B" : "#0F4D3C",
                 paddingLeft: 16,
               },
             ]}
           >
             <Text style={styles.heading}>{item.label}</Text>
-            <Body>{item.detail}</Body>
+            <Prose>{item.detail}</Prose>
           </View>
         ))}
       </>
@@ -152,7 +161,7 @@ export function LessonBlockView({
             </View>
           ))}
         </View>
-        <Body>{block.body}</Body>
+        <Prose>{block.body}</Prose>
       </>
     );
   if (block.type === "timeline")
@@ -174,7 +183,7 @@ export function LessonBlockView({
             <Kicker>
               {i + 1} · {item.label}
             </Kicker>
-            <Body>{item.detail}</Body>
+            <Prose>{item.detail}</Prose>
           </View>
         ))}
         <Text style={styles.note}>{block.qualification}</Text>
@@ -192,7 +201,7 @@ export function LessonBlockView({
           }}
         >
           <Title>{block.title}</Title>
-          <Body>{block.body}</Body>
+          <Prose>{block.body}</Prose>
         </View>
         {block.sourceIds.map((id) => {
           const source = sources.find((s) => s.id === id);
@@ -260,7 +269,7 @@ export function LessonBlockView({
             : "ONE IDEA AT A TIME"}
       </Kicker>
       <Title>{block.title}</Title>
-      <Body>{block.body}</Body>
+      <Prose>{block.body}</Prose>
       {tutorEnabled && tutorContext && block.type === "explanation" && (
         <>
           <ContextualTutor

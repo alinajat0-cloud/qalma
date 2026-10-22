@@ -37,18 +37,27 @@ export default function Completion() {
     l.conceptIds.includes(q.conceptId),
   );
   return (
-    <Screen>
-      <Immersive eyebrow="LESSON COMPLETE ✓" title={l.title}>
+    <Screen
+      footer={
+        <Button
+          label="Back to Today"
+          onPress={() => router.replace("/(tabs)")}
+        />
+      }
+    >
+      <Immersive eyebrow="LESSON COMPLETE ✓" title="One idea, now yours.">
         <Text style={{ color: "#F7F3E9", fontSize: 17, lineHeight: 27 }}>
-          A new connection. A little more to carry with you.
+          {l.title}
         </Text>
       </Immersive>
       <Body>You connected these ideas:</Body>
-      {l.conceptIds.map((id) => (
-        <Text key={id} style={styles.heading}>
-          {glossary.find((t) => t.id === id)?.title ?? id}
-        </Text>
-      ))}
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 12 }}>
+        {l.conceptIds.map((id) => (
+          <Text key={id} style={[styles.heading, { fontSize: 21 }]}>
+            {glossary.find((t) => t.id === id)?.title ?? id}
+          </Text>
+        ))}
+      </View>
       <View style={styles.hero}>
         <Body>{l.conceptIds.length} concepts in your review plan</Body>
         <Text style={styles.note}>
@@ -56,9 +65,13 @@ export default function Completion() {
             ? `Next review: ${new Date(Math.min(...dates.map((q) => Date.parse(q.due)))).toLocaleDateString(undefined, { month: "short", day: "numeric" })}`
             : "Review at your own pace"}
         </Text>
-        <Progress done={d.state.journeyProgress[j.id] ?? 0} total={5} />
+        <Progress
+          done={d.state.journeyProgress[j.id] ?? 0}
+          total={j.terms.length}
+        />
         <Body>
-          {d.state.journeyProgress[j.id] ?? 0} / 5 lessons · {j.title}
+          {d.state.journeyProgress[j.id] ?? 0} / {j.terms.length} lessons ·{" "}
+          {j.title}
         </Body>
       </View>
       <Kicker>{stage.complete ? "STAGE COMPLETE" : "STAGE PROGRESS"}</Kicker>
@@ -70,7 +83,6 @@ export default function Completion() {
           ? "You’re done for today."
           : "One short review to finish."}
       </Title>
-      <Button label="Back to Today" onPress={() => router.replace("/(tabs)")} />
       {Object.keys(d.state.completedLessons).length === 1 && (
         <ReminderPreference />
       )}

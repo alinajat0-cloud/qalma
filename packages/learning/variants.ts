@@ -90,6 +90,14 @@ export function resolveLesson(
       );
     }
   }
+  if (!variant && preferences.contentDepth === "deeper") {
+    blocks.splice(2, 0, {
+      id: "depth-context",
+      type: "explanation",
+      title: "Look a little closer",
+      body: `${lesson.term.literal} ${lesson.term.usageNote}`,
+    });
+  }
   const reading =
     preferences.contentDepth === "deeper" && variant
       ? editions.find(
@@ -106,7 +114,7 @@ export function resolveLesson(
       id: "reading-context",
       type: "sourceContext",
       title: section.title,
-      body: `${section.explanation} ${reading!.disagreements}`,
+      body: `${section.explanation} ${section.why}`,
       sourceIds: section.sourceIds,
     });
   // Both depths expose the same provenance, including the optional deeper reading.
@@ -134,6 +142,9 @@ export function resolveLesson(
       ]),
     ],
     terminology: preferences.newToTerminology ? lesson.conceptIds : [],
-    variant: variant ? preferences.contentDepth : ("shared" as const),
+    variant:
+      variant || preferences.contentDepth === "deeper"
+        ? preferences.contentDepth
+        : ("shared" as const),
   };
 }

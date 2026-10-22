@@ -13,6 +13,7 @@ import {
   type PersonalLearningProfile,
   type LearningState,
 } from "../../../../packages/learning";
+import { preserveAndReset } from "../../../../packages/learning/recovery";
 type Snapshot = {
   profile: PersonalLearningProfile | null;
   state: LearningState;
@@ -22,6 +23,7 @@ type Store = Snapshot & {
   busy: boolean;
   error: string;
   blocked: boolean;
+  recover: () => Promise<boolean>;
   update: (fn: (old: Snapshot) => Snapshot) => Promise<boolean>;
 };
 const Context = createContext<Store | null>(null);
@@ -89,8 +91,32 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
       setBusy(false);
     }
   }
+  async function recover() {
+    if (lock.current || !blocked) return false;
+    lock.current = true;
+    setBusy(true);
+    try {
+      const next = { profile: null, state: stateSchema.parse(emptyState) };
+      await preserveAndReset(AsyncStorage, JSON.stringify(next));
+      current.current = next;
+      setData(next);
+      setBlocked(false);
+      setError("");
+      return true;
+    } catch {
+      setError(
+        "We could not keep a recovery copy. Nothing has been reset. Free some device storage and try again.",
+      );
+      return false;
+    } finally {
+      lock.current = false;
+      setBusy(false);
+    }
+  }
   return (
-    <Context.Provider value={{ ...data, ready, busy, error, blocked, update }}>
+    <Context.Provider
+      value={{ ...data, ready, busy, error, blocked, update, recover }}
+    >
       {children}
     </Context.Provider>
   );

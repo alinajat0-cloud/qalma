@@ -32,14 +32,7 @@ export default function Onboarding() {
                 ? "Introduce terms gradually"
                 : "Familiar with the terms",
             ],
-            relationshipToIslam: [d.profile.relationshipToIslam],
-            ageRange: [d.profile.ageRange],
-            knowledgeLevel: [d.profile.knowledgeLevel],
             interests: d.profile.interests,
-            goals: d.profile.goals,
-            dailyMinutes: [`${d.profile.dailyMinutes} minutes`],
-            optionalRegions: d.profile.optionalRegions,
-            learningStyles: d.profile.learningStyles,
           }
         : {},
   );
@@ -59,7 +52,13 @@ export default function Onboarding() {
     const ok = await d.update((old) => ({ ...old, profile: next }));
     if (ok) {
       const first = today(next, d.state).nextLesson;
-      router.replace(first ? `/lesson/${first.id}` : "/(tabs)");
+      router.replace(
+        !d.state.methodIntroduced
+          ? "/method"
+          : first
+            ? `/lesson/${first.id}`
+            : "/(tabs)",
+      );
     }
   }
   return (
@@ -107,8 +106,8 @@ export default function Onboarding() {
             />
           )}
           <Button
-            label={step >= 6 && !selected.length ? "Skip for now" : "Continue"}
-            disabled={step < 6 && !selected.length}
+            label={"Continue"}
+            disabled={!selected.length}
             onPress={() => setStep(step + 1)}
           />
           {step > 0 && (

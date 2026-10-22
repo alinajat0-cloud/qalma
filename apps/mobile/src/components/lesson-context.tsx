@@ -1,9 +1,17 @@
+import { resolveLesson } from "../../../../packages/learning";
+import {
+  authoredHelp,
+  helpActions,
+  type HelpAction,
+} from "../../../../packages/learning/help";
+import { ContextualTutor } from "./contextual-tutor";
+import { tutorEnabled } from "../api";
+import { SourceDetail } from "./source-detail";
 import { trackLearningEvent } from "../../../../packages/learning/analytics";
 import { lessonTrust } from "../../../../packages/learning/trust";
 import { useState } from "react";
-import { Linking, Text } from "react-native";
+import { Text } from "react-native";
 import sources from "../../../../packages/learning/sources.json";
-import { resolveLesson } from "../../../../packages/learning";
 import { ContextSheet } from "./context-sheet";
 import { Button, styles } from "./ui";
 /** Shows canonical metadata, never promotes metadata checks into scholarly review. */
@@ -18,38 +26,18 @@ export function LessonContext({
     null,
   );
   const trust = lessonTrust(id);
-  const [error, setError] = useState(false);
-  const deeper = resolveLesson(id, {
-    contentDepth: "deeper",
-    newToTerminology: false,
-  });
-  const [action, setAction] = useState("Go deeper");
-  const foundation = resolveLesson(id, {
+  const [sourceId, setSourceId] = useState<string | null>(null);
+  const [action, setAction] = useState<HelpAction>("Explain differently");
+  const explanation = authoredHelp(id, action);
+  const fallbackLesson = resolveLesson(id, {
     contentDepth: "foundation",
-    newToTerminology: false,
+    newToTerminology: true,
   });
-  const explanation =
-    action === "Go deeper"
-      ? (deeper?.blocks.find((b) => b.id === "reading-context") ??
-        deeper?.blocks.find((b) => b.id === "depth-context"))
-      : action === "Give an example"
-        ? foundation?.blocks.find((b) => b.id === "everyday-example")
-        : action === "Why does this matter?"
-          ? deeper?.blocks.find((b) => b.type === "application")
-          : foundation?.blocks.find((b) => b.id === "plain-explanation");
+  const fallbackBlock =
+    fallbackLesson?.blocks.find((b) => b.type === "explanation") ??
+    fallbackLesson?.blocks[0];
   return (
     <>
-      {trust.disagreement && (
-        <Button
-          label="Scholars differed · context"
-          secondary
-          compact
-          onPress={() => {
-            trackLearningEvent({ name: "disagreement_opened" });
-            setOpen("disagreement");
-          }}
-        />
-      )}
       <Button
         label="Sources & context"
         secondary
@@ -90,15 +78,12 @@ export function LessonContext({
           ) : open === "help" ? (
             <>
               <Text style={styles.note}>
-                Authored lesson support, not a live AI response. Personal
-                rulings are outside this tool’s scope.
+                {explanation
+                  ? "From the authored lesson."
+                  : "Additional help is available only when a grounded Tutor connection is enabled."}{" "}
+                Personal rulings are outside this tool’s scope.
               </Text>
-              {[
-                "Explain differently",
-                "Give an example",
-                "Go deeper",
-                "Why does this matter?",
-              ].map((label) => (
+              {helpActions.map((label) => (
                 <Button
                   key={label}
                   label={label}
@@ -107,41 +92,42 @@ export function LessonContext({
                 />
               ))}
               <Text style={styles.body}>
-                {explanation && "body" in explanation
-                  ? explanation.body
+                {explanation
+                  ? explanation.text
                   : "There is not enough additional reviewed material attached to this lesson to go deeper reliably. Explore the attached sources, or ask a qualified teacher for personal religious guidance."}
               </Text>
+              {!explanation &&
+                fallbackBlock &&
+                tutorEnabled &&
+                (action === "Explain differently" ||
+                  action === "Give me an example") && (
+                  <ContextualTutor
+                    key={action}
+                    request={{
+                      lessonId: id,
+                      blockId: fallbackBlock.id,
+                      sourceIds,
+                      action:
+                        action === "Explain differently"
+                          ? "explainDifferently"
+                          : "giveExample",
+                    }}
+                  />
+                )}
             </>
           ) : (
             sourceIds.map((id) => {
               const source = sources.find((s) => s.id === id);
               return source ? (
-                <Text key={id} style={styles.body}>
-                  {source.title}
-                  {"\n"}
-                  {source.author} · {source.institution}
-                  {"\n"}
-                  <Text style={styles.note}>
-                    {source.source_type.replaceAll("_", " ")}
-                    {"\n"}
-                    {source.perspective_label}
-                    {source.school_label ? ` · ${source.school_label}` : ""}
-                    {"\n"}
-                    {source.provenance.note}
-                  </Text>
-                  {"\n"}
-                  <Text
-                    accessibilityRole="link"
-                    style={{ textDecorationLine: "underline" }}
-                    onPress={() =>
-                      void Linking.openURL(source.url).catch(() =>
-                        setError(true),
-                      )
-                    }
-                  >
-                    Open original source ↗
-                  </Text>
-                </Text>
+                <Button
+                  key={id}
+                  label={source.title}
+                  secondary
+                  onPress={() => {
+                    setOpen(null);
+                    setSourceId(id);
+                  }}
+                />
               ) : (
                 <Text key={id} style={styles.note}>
                   Source unavailable: {id}
@@ -149,12 +135,36 @@ export function LessonContext({
               );
             })
           )}
-          {error && (
-            <Text accessibilityRole="alert" style={styles.note}>
-              Unable to open the source. Please try again.
-            </Text>
+          {open === "sources" && trust.disagreement && (
+            <Button
+              label="More context"
+              secondary
+              onPress={() => {
+                trackLearningEvent({ name: "disagreement_opened" });
+                setOpen("disagreement");
+              }}
+            />
           )}
         </ContextSheet>
+      )}
+      {sourceId && (
+        <SourceDetail
+          id={sourceId}
+          closeLabel="Back to sources"
+          context={
+            fallbackLesson?.blocks
+              .filter(
+                (b) =>
+                  b.type === "sourceContext" && b.sourceIds.includes(sourceId),
+              )
+              .map((b) => ("body" in b ? b.body : ""))
+              .join(" ") || fallbackLesson?.term.usageNote
+          }
+          close={() => {
+            setSourceId(null);
+            setOpen("sources");
+          }}
+        />
       )}
     </>
   );

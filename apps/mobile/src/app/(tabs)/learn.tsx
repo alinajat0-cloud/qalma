@@ -1,6 +1,11 @@
+import { curriculumRoadmap } from "../../../../../packages/learning/roadmap";
 import { Text, View } from "react-native";
 import { router } from "expo-router";
-import { journeys, today } from "../../../../../packages/learning";
+import {
+  journeys,
+  today,
+  journeyStages,
+} from "../../../../../packages/learning";
 import { useLearning } from "../../state/learning";
 import {
   Screen,
@@ -23,7 +28,10 @@ export default function Learn() {
       <View style={styles.hero}>
         <Text style={styles.heading}>{p.journey.title}</Text>
         <Body>{p.journey.purpose}</Body>
-        <Progress done={d.state.journeyProgress[p.journey.id] ?? 0} total={5} />
+        <Progress
+          done={d.state.journeyProgress[p.journey.id] ?? 0}
+          total={p.journey.terms.length}
+        />
         <Button
           label="See my next stage"
           onPress={() => router.push(`/journey/${p.journey.id}`)}
@@ -36,7 +44,7 @@ export default function Learn() {
           <View key={j.id} style={styles.row}>
             <Text style={styles.heading}>{j.title}</Text>
             <Button
-              label={`${d.state.journeyProgress[j.id] ?? 0} of 5 lessons · Continue`}
+              label={`${d.state.journeyProgress[j.id] ?? 0} of ${j.terms.length} lessons · Continue`}
               secondary
               onPress={() => router.push(`/journey/${j.id}`)}
             />
@@ -55,7 +63,10 @@ export default function Learn() {
             </Text>
             <Text style={styles.heading}>{j.title}</Text>
             <Body>{j.purpose}</Body>
-            <Text style={styles.note}>{j.level} · 3 stages · 5 lessons</Text>
+            <Text style={styles.note}>
+              {j.level} · {journeyStages(j, d.state).length} stages ·{" "}
+              {j.terms.length} lessons
+            </Text>
             <Button
               label="Explore Journey →"
               secondary
@@ -63,6 +74,19 @@ export default function Learn() {
             />
           </View>
         ))}
+      <Kicker>THE WORLD AHEAD</Kicker>
+      <Body>
+        Future paths we’re planning. These lessons are not available yet.
+      </Body>
+      {curriculumRoadmap.map((family) => (
+        <View key={family.id} style={styles.row}>
+          <Text style={styles.heading}>{family.title}</Text>
+          <Body>{family.focus}</Body>
+          <Text style={styles.note}>
+            In planning · content and specialist review still required
+          </Text>
+        </View>
+      ))}
     </Screen>
   );
 }

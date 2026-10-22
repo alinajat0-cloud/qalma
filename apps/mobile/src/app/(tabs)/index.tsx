@@ -14,12 +14,15 @@ import {
   Button,
   Progress,
   styles,
+  NativeBrand,
 } from "../../components/ui";
 export default function Today() {
   const d = useLearning();
   if (!d.profile) return null;
   const plan = dailyRitual(d.profile, d.state),
     stages = journeyStages(plan.journey, d.state);
+  const reviewOnly =
+    plan.learned.length > 0 && !resumeLesson(d.state) && !plan.done;
   const stage = stages.findIndex((s) => !s.complete);
   return (
     <Screen>
@@ -30,7 +33,7 @@ export default function Today() {
           alignItems: "center",
         }}
       >
-        <Kicker>YOUR DAILY QALMA</Kicker>
+        <NativeBrand />
         <Button
           compact
           secondary
@@ -41,14 +44,32 @@ export default function Today() {
       <Title>
         {plan.done
           ? "A little wiser.\nDone for today."
-          : "One idea.\nMake it yours."}
+          : reviewOnly
+            ? "One short review.\nThen you’re done."
+            : "One idea.\nMake it yours."}
       </Title>
       <Body>
         {plan.done
           ? "Let today’s learning settle. Your place is saved."
-          : "A few quiet minutes to understand something meaningful."}
+          : reviewOnly
+            ? "You’ve learned your idea today. Bring a couple of familiar ideas back to mind."
+            : d.state.learningDays.length
+              ? "Welcome back. Your next idea is waiting; there’s no catching up to do."
+              : "A few quiet minutes to understand something meaningful."}
       </Body>
-      <View style={styles.hero}>
+      <View
+        style={[
+          styles.hero,
+          { borderTopWidth: 3, borderTopColor: "#C9A96B", paddingVertical: 28 },
+        ]}
+      >
+        {!plan.done && (
+          <Text style={styles.note}>
+            {reviewOnly
+              ? `Review · ${plan.due.length} ideas`
+              : `Learn · about ${plan.next?.minutes ?? 5} min / Recall · included${plan.due.length ? ` / Review · ${plan.due.length} ideas` : ""}`}
+          </Text>
+        )}
         <Kicker>
           {plan.done ? "TODAY, YOU LEARNED" : plan.journey.subject}
         </Kicker>
@@ -56,7 +77,9 @@ export default function Today() {
           {plan.done
             ? plan.learned.map((l) => l.title).join(" · ") ||
               "Your Journey is complete"
-            : (plan.next?.title ?? "This Journey is complete.")}
+            : reviewOnly
+              ? "Let’s see what you remember."
+              : (plan.next?.title ?? "This Journey is complete.")}
         </Text>
         <Text style={styles.note}>
           {plan.journey.title} ·{" "}
@@ -66,7 +89,7 @@ export default function Today() {
         </Text>
         <Progress
           done={d.state.journeyProgress[plan.journey.id] ?? 0}
-          total={5}
+          total={plan.journey.terms.length}
         />
         {!plan.done && !plan.learned.length && plan.next && (
           <Text style={styles.note}>

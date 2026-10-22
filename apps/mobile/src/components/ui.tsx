@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import {
   ActivityIndicator,
+  Alert,
   Animated,
   AccessibilityInfo,
   Image,
@@ -24,17 +25,25 @@ export const colors = {
 export function Screen({
   children,
   back = false,
+  footer,
+  header,
 }: {
   children: React.ReactNode;
   back?: boolean;
+  footer?: React.ReactNode;
+  header?: React.ReactNode;
 }) {
   const s = useLearning();
   return (
-    <SafeAreaView edges={["top", "left", "right"]} style={styles.root}>
+    <SafeAreaView
+      edges={["top", "bottom", "left", "right"]}
+      style={styles.root}
+    >
       <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior={Platform.OS === "ios" ? "padding" : "height"}
       >
+        {s.ready && !s.blocked && header}
         <ScrollView
           contentContainerStyle={styles.content}
           keyboardShouldPersistTaps="handled"
@@ -55,9 +64,37 @@ export function Screen({
               accessibilityLabel="Loading your learning"
             />
           ) : s.blocked ? (
-            <Text accessibilityRole="alert" style={styles.body}>
-              {s.error}
-            </Text>
+            <View>
+              <Title>Let’s get you learning again.</Title>
+              <Text accessibilityRole="alert" style={styles.body}>
+                {s.error}
+              </Text>
+              <Body>
+                You can start fresh. We’ll keep a private recovery copy of your
+                old data on this device first.
+              </Body>
+              <Button
+                label={
+                  s.busy ? "Keeping a recovery copy…" : "Start fresh safely"
+                }
+                disabled={s.busy}
+                onPress={() =>
+                  Alert.alert(
+                    "Start a new learning journey?",
+                    "Your current progress will be replaced with an empty profile. A recovery copy stays on this device; it is not a cloud backup.",
+                    [
+                      { text: "Keep my data", style: "cancel" },
+                      {
+                        text: "Keep copy and reset",
+                        onPress: () => {
+                          void s.recover();
+                        },
+                      },
+                    ],
+                  )
+                }
+              />
+            </View>
           ) : (
             <>
               {s.error ? (
@@ -69,6 +106,17 @@ export function Screen({
             </>
           )}
         </ScrollView>
+        {s.ready && !s.blocked && footer && (
+          <View
+            style={{
+              paddingHorizontal: 24,
+              borderTopWidth: 1,
+              borderTopColor: "#C9A96B40",
+            }}
+          >
+            {footer}
+          </View>
+        )}
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
@@ -164,9 +212,10 @@ export const styles = StyleSheet.create({
     marginVertical: 18,
   },
   heading: {
-    fontSize: 23,
-    lineHeight: 30,
-    fontWeight: "600",
+    fontFamily: Platform.OS === "ios" ? "Georgia" : "serif",
+    fontSize: 25,
+    lineHeight: 33,
+    fontWeight: "400",
     color: colors.charcoal,
     marginVertical: 12,
   },
@@ -177,14 +226,14 @@ export const styles = StyleSheet.create({
     marginVertical: 9,
   },
   note: {
-    fontSize: 13,
-    lineHeight: 21,
+    fontSize: 14,
+    lineHeight: 22,
     color: colors.emerald,
     marginVertical: 10,
   },
   kicker: {
-    fontSize: 11,
-    lineHeight: 18,
+    fontSize: 12,
+    lineHeight: 19,
     letterSpacing: 1.4,
     color: colors.emerald,
     marginTop: 16,
@@ -244,15 +293,13 @@ export const styles = StyleSheet.create({
 export function NativeBrand() {
   return (
     <Image
-      source={require("../../assets/qalma-wordmark.png")}
+      source={require("../../assets/qalma-wordmark-transparent.png")}
       accessibilityLabel="Qalma"
       resizeMode="contain"
       style={{
         width: 112,
         height: 38,
         marginBottom: 8,
-        backgroundColor: colors.emerald,
-        borderRadius: 8,
       }}
     />
   );
@@ -276,7 +323,7 @@ export function Immersive({
       Animated.timing(opacity, {
         toValue: 1,
         duration: 220,
-        useNativeDriver: true,
+        useNativeDriver: false,
       }).start();
     });
     return () => {

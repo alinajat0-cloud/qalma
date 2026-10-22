@@ -1,23 +1,18 @@
 import { z } from "zod";
 import { scheduleReview, scheduleSchema } from "./scheduling";
+// Zod strips obsolete profile fields when older snapshots are read. Progress lives separately.
 export const profileSchema = z.object({
   version: z.union([z.literal(1), z.literal(2)]).transform(() => 2 as const),
   learnerStage: z.literal("adult").default("adult"),
   contentDepth: z.enum(["foundation", "deeper"]).default("foundation"),
   newToTerminology: z.boolean().default(true),
-  relationshipToIslam: z.string(),
-  ageRange: z.string(),
-  knowledgeLevel: z.string(),
-  goals: z.array(z.string()),
   interests: z.array(z.string()),
-  dailyMinutes: z.number(),
-  learningStyles: z.array(z.string()),
-  optionalRegions: z.array(z.string()),
   primaryJourney: z.string(),
   activeJourneys: z.array(z.string()),
 });
 export type PersonalLearningProfile = z.infer<typeof profileSchema>;
 export const stateSchema = z.object({
+  methodIntroduced: z.boolean().default(false),
   version: z.union([z.literal(1), z.literal(2)]).transform(() => 2 as const),
   activeLesson: z
     .object({
@@ -59,6 +54,7 @@ export const stateSchema = z.object({
 });
 export type LearningState = z.infer<typeof stateSchema>;
 export const emptyState: LearningState = {
+  methodIntroduced: false,
   version: 2,
   activeLesson: null,
   completedLessons: {},

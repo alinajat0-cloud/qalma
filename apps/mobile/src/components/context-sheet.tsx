@@ -1,3 +1,4 @@
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useState } from "react";
 import { Modal, Pressable, ScrollView, Text, View } from "react-native";
 import {
@@ -9,11 +10,14 @@ export function ContextSheet({
   title,
   close,
   children,
+  closeLabel = "Back to lesson",
 }: {
   title: string;
   close: () => void;
+  closeLabel?: string;
   children: React.ReactNode;
 }) {
+  const insets = useSafeAreaInsets();
   return (
     <Modal transparent animationType="none" onRequestClose={close}>
       <View
@@ -35,7 +39,7 @@ export function ContextSheet({
             borderTopLeftRadius: 28,
             borderTopRightRadius: 28,
             padding: 24,
-            paddingBottom: 40,
+            paddingBottom: Math.max(24, insets.bottom),
             maxHeight: "80%",
             width: "100%",
             maxWidth: 600,
@@ -45,8 +49,10 @@ export function ContextSheet({
           <Text accessibilityRole="header" style={styles.heading}>
             {title}
           </Text>
-          <ScrollView>{children}</ScrollView>
-          <Button label="Back to lesson" secondary onPress={close} />
+          <ScrollView keyboardShouldPersistTaps="handled">
+            {children}
+          </ScrollView>
+          <Button label={closeLabel} secondary onPress={close} />
         </View>
       </View>
     </Modal>

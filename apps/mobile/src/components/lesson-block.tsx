@@ -1,9 +1,14 @@
+import {
+  revealRecall,
+  type RecallPhase,
+} from "../../../../packages/learning/lesson-flow";
+import { SourceDetail } from "./source-detail";
 import { TermBody } from "./context-sheet";
 import { ContextualTutor } from "./contextual-tutor";
 import { tutorEnabled } from "../api";
 import type { ContextualTutorRequest } from "../../../../packages/learning/tutor-contract";
 import { useState } from "react";
-import { Linking, Text, TextInput, View } from "react-native";
+import { Text, TextInput, View } from "react-native";
 import type { LessonBlock } from "../../../../packages/learning";
 import { glossary } from "../../../../packages/learning/glossary";
 import sources from "../../../../packages/learning/sources.json";
@@ -12,16 +17,25 @@ export function LessonBlockView({
   block,
   onReady,
   tutorContext,
+  recall,
 }: {
   tutorContext?: Omit<ContextualTutorRequest, "action" | "learnerText">;
+  recall?: {
+    answer: string;
+    setAnswer: (value: string) => void;
+    phase: RecallPhase;
+  };
   block: LessonBlock;
   onReady: () => void;
 }) {
   const Prose = tutorContext?.newToTerminology === false ? Body : TermBody;
   const [choice, setChoice] = useState<number | null>(null),
-    [answer, setAnswer] = useState(""),
-    [revealed, setRevealed] = useState(false),
-    [linkError, setLinkError] = useState("");
+    [localAnswer, setLocalAnswer] = useState(""),
+    [localPhase, setPhase] = useState<RecallPhase>("attempt"),
+    [sourceId, setSourceId] = useState<string | null>(null);
+  const answer = recall?.answer ?? localAnswer;
+  const setAnswer = recall?.setAnswer ?? setLocalAnswer;
+  const phase = recall?.phase ?? localPhase;
   if (block.type === "openingQuestion")
     return (
       <>
@@ -78,18 +92,32 @@ export function LessonBlockView({
     return (
       <>
         <Kicker>BRING IT BACK TO MIND</Kicker>
-        <Title>{block.title}</Title>
-        <Body>Try your own words before looking back.</Body>
-        <TextInput
-          accessibilityLabel="Your recall answer"
-          style={styles.input}
-          value={answer}
-          onChangeText={setAnswer}
-          multiline
-          maxLength={1200}
-          placeholder="What do you remember?"
-          placeholderTextColor="#C9A96B"
-        />
+        <Title>
+          {phase === "attempt" ? block.title : "Compare with the idea"}
+        </Title>
+        {phase === "attempt" && (
+          <Body>
+            Bring the idea back in your own words. The reference stays hidden
+            until you’re ready.
+          </Body>
+        )}
+        {phase === "attempt" ? (
+          <TextInput
+            accessibilityLabel="Your recall answer"
+            style={styles.input}
+            value={answer}
+            onChangeText={setAnswer}
+            multiline
+            maxLength={1200}
+            placeholder="What do you remember?"
+            placeholderTextColor="#C9A96B"
+          />
+        ) : (
+          <View>
+            <Kicker>YOUR WORDS</Kicker>
+            <Body>{answer}</Body>
+          </View>
+        )}
         {tutorEnabled && tutorContext && (
           <>
             <Body>
@@ -106,20 +134,32 @@ export function LessonBlockView({
             />
           </>
         )}
-        {!revealed ? (
-          <Button
-            label="Compare with the explanation"
-            disabled={!answer.trim()}
-            onPress={() => {
-              setRevealed(true);
-              onReady();
-            }}
-          />
+        {phase === "attempt" ? (
+          !recall && (
+            <Button
+              label="I’m ready to compare"
+              disabled={!answer.trim()}
+              onPress={() => {
+                setPhase(revealRecall(answer));
+              }}
+            />
+          )
         ) : (
           <View style={styles.hero}>
             <Kicker>A REFERENCE TO COMPARE WITH</Kicker>
             <Body>{block.reference}</Body>
             <Body>What did you capture? What would you add?</Body>
+            {!recall && (
+              <Button
+                label={
+                  phase === "checked" ? "Compared ✓" : "I’ve compared my answer"
+                }
+                onPress={() => {
+                  setPhase("checked");
+                  onReady();
+                }}
+              />
+            )}
           </View>
         )}
       </>
@@ -153,7 +193,8 @@ export function LessonBlockView({
         <Title>{block.title}</Title>
         <View style={styles.hero}>
           {block.nodes.map((n, i) => (
-            <View key={n}>
+            <View key={n} style={{ alignItems: "center" }}>
+              <Kicker>0{i + 1}</Kicker>
               <Text style={[styles.heading, { textAlign: "center" }]}>{n}</Text>
               {i < block.nodes.length - 1 && (
                 <Text style={[styles.note, { textAlign: "center" }]}>↓</Text>
@@ -180,9 +221,10 @@ export function LessonBlockView({
               },
             ]}
           >
-            <Kicker>
-              {i + 1} · {item.label}
-            </Kicker>
+            <Text style={[styles.heading, { color: "#0F4D3C" }]}>
+              {item.label}
+            </Text>
+            <Kicker>STEP {i + 1}</Kicker>
             <Prose>{item.detail}</Prose>
           </View>
         ))}
@@ -208,15 +250,9 @@ export function LessonBlockView({
           return source ? (
             <Button
               key={id}
-              label={`${source.title} ↗`}
+              label={source.title}
               secondary
-              onPress={() => {
-                void Linking.openURL(source.url).catch(() =>
-                  setLinkError(
-                    "This source could not be opened. Check your connection and try again.",
-                  ),
-                );
-              }}
+              onPress={() => setSourceId(id)}
             />
           ) : (
             <Text key={id} style={styles.note}>
@@ -227,10 +263,12 @@ export function LessonBlockView({
         <Text style={styles.note}>
           Introductory editorial content · specialist review pending
         </Text>
-        {linkError && (
-          <Text accessibilityRole="alert" style={styles.note}>
-            {linkError}
-          </Text>
+        {sourceId && (
+          <SourceDetail
+            id={sourceId}
+            context={block.body}
+            close={() => setSourceId(null)}
+          />
         )}
       </>
     );
@@ -270,16 +308,6 @@ export function LessonBlockView({
       </Kicker>
       <Title>{block.title}</Title>
       <Prose>{block.body}</Prose>
-      {tutorEnabled && tutorContext && block.type === "explanation" && (
-        <>
-          <ContextualTutor
-            request={{ ...tutorContext, action: "explainDifferently" }}
-          />
-          <ContextualTutor
-            request={{ ...tutorContext, action: "giveExample" }}
-          />
-        </>
-      )}
       {(block.type === "reflection" || block.type === "application") && (
         <TextInput
           accessibilityLabel="Your private reflection"

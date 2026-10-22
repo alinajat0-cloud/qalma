@@ -1,7 +1,12 @@
+import {
+  revealRecall,
+  type RecallPhase,
+  previousIdea,
+} from "../../../../../packages/learning/lesson-flow";
 import { trackLearningEvent } from "../../../../../packages/learning/analytics";
 import { LessonContext } from "../../components/lesson-context";
 import { useEffect, useState } from "react";
-import { Text, View } from "react-native";
+import { Keyboard, Text, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import {
   finishLesson,
@@ -45,6 +50,8 @@ function Player({ id }: { id: string }) {
       ),
     ),
     [answered, setAnswered] = useState(false);
+  const [recallAnswer, setRecallAnswer] = useState("");
+  const [recallPhase, setRecallPhase] = useState<RecallPhase>("attempt");
   useEffect(() => {
     if (active?.lessonId === id) trackLearningEvent({ name: "lesson_resume" });
     if (!lesson || d.state.completedLessons[id] || active?.lessonId === id)
@@ -81,6 +88,8 @@ function Player({ id }: { id: string }) {
     if (ok) {
       setStep(position);
       setAnswered(false);
+      setRecallAnswer("");
+      setRecallPhase("attempt");
     }
   }
   if (!lesson)
@@ -109,7 +118,91 @@ function Player({ id }: { id: string }) {
     }
   }
   return (
-    <Screen key={step}>
+    <Screen
+      key={`${step}-${recallPhase}`}
+      header={
+        <View
+          style={{
+            paddingHorizontal: 24,
+            flexDirection: "row",
+            justifyContent: "space-between",
+          }}
+        >
+          <Button
+            label="Leave lesson"
+            secondary
+            compact
+            onPress={() => {
+              trackLearningEvent({ name: "lesson_abandon" });
+              router.replace("/(tabs)");
+            }}
+          />
+          <Button
+            label={d.state.savedItems.includes(id) ? "Saved ✓" : "Save"}
+            secondary
+            compact
+            disabled={d.busy}
+            onPress={() => {
+              void d.update((old) => ({
+                ...old,
+                state: {
+                  ...old.state,
+                  savedItems: old.state.savedItems.includes(id)
+                    ? old.state.savedItems.filter((x) => x !== id)
+                    : [...old.state.savedItems, id],
+                },
+              }));
+            }}
+          />
+        </View>
+      }
+      footer={
+        <>
+          <Button
+            label={
+              d.busy
+                ? "Saving…"
+                : block.type === "shortRecall" && recallPhase === "attempt"
+                  ? "I’m ready to compare"
+                  : block.type === "shortRecall" && recallPhase === "compare"
+                    ? "I’ve compared my answer"
+                    : step === lesson.blocks.length - 1
+                      ? "Complete lesson"
+                      : "Continue →"
+            }
+            disabled={
+              d.busy ||
+              (block.type === "shortRecall"
+                ? recallPhase === "attempt" && !recallAnswer.trim()
+                : needsAnswer && !answered)
+            }
+            onPress={() => {
+              if (block.type === "shortRecall" && recallPhase !== "checked") {
+                Keyboard.dismiss();
+                if (recallPhase === "attempt")
+                  setRecallPhase(revealRecall(recallAnswer));
+                else {
+                  setRecallPhase("checked");
+                  setAnswered(true);
+                }
+              } else void next();
+            }}
+          />
+
+          {step > 0 && (
+            <Button
+              label="Previous idea"
+              secondary
+              compact
+              disabled={d.busy}
+              onPress={() => {
+                void move(previousIdea(step));
+              }}
+            />
+          )}
+        </>
+      }
+    >
       <Kicker>
         {step + 1} / {lesson.blocks.length} · {lesson.minutes} MIN
       </Kicker>
@@ -117,6 +210,15 @@ function Player({ id }: { id: string }) {
       <LessonBlockView
         key={block.id}
         block={block}
+        recall={
+          block.type === "shortRecall"
+            ? {
+                answer: recallAnswer,
+                setAnswer: setRecallAnswer,
+                phase: recallPhase,
+              }
+            : undefined
+        }
         tutorContext={{
           lessonId: id,
           blockId: block.id,
@@ -125,67 +227,12 @@ function Player({ id }: { id: string }) {
         }}
         onReady={() => setAnswered(true)}
       />
-      <Button
-        label={
-          d.busy
-            ? "Saving…"
-            : step === lesson.blocks.length - 1
-              ? "Complete lesson"
-              : "Continue →"
-        }
-        disabled={d.busy || (needsAnswer && !answered)}
-        onPress={() => {
-          void next();
-        }}
-      />
-      <LessonContext id={id} sourceIds={lesson.sourceIds} />
-      <View
-        style={{
-          flexDirection: "row",
-          flexWrap: "wrap",
-          justifyContent: "space-between",
-        }}
-      >
-        {step > 0 && (
-          <Button
-            label="Previous"
-            secondary
-            compact
-            onPress={() => {
-              void move(step - 1);
-            }}
-          />
-        )}
-        <Button
-          label={d.state.savedItems.includes(id) ? "Saved ✓" : "Save"}
-          secondary
-          compact
-          disabled={d.busy}
-          onPress={() => {
-            void d.update((old) => ({
-              ...old,
-              state: {
-                ...old.state,
-                savedItems: old.state.savedItems.includes(id)
-                  ? old.state.savedItems.filter((x) => x !== id)
-                  : [...old.state.savedItems, id],
-              },
-            }));
-          }}
-        />
-        <Button
-          label="Leave"
-          secondary
-          compact
-          onPress={() => {
-            trackLearningEvent({ name: "lesson_abandon" });
-            router.replace("/(tabs)");
-          }}
-        />
-      </View>
+      {(block.type !== "shortRecall" || recallPhase !== "attempt") && (
+        <LessonContext id={id} sourceIds={lesson.sourceIds} />
+      )}
       <Text style={styles.note}>
-        Reflections stay in this session. Completed lessons are saved on this
-        device.
+        Your place is saved on this device. Written answers stay in this
+        session.
       </Text>
     </Screen>
   );

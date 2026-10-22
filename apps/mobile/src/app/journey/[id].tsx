@@ -28,8 +28,13 @@ export default function Journey() {
     <Screen back>
       <Immersive eyebrow={j.subject} title={j.title} />
       <Body>{j.purpose}</Body>
-      <Text style={styles.note}>{j.level} · 5 learning days · 5–7 min/day</Text>
-      <Progress done={d.state.journeyProgress[j.id] ?? 0} total={5} />
+      <Text style={styles.note}>
+        {j.level} · {j.terms.length} lessons · 5–7 min/day
+      </Text>
+      <Progress
+        done={d.state.journeyProgress[j.id] ?? 0}
+        total={j.terms.length}
+      />
       {d.profile?.primaryJourney !== j.id && (
         <Button
           label="Make this my current Journey"
@@ -58,7 +63,11 @@ export default function Journey() {
             {
               borderLeftWidth: 2,
               borderLeftColor: stage.complete ? "#C9A96B" : "#0F4D3C",
-              paddingLeft: 20,
+              paddingLeft: 24,
+              paddingRight: 18,
+              marginVertical: 12,
+              borderRadius: 18,
+              backgroundColor: index === current ? "#0F4D3C0C" : "transparent",
             },
           ]}
         >
@@ -66,7 +75,7 @@ export default function Journey() {
             accessibilityLabel={`Stage ${index + 1}`}
             style={{
               width: 38,
-              height: 38,
+              minHeight: 38,
               borderRadius: 19,
               backgroundColor:
                 stage.complete || index === current ? "#0F4D3C" : "#0F4D3C18",

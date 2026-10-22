@@ -1,3 +1,4 @@
+import { stageGroups } from "./lesson-flow";
 import { journeys, lessons, recommendJourney } from "./curriculum";
 import {
   completeLesson,
@@ -39,15 +40,7 @@ export function buildProfile(
       answers.contentDepth?.[0] === "Deeper" ? "deeper" : "foundation",
     newToTerminology:
       answers.newToTerminology?.[0] !== "Familiar with the terms",
-    relationshipToIslam:
-      answers.relationshipToIslam?.[0] ?? "Prefer not to say",
-    ageRange: answers.ageRange?.[0] ?? "Prefer not to say",
-    knowledgeLevel: answers.knowledgeLevel?.[0] ?? "Starting out",
-    goals: answers.goals ?? [],
     interests: answers.interests ?? [],
-    dailyMinutes: parseInt(answers.dailyMinutes?.[0] ?? "5"),
-    learningStyles: answers.learningStyles ?? [],
-    optionalRegions: answers.optionalRegions ?? [],
     primaryJourney,
     activeJourneys: [primaryJourney],
   };
@@ -125,14 +118,12 @@ export function journeyStages(journey: Journey, state: LearningState) {
     ],
   };
   const titles = stageTitles[journey.id] ?? ["Begin", "Connect", "Review"];
-  return [[0, 1], [2, 3], [4]].map((indexes, index) => {
-    const rows = lessons.filter(
-      (l) => l.journey === journey.id && indexes.includes(l.index),
-    );
+  const journeyLessons = lessons.filter((l) => l.journey === journey.id);
+  return stageGroups(journeyLessons).map((rows, index) => {
     const done = rows.filter((l) => state.completedLessons[l.id]).length;
     return {
       id: `${journey.id}-${index}`,
-      title: titles[index],
+      title: titles[index] ?? `Further connections ${index + 1}`,
       lessons: rows,
       done,
       total: rows.length,

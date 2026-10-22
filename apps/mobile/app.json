@@ -7,7 +7,8 @@
     "icon": "./assets/qalma-icon.png",
     "userInterfaceStyle": "dark",
     "ios": {
-      "supportsTablet": false
+      "supportsTablet": false,
+      "bundleIdentifier": "com.anonymous.qalma"
     },
     "android": {
       "adaptiveIcon": {
@@ -16,7 +17,8 @@
       }
     },
     "plugins": [
-      "expo-router"
+      "expo-router",
+      "expo-status-bar"
     ],
     "scheme": "qalma"
   }

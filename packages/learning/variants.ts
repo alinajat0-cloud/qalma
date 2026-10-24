@@ -117,6 +117,17 @@ export function resolveLesson(
       body: `${section.explanation} ${section.why}`,
       sourceIds: section.sourceIds,
     });
+  if (preferences.contentDepth === "deeper" && id === "hadith-isnad") {
+    blocks.splice(blocks.length - 1, 0, {
+      id: "material-context",
+      type: "image",
+      title: "A page carried forward",
+      assetKey: "met-756811",
+      caption:
+        "A later example of manuscript culture, not evidence for the reliability of a report.",
+      credit: "The Metropolitan Museum of Art · 756811 · CC0",
+    });
+  }
   // Both depths expose the same provenance, including the optional deeper reading.
   const canonicalReading = variant
     ? editions.find(

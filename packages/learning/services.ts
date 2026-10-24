@@ -1,3 +1,4 @@
+import { recommendedPath } from "./path";
 import { stageGroups } from "./lesson-flow";
 import { journeys, lessons, recommendJourney } from "./curriculum";
 import {
@@ -11,22 +12,14 @@ export function today(
   state: LearningState,
   now = new Date(),
 ) {
-  const journey =
-    journeys.find(
-      (j) =>
-        j.id ===
-        (lessons.find((l) => l.id === resumeLesson(state)?.lessonId)?.journey ??
-          profile.primaryJourney),
-    ) ?? journeys[0];
+  const path = recommendedPath(profile, state, now);
   return {
-    journey,
-    nextLesson:
-      lessons.find((l) => l.id === resumeLesson(state)?.lessonId) ??
-      lessons.find(
-        (l) => l.journey === journey.id && !state.completedLessons[l.id],
-      ) ??
-      null,
-    due: state.reviewQueue.filter((q) => new Date(q.due) <= now),
+    journey:
+      journeys.find((j) => j.id === path.nextLesson?.journey) ??
+      journeys.find((j) => j.id === profile.primaryJourney) ??
+      journeys[0],
+    nextLesson: path.nextLesson,
+    due: state.reviewQueue.filter((q) => Date.parse(q.due) <= now.getTime()),
   };
 }
 export function buildProfile(

@@ -1,3 +1,5 @@
+import { Entrance } from "../../components/motion";
+import { useFeedback } from "../../components/sensory";
 import {
   revealRecall,
   type RecallPhase,
@@ -10,6 +12,8 @@ import { Keyboard, Text, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import {
   finishLesson,
+  journeys,
+  journeyStages,
   resolveLesson,
   resumeLesson,
 } from "../../../../../packages/learning";
@@ -28,6 +32,7 @@ export default function Lesson() {
   return <Player key={id} id={id} />;
 }
 function Player({ id }: { id: string }) {
+  const feedback = useFeedback();
   const d = useLearning(),
     active = resumeLesson(d.state),
     preferences =
@@ -111,6 +116,16 @@ function Player({ id }: { id: string }) {
         state: finishLesson(old.state, id),
       }));
       if (ok) {
+        const journey = journeys.find((j) => j.id === lesson!.journey)!;
+        const before = journeyStages(journey, d.state).find((s) =>
+          s.lessons.some((l) => l.id === id),
+        );
+        const after = journeyStages(journey, finishLesson(d.state, id)).find(
+          (s) => s.id === before?.id,
+        );
+        feedback(
+          after?.complete && !before?.complete ? "milestone" : "complete",
+        );
         if (!Object.keys(d.state.completedLessons).length)
           trackLearningEvent({ name: "first_lesson_complete" });
         router.replace({ pathname: "/completion", params: { id } });
@@ -207,26 +222,28 @@ function Player({ id }: { id: string }) {
         {step + 1} / {lesson.blocks.length} · {lesson.minutes} MIN
       </Kicker>
       <Progress done={step} total={lesson.blocks.length} />
-      <LessonBlockView
-        key={block.id}
-        block={block}
-        recall={
-          block.type === "shortRecall"
-            ? {
-                answer: recallAnswer,
-                setAnswer: setRecallAnswer,
-                phase: recallPhase,
-              }
-            : undefined
-        }
-        tutorContext={{
-          lessonId: id,
-          blockId: block.id,
-          sourceIds: lesson.sourceIds,
-          ...preferences,
-        }}
-        onReady={() => setAnswered(true)}
-      />
+      <Entrance identity={block.id}>
+        <LessonBlockView
+          key={block.id}
+          block={block}
+          recall={
+            block.type === "shortRecall"
+              ? {
+                  answer: recallAnswer,
+                  setAnswer: setRecallAnswer,
+                  phase: recallPhase,
+                }
+              : undefined
+          }
+          tutorContext={{
+            lessonId: id,
+            blockId: block.id,
+            sourceIds: lesson.sourceIds,
+            ...preferences,
+          }}
+          onReady={() => setAnswered(true)}
+        />
+      </Entrance>
       {(block.type !== "shortRecall" || recallPhase !== "attempt") && (
         <LessonContext id={id} sourceIds={lesson.sourceIds} />
       )}

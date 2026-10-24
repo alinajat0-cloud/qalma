@@ -1,3 +1,5 @@
+import { MotionProvider } from "../components/motion";
+import { SensoryProvider } from "../components/sensory";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { LearningProvider, useLearning } from "../state/learning";
@@ -18,7 +20,11 @@ export default function Layout() {
   return (
     <LearningProvider>
       <StatusBar style="dark" />
-      <ReadyRoutes />
+      <MotionProvider>
+        <SensoryProvider>
+          <ReadyRoutes />
+        </SensoryProvider>
+      </MotionProvider>
     </LearningProvider>
   );
 }

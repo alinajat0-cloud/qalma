@@ -1,3 +1,5 @@
+import { WorldLandmark } from "../../components/world";
+import { recommendedPath } from "../../../../../packages/learning/path";
 import { View, Text } from "react-native";
 import { router } from "expo-router";
 import {
@@ -19,13 +21,38 @@ import {
 export default function Today() {
   const d = useLearning();
   if (!d.profile) return null;
+  const path = recommendedPath(d.profile, d.state);
   const plan = dailyRitual(d.profile, d.state),
     stages = journeyStages(plan.journey, d.state);
   const reviewOnly =
     plan.learned.length > 0 && !resumeLesson(d.state) && !plan.done;
   const stage = stages.findIndex((s) => !s.complete);
   return (
-    <Screen>
+    <Screen
+      footer={
+        !plan.done ? (
+          <Button
+            label={
+              resumeLesson(d.state)
+                ? "Continue where you left off"
+                : reviewOnly
+                  ? `Review ${plan.due.length} ideas`
+                  : "Continue my path"
+            }
+            onPress={() =>
+              reviewOnly
+                ? router.push({
+                    pathname: "/review",
+                    params: { concept: plan.due[0]?.conceptId },
+                  })
+                : plan.next
+                  ? router.push(`/lesson/${plan.next.id}`)
+                  : router.push("/path")
+            }
+          />
+        ) : undefined
+      }
+    >
       <View
         style={{
           flexDirection: "row",
@@ -41,6 +68,7 @@ export default function Today() {
           onPress={() => router.push("/profile")}
         />
       </View>
+      <Kicker>YOUR PATH · ONE DAY AT A TIME</Kicker>
       <Title>
         {plan.done
           ? "A little wiser.\nDone for today."
@@ -57,6 +85,10 @@ export default function Today() {
               ? "Welcome back. Your next idea is waiting; there’s no catching up to do."
               : "A few quiet minutes to understand something meaningful."}
       </Body>
+      <WorldLandmark
+        journey={path.nextLesson?.journey ?? plan.journey.id}
+        compact
+      />
       <View
         style={[
           styles.hero,
@@ -96,33 +128,6 @@ export default function Today() {
             About {plan.next.minutes} min · recall included
           </Text>
         )}
-        {!plan.done &&
-          (plan.learned.length && !resumeLesson(d.state) ? (
-            <Button
-              label={`A short review · ${plan.due.length} concepts`}
-              onPress={() =>
-                router.push({
-                  pathname: "/review",
-                  params: { concept: plan.due[0]?.conceptId },
-                })
-              }
-            />
-          ) : (
-            <Button
-              label={
-                resumeLesson(d.state)
-                  ? "Continue where you left off"
-                  : plan.next
-                    ? "Start with one question"
-                    : "Explore Journeys"
-              }
-              onPress={() =>
-                plan.next
-                  ? router.push(`/lesson/${plan.next.id}`)
-                  : router.push("/(tabs)/learn")
-              }
-            />
-          ))}
         {plan.done && (
           <>
             <Body>{plan.reviewed} concepts reviewed today.</Body>
@@ -146,6 +151,10 @@ export default function Today() {
           }
         />
       )}
+      <Text style={styles.note}>
+        {path.completed} / {path.total} lessons along your path ·{" "}
+        {path.currentStage?.title}
+      </Text>
       <View style={styles.row}>
         <Kicker>KNOWLEDGE THAT GROWS</Kicker>
         <Body>
@@ -156,10 +165,8 @@ export default function Today() {
       <Button
         secondary
         compact
-        label={
-          plan.done ? "Explore more, if you’d like" : "See your Journey map"
-        }
-        onPress={() => router.push(`/journey/${plan.journey.id}`)}
+        label={plan.done ? "Explore more, if you’d like" : "See my path"}
+        onPress={() => router.push("/path")}
       />
       <Text style={styles.note}>
         No catching up required. Continue at your own pace.

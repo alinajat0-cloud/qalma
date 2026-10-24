@@ -1,6 +1,5 @@
 import { router } from "expo-router";
 import { View, Text } from "react-native";
-import { today } from "../../../../packages/learning";
 import { useLearning } from "../state/learning";
 import { Screen, Title, Body, Kicker, Button, styles } from "../components/ui";
 export default function Method() {
@@ -9,7 +8,7 @@ export default function Method() {
     <Screen
       footer={
         <Button
-          label={d.busy ? "Saving…" : "Let’s try one idea"}
+          label={d.busy ? "Saving…" : "Show me my path"}
           disabled={d.busy || !d.profile}
           onPress={() => {
             void d
@@ -19,8 +18,7 @@ export default function Method() {
               }))
               .then((ok) => {
                 if (!ok || !d.profile) return;
-                const next = today(d.profile, d.state).nextLesson;
-                router.replace(next ? `/lesson/${next.id}` : "/(tabs)");
+                router.replace("/path");
               });
           }}
         />

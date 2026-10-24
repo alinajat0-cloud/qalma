@@ -1,3 +1,4 @@
+import { recommendedPath } from "./path";
 import { lessons, journeys } from "./curriculum";
 import type { LearningState, PersonalLearningProfile } from "./model";
 export function localDay(date: Date) {
@@ -34,13 +35,12 @@ export function dailyRitual(
     journeys.find(
       (j) =>
         j.id ===
-        (active?.journey ?? learned.at(-1)?.journey ?? profile.primaryJourney),
+        (active?.journey ??
+          learned.at(-1)?.journey ??
+          recommendedPath(profile, state, now).nextLesson?.journey ??
+          profile.primaryJourney),
     ) ?? journeys[0];
-  const next =
-    active ??
-    lessons.find(
-      (l) => l.journey === journey.id && !state.completedLessons[l.id],
-    );
+  const next = active ?? recommendedPath(profile, state, now).nextLesson;
   return {
     day,
     journey,

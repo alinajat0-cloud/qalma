@@ -1,9 +1,10 @@
+import { AnimatedFill, useReducedMotion } from "./motion";
+import { type } from "./type";
 import React, { useEffect, useState } from "react";
 import {
   ActivityIndicator,
   Alert,
   Animated,
-  AccessibilityInfo,
   Image,
   KeyboardAvoidingView,
   Platform,
@@ -149,7 +150,17 @@ export function Button({
           borderWidth: 0,
           paddingVertical: 8,
         },
-        (pressed || disabled) && { opacity: 0.55 },
+        !secondary && {
+          borderBottomWidth: pressed ? 1 : 4,
+          borderBottomColor: "#082F25",
+          transform: [{ translateY: pressed ? 3 : 0 }],
+          shadowColor: colors.charcoal,
+          shadowOffset: { width: 0, height: 3 },
+          shadowOpacity: pressed ? 0 : 0.12,
+          shadowRadius: 5,
+          elevation: pressed ? 0 : 2,
+        },
+        (pressed || disabled) && { opacity: disabled ? 0.55 : 0.9 },
       ]}
     >
       <Text
@@ -186,11 +197,9 @@ export function Progress({ done, total }: { done: number; total: number }) {
       }}
       style={styles.track}
     >
-      <View
-        style={[
-          styles.fill,
-          { width: `${Math.min(100, total ? (done / total) * 100 : 0)}%` },
-        ]}
+      <AnimatedFill
+        fraction={total ? done / total : 0}
+        color={colors.emerald}
       />
     </View>
   );
@@ -205,36 +214,28 @@ export const styles = StyleSheet.create({
     alignSelf: "center",
   },
   title: {
-    fontFamily: Platform.OS === "ios" ? "Georgia" : "serif",
-    fontSize: 35,
-    lineHeight: 42,
+    ...type.display,
     color: colors.charcoal,
     marginVertical: 18,
   },
   heading: {
-    fontFamily: Platform.OS === "ios" ? "Georgia" : "serif",
-    fontSize: 25,
-    lineHeight: 33,
+    ...type.concept,
     fontWeight: "400",
     color: colors.charcoal,
     marginVertical: 12,
   },
   body: {
-    fontSize: 17,
-    lineHeight: 27,
+    ...type.body,
     color: colors.charcoal,
     marginVertical: 9,
   },
   note: {
-    fontSize: 14,
-    lineHeight: 22,
+    ...type.citation,
     color: colors.emerald,
     marginVertical: 10,
   },
   kicker: {
-    fontSize: 12,
-    lineHeight: 19,
-    letterSpacing: 1.4,
+    ...type.metadata,
     color: colors.emerald,
     marginTop: 16,
   },
@@ -254,9 +255,7 @@ export const styles = StyleSheet.create({
     marginVertical: 9,
   },
   buttonText: {
-    fontSize: 16,
-    lineHeight: 22,
-    fontWeight: "600",
+    ...type.cta,
     color: colors.ivory,
   },
   secondary: { backgroundColor: "transparent" },
@@ -282,8 +281,7 @@ export const styles = StyleSheet.create({
   },
   fill: { height: 6, backgroundColor: colors.emerald },
   arabic: {
-    fontSize: 68,
-    lineHeight: 95,
+    ...type.arabic,
     color: colors.emerald,
     textAlign: "center",
     marginVertical: 20,
@@ -315,22 +313,21 @@ export function Immersive({
   children?: React.ReactNode;
 }) {
   const [opacity] = useState(() => new Animated.Value(1));
+  const reduced = useReducedMotion();
   useEffect(() => {
-    let live = true;
-    void AccessibilityInfo.isReduceMotionEnabled().then((reduced) => {
-      if (!live || reduced) return;
-      opacity.setValue(0);
-      Animated.timing(opacity, {
-        toValue: 1,
-        duration: 220,
-        useNativeDriver: false,
-      }).start();
-    });
-    return () => {
-      live = false;
+    if (reduced) {
       opacity.stopAnimation();
-    };
-  }, [opacity]);
+      opacity.setValue(1);
+      return;
+    }
+    opacity.setValue(0);
+    Animated.timing(opacity, {
+      toValue: 1,
+      duration: 220,
+      useNativeDriver: true,
+    }).start();
+    return () => opacity.stopAnimation();
+  }, [opacity, reduced]);
   return (
     <Animated.View
       style={{

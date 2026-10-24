@@ -12,6 +12,9 @@ export const profileSchema = z.object({
 });
 export type PersonalLearningProfile = z.infer<typeof profileSchema>;
 export const stateSchema = z.object({
+  sensory: z
+    .object({ sound: z.boolean(), haptics: z.boolean() })
+    .default({ sound: false, haptics: true }),
   methodIntroduced: z.boolean().default(false),
   version: z.union([z.literal(1), z.literal(2)]).transform(() => 2 as const),
   activeLesson: z
@@ -54,6 +57,7 @@ export const stateSchema = z.object({
 });
 export type LearningState = z.infer<typeof stateSchema>;
 export const emptyState: LearningState = {
+  sensory: { sound: false, haptics: true },
   methodIntroduced: false,
   version: 2,
   activeLesson: null,

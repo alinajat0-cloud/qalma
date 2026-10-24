@@ -1,5 +1,8 @@
-import { useLocalSearchParams, router } from "expo-router";
-import { Text, View } from "react-native";
+import { PathMap } from "../../components/path-map";
+import { WorldLandmark } from "../../components/world";
+import { recommendedPath } from "../../../../../packages/learning/path";
+import { useLocalSearchParams } from "expo-router";
+import { Text } from "react-native";
 import { journeys, journeyStages } from "../../../../../packages/learning";
 import { useLearning } from "../../state/learning";
 import {
@@ -7,7 +10,6 @@ import {
   Screen,
   Title,
   Body,
-  Kicker,
   Button,
   Progress,
   styles,
@@ -55,61 +57,15 @@ export default function Journey() {
           }}
         />
       )}
-      {stages.map((stage, index) => (
-        <View
-          key={stage.id}
-          style={[
-            styles.row,
-            {
-              borderLeftWidth: 2,
-              borderLeftColor: stage.complete ? "#C9A96B" : "#0F4D3C",
-              paddingLeft: 24,
-              paddingRight: 18,
-              marginVertical: 12,
-              borderRadius: 18,
-              backgroundColor: index === current ? "#0F4D3C0C" : "transparent",
-            },
-          ]}
-        >
-          <Text
-            accessibilityLabel={`Stage ${index + 1}`}
-            style={{
-              width: 38,
-              minHeight: 38,
-              borderRadius: 19,
-              backgroundColor:
-                stage.complete || index === current ? "#0F4D3C" : "#0F4D3C18",
-              color:
-                stage.complete || index === current ? "#F7F3E9" : "#0F4D3C",
-              textAlign: "center",
-              lineHeight: 38,
-            }}
-          >
-            {stage.complete ? "✓" : index + 1}
-          </Text>
-          <Kicker>
-            {stage.complete
-              ? "COMPLETED"
-              : index === current
-                ? "CURRENT STAGE"
-                : "AHEAD ON YOUR PATH"}{" "}
-            · {index + 1}
-          </Kicker>
-          <Text style={styles.heading}>{stage.title}</Text>
-          <Text style={styles.note}>
-            {stage.done} / {stage.total} lessons
-          </Text>
-          {(index === current || stage.complete) &&
-            stage.lessons.map((l) => (
-              <Button
-                key={l.id}
-                label={`${d.state.completedLessons[l.id] ? "✓ " : ""}${l.title}`}
-                secondary
-                onPress={() => router.push(`/lesson/${l.id}`)}
-              />
-            ))}
-        </View>
-      ))}
+      <WorldLandmark journey={j.id} compact />
+      {d.profile && (
+        <PathMap
+          stages={recommendedPath(
+            { ...d.profile, primaryJourney: j.id },
+            d.state,
+          ).stages.filter((s) => s.journeyId === j.id)}
+        />
+      )}
       {current < 0 && (
         <Body>
           Journey complete. Your concepts remain in the review queue so you can

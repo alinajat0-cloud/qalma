@@ -1,3 +1,4 @@
+import { recommendedPath } from "../../../../packages/learning/path";
 import { ReminderPreference } from "../components/reminder-preference";
 import { Text, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
@@ -45,7 +46,10 @@ export default function Completion() {
         />
       }
     >
-      <Immersive eyebrow="LESSON COMPLETE ✓" title="One idea, now yours.">
+      <Immersive
+        eyebrow="LESSON COMPLETE ✓"
+        title={stage.complete ? "A chapter connected." : "One idea, now yours."}
+      >
         <Text style={{ color: "#F7F3E9", fontSize: 17, lineHeight: 27 }}>
           {l.title}
         </Text>
@@ -74,6 +78,20 @@ export default function Completion() {
           {j.title}
         </Body>
       </View>
+      {d.profile && (
+        <View style={styles.hero}>
+          <Kicker>YOUR NEXT STEP IS PREPARED</Kicker>
+          <Body>
+            {recommendedPath(d.profile, d.state).nextLesson?.title ??
+              "Your path is complete. Keep your ideas alive with review."}
+          </Body>
+          <Button
+            label="See my path"
+            secondary
+            onPress={() => router.replace("/path")}
+          />
+        </View>
+      )}
       <Kicker>{stage.complete ? "STAGE COMPLETE" : "STAGE PROGRESS"}</Kicker>
       <Body>
         {stage.title} · {stage.done} / {stage.total}

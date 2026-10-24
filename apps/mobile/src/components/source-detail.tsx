@@ -1,3 +1,4 @@
+import { sourceRole } from "../../../../packages/learning/source-roles";
 import { openOriginalSource } from "../../../../packages/learning/source-link";
 import { useState } from "react";
 import { Linking, Text, View } from "react-native";
@@ -22,10 +23,12 @@ export function SourceDetail({
     <ContextSheet title="Source" close={close} closeLabel={closeLabel}>
       {source ? (
         <>
+          <Kicker>{sourceRole(id)?.label}</Kicker>
           <Text style={styles.heading}>{source.title}</Text>
           <Body>{source.author}</Body>
           <Text style={styles.note}>{source.institution}</Text>
-          <Kicker>WHY IT’S HERE</Kicker>
+          <Body>{sourceRole(id)?.purpose}</Body>
+          <Kicker>CONNECTION TO THIS LESSON</Kicker>
           <Body>
             {context ??
               "This reference accompanies the lesson’s explanation. It lets you check the wider context and attribution; it is not a specialist review of Qalma’s lesson."}

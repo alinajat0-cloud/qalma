@@ -21,6 +21,44 @@ export default function Profile() {
         label="Edit preferences"
         onPress={() => router.push("/onboarding")}
       />
+      <Button
+        label={`Learning sounds: ${d.state.sensory.sound ? "on" : "off"}`}
+        secondary
+        disabled={d.busy}
+        onPress={() => {
+          void d.update((old) => ({
+            ...old,
+            state: {
+              ...old.state,
+              sensory: {
+                ...old.state.sensory,
+                sound: !old.state.sensory.sound,
+              },
+            },
+          }));
+        }}
+      />
+      <Button
+        label={`Gentle haptics: ${d.state.sensory.haptics ? "on" : "off"}`}
+        secondary
+        disabled={d.busy}
+        onPress={() => {
+          void d.update((old) => ({
+            ...old,
+            state: {
+              ...old.state,
+              sensory: {
+                ...old.state.sensory,
+                haptics: !old.state.sensory.haptics,
+              },
+            },
+          }));
+        }}
+      />
+      <Body>
+        Sounds are off by default. Progress always has a visible explanation.
+        Motion follows your device’s Reduce Motion setting.
+      </Body>
       <Text style={styles.note}>
         Your learning is stored on this device. Preferences do not infer beliefs
         or religious worth. Self-review helps you decide what to practise next.

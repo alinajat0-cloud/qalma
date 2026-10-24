@@ -34,6 +34,57 @@ export default function Library() {
         {concepts.length} concepts encountered ·{" "}
         {Object.keys(d.state.completedLessons).length} lessons learned
       </Body>
+      <View
+        style={{
+          flexDirection: "row",
+          flexWrap: "wrap",
+          gap: 10,
+          marginVertical: 18,
+        }}
+      >
+        {terms.slice(0, 12).map((t) => (
+          <View
+            key={t.id}
+            style={{
+              borderRadius: 24,
+              paddingVertical: 12,
+              paddingHorizontal: 16,
+              backgroundColor:
+                d.state.conceptMastery[t.id]?.confidence === "comfortable"
+                  ? "#0F4D3C"
+                  : "#C9A96B28",
+              borderWidth: 1,
+              borderColor: "#C9A96B80",
+            }}
+          >
+            <Text
+              style={{
+                color:
+                  d.state.conceptMastery[t.id]?.confidence === "comfortable"
+                    ? "#F7F3E9"
+                    : "#1F1F1D",
+                fontSize: 16,
+              }}
+            >
+              {t.title}
+            </Text>
+            <Text
+              style={{
+                color:
+                  d.state.conceptMastery[t.id]?.confidence === "comfortable"
+                    ? "#F7F3E9"
+                    : "#0F4D3C",
+                fontSize: 12,
+                marginTop: 4,
+              }}
+            >
+              {d.state.conceptMastery[t.id]?.confidence === "comfortable"
+                ? "Feels comfortable"
+                : "In your review plan"}
+            </Text>
+          </View>
+        ))}
+      </View>
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}

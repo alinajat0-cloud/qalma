@@ -23,8 +23,8 @@ export default function Learn() {
   const others = journeys.filter((j) => j.id !== p.journey.id);
   return (
     <Screen>
-      <Title>Your learning paths</Title>
-      <Kicker>CONTINUE YOUR JOURNEY</Kicker>
+      <Title>A world to explore.</Title>
+      <Kicker>YOUR RECOMMENDED PATH</Kicker>
       <View style={styles.hero}>
         <Text style={styles.heading}>{p.journey.title}</Text>
         <Body>{p.journey.purpose}</Body>
@@ -33,8 +33,8 @@ export default function Learn() {
           total={p.journey.terms.length}
         />
         <Button
-          label="See my next stage"
-          onPress={() => router.push(`/journey/${p.journey.id}`)}
+          label="See my recommended path"
+          onPress={() => router.push("/path")}
         />
       </View>
       <Kicker>YOUR ACTIVE JOURNEYS</Kicker>

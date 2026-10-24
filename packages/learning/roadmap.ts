@@ -1,6 +1,13 @@
 /** Editorial planning, not a promise of available or reviewed lessons. */
 export const curriculumRoadmap = [
   {
+    id: "prophets",
+    title: "The Prophets",
+    focus:
+      "Revelation, trials and guidance. Sub-Journeys in planning; chronology and sources require review.",
+    status: "planned",
+  },
+  {
     id: "quran",
     title: "Qur’anic ideas",
     focus: "Words, themes and the context of reading",

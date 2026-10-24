@@ -1,11 +1,12 @@
+import { sourceRole } from "../../../../packages/learning/source-roles";
 import { resolveLesson } from "../../../../packages/learning";
 import {
   authoredHelp,
-  helpActions,
+  availableHelpActions,
   type HelpAction,
 } from "../../../../packages/learning/help";
 import { ContextualTutor } from "./contextual-tutor";
-import { tutorEnabled } from "../api";
+import { semanticTutorAvailable } from "../api";
 import { SourceDetail } from "./source-detail";
 import { trackLearningEvent } from "../../../../packages/learning/analytics";
 import { lessonTrust } from "../../../../packages/learning/trust";
@@ -27,8 +28,12 @@ export function LessonContext({
   );
   const trust = lessonTrust(id);
   const [sourceId, setSourceId] = useState<string | null>(null);
-  const [action, setAction] = useState<HelpAction>("Explain differently");
-  const explanation = authoredHelp(id, action);
+  const actions = availableHelpActions(id, semanticTutorAvailable);
+  const [action, setAction] = useState<HelpAction>(
+    () => actions[0] ?? "Explain differently",
+  );
+  const selectedAction = actions.includes(action) ? action : actions[0];
+  const explanation = selectedAction ? authoredHelp(id, selectedAction) : null;
   const fallbackLesson = resolveLesson(id, {
     contentDepth: "foundation",
     newToTerminology: true,
@@ -47,12 +52,14 @@ export function LessonContext({
           setOpen("sources");
         }}
       />
-      <Button
-        label="Help with this idea"
-        secondary
-        compact
-        onPress={() => setOpen("help")}
-      />
+      {actions.length > 0 && (
+        <Button
+          label="Help with this idea"
+          secondary
+          compact
+          onPress={() => setOpen("help")}
+        />
+      )}
       {open && (
         <ContextSheet
           title={
@@ -64,10 +71,12 @@ export function LessonContext({
           }
           close={() => setOpen(null)}
         >
-          <Text style={styles.note}>
-            Qalma editorial lesson · specialist review pending. Source metadata
-            checks are not a scholarly review of this lesson.
-          </Text>
+          {open === "sources" && (
+            <Text style={styles.note}>
+              Qalma editorial lesson · specialist review pending. Source
+              metadata checks are not a scholarly review of this lesson.
+            </Text>
+          )}
           {open === "disagreement" ? (
             <Text style={styles.body}>
               {trust.disagreement?.body}
@@ -83,11 +92,11 @@ export function LessonContext({
                   : "Additional help is available only when a grounded Tutor connection is enabled."}{" "}
                 Personal rulings are outside this tool’s scope.
               </Text>
-              {helpActions.map((label) => (
+              {actions.map((label) => (
                 <Button
                   key={label}
                   label={label}
-                  secondary={action !== label}
+                  secondary={selectedAction !== label}
                   onPress={() => setAction(label)}
                 />
               ))}
@@ -98,17 +107,17 @@ export function LessonContext({
               </Text>
               {!explanation &&
                 fallbackBlock &&
-                tutorEnabled &&
-                (action === "Explain differently" ||
-                  action === "Give me an example") && (
+                semanticTutorAvailable &&
+                (selectedAction === "Explain differently" ||
+                  selectedAction === "Give me an example") && (
                   <ContextualTutor
-                    key={action}
+                    key={selectedAction}
                     request={{
                       lessonId: id,
                       blockId: fallbackBlock.id,
                       sourceIds,
                       action:
-                        action === "Explain differently"
+                        selectedAction === "Explain differently"
                           ? "explainDifferently"
                           : "giveExample",
                     }}
@@ -121,7 +130,7 @@ export function LessonContext({
               return source ? (
                 <Button
                   key={id}
-                  label={source.title}
+                  label={`${sourceRole(id)?.label} · ${source.title}`}
                   secondary
                   onPress={() => {
                     setOpen(null);

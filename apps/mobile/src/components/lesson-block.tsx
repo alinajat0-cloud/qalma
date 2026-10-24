@@ -1,3 +1,5 @@
+import { WordMap, ManuscriptFocus } from "./learning-visuals";
+import { useFeedback } from "./sensory";
 import {
   revealRecall,
   type RecallPhase,
@@ -5,7 +7,7 @@ import {
 import { SourceDetail } from "./source-detail";
 import { TermBody } from "./context-sheet";
 import { ContextualTutor } from "./contextual-tutor";
-import { tutorEnabled } from "../api";
+import { semanticTutorAvailable } from "../api";
 import type { ContextualTutorRequest } from "../../../../packages/learning/tutor-contract";
 import { useState } from "react";
 import { Text, TextInput, View } from "react-native";
@@ -28,6 +30,7 @@ export function LessonBlockView({
   block: LessonBlock;
   onReady: () => void;
 }) {
+  const feedback = useFeedback();
   const Prose = tutorContext?.newToTerminology === false ? Body : TermBody;
   const [choice, setChoice] = useState<number | null>(null),
     [localAnswer, setLocalAnswer] = useState(""),
@@ -45,16 +48,7 @@ export function LessonBlockView({
     );
   if (block.type === "keyTerm") {
     const t = glossary.find((t) => t.id === block.conceptId);
-    return t ? (
-      <>
-        <Kicker>A WORD TO KEEP</Kicker>
-        <Text style={styles.arabic}>{t.arabic}</Text>
-        <Title>{t.title}</Title>
-        <Body>{t.meaning}</Body>
-      </>
-    ) : (
-      <Body>This concept is unavailable.</Body>
-    );
+    return t ? <WordMap term={t} /> : <Body>This concept is unavailable.</Body>;
   }
   if (block.type === "multipleChoice" || block.type === "trueFalse") {
     const opts = block.type === "trueFalse" ? ["True", "False"] : block.options;
@@ -70,6 +64,7 @@ export function LessonBlockView({
             label={`${choice === i ? "Selected: " : ""}${o}`}
             secondary={choice !== i}
             onPress={() => {
+              if (i === correct && choice === null) feedback("correct");
               setChoice(i);
               onReady();
             }}
@@ -118,7 +113,7 @@ export function LessonBlockView({
             <Body>{answer}</Body>
           </View>
         )}
-        {tutorEnabled && tutorContext && (
+        {semanticTutorAvailable && tutorContext && (
           <>
             <Body>
               Optional: your answer will be sent to Qalma and, when available,
@@ -260,9 +255,7 @@ export function LessonBlockView({
             </Text>
           );
         })}
-        <Text style={styles.note}>
-          Introductory editorial content · specialist review pending
-        </Text>
+
         {sourceId && (
           <SourceDetail
             id={sourceId}
@@ -285,6 +278,8 @@ export function LessonBlockView({
         ))}
       </>
     );
+  if (block.type === "image" && block.assetKey === "met-756811")
+    return <ManuscriptFocus />;
   if (block.type === "image")
     return (
       <>

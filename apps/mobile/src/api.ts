@@ -31,3 +31,6 @@ export async function requestTutor(request: ContextualTutorRequest) {
     clearTimeout(timeout);
   }
 }
+
+// Native authenticated-session integration is not yet delivered. A public flag cannot grant it.
+export const semanticTutorAvailable = false;

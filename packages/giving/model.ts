@@ -1,3 +1,4 @@
+import { storyReviewSchema } from "./story-schema";
 import { z } from "zod";
 export const causeCategories = [
   "Emergency relief",
@@ -71,6 +72,13 @@ export const fundraiserSchema = z
     contextSlug: z.enum(["sudan", "palestine"]).nullable(),
     endDate: z.string().date().nullable(),
     beneficiaryBio: z.string().max(500).nullable(),
+    story: z
+      .object({
+        paragraphs: z.array(z.string().min(1).max(900)).min(1).max(6),
+        need: z.string().min(1).max(500),
+      })
+      .optional(),
+    storyReview: storyReviewSchema.optional(),
     state: z.enum([
       "draft",
       "pending_review",

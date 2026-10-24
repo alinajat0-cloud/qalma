@@ -1,3 +1,4 @@
+import { useFeedback } from "../components/sensory";
 import { trackLearningEvent } from "../../../../packages/learning/analytics";
 import { useState } from "react";
 import { Text, TextInput, View } from "react-native";
@@ -11,6 +12,7 @@ import { glossary } from "../../../../packages/learning/glossary";
 import { useLearning } from "../state/learning";
 import { Screen, Title, Body, Kicker, Button, styles } from "../components/ui";
 export default function Review() {
+  const feedback = useFeedback();
   const d = useLearning(),
     { concept } = useLocalSearchParams<{ concept?: string }>();
   const [answer, setAnswer] = useState(""),
@@ -33,6 +35,7 @@ export default function Review() {
       return { ...old, state };
     });
     if (ok) {
+      if (conf === "comfortable") feedback("remembered");
       trackLearningEvent({ name: "review_complete" });
       setScheduled(date);
     }

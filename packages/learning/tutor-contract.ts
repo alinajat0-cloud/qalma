@@ -11,7 +11,9 @@ export const lessonTutorRequestSchema = z
     blockId: z.string().max(100),
     sourceIds: z.array(z.string().max(100)).max(20),
     learnerText: z.string().trim().max(1200).default(""),
-    contentDepth: z.enum(["foundation", "deeper"]).default("foundation"),
+    contentDepth: z
+      .enum(["foundation", "comfortable", "deeper"])
+      .default("foundation"),
     newToTerminology: z.boolean().default(true),
   })
   .strict();

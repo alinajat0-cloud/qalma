@@ -8,8 +8,8 @@ export const questions: {
   {
     key: "contentDepth",
     title: "How would you like ideas explained?",
-    note: "Foundation uses concise explanations and examples. Deeper adds comparisons and source context. Available first in selected Hadith and Fiqh lessons.",
-    options: ["Foundation", "Deeper"],
+    note: "Foundation uses concise explanations and examples. Comfortable connects terminology and context. Deeper adds reasoning and source limits. Available first in selected Hadith and Fiqh lessons.",
+    options: ["Foundation", "Comfortable", "Deeper"],
   },
   {
     key: "newToTerminology",

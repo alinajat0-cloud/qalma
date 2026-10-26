@@ -4,6 +4,24 @@ export const learningEventSchema = z.discriminatedUnion("name", [
   z
     .object({
       name: z.enum([
+        "lesson_started",
+        "lesson_completed",
+        "interaction_started",
+        "interaction_completed",
+        "interaction_retry",
+        "misconception_selected",
+        "recall_completed",
+        "depth_changed",
+      ]),
+      lessonId: z.string().max(100),
+      interactionId: z.string().max(100).optional(),
+      depth: z.enum(["foundation", "comfortable", "deeper"]),
+      misconceptionIds: z.array(z.string().max(150)).max(20).optional(),
+    })
+    .strict(),
+  z
+    .object({
+      name: z.enum([
         "onboarding_complete",
         "lesson_resume",
         "source_opened",
@@ -27,7 +45,7 @@ export const learningEventSchema = z.discriminatedUnion("name", [
   z
     .object({
       name: z.literal("depth_used"),
-      depth: z.enum(["foundation", "deeper"]),
+      depth: z.enum(["foundation", "comfortable", "deeper"]),
     })
     .strict(),
 ]);

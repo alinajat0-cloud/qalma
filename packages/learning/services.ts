@@ -30,7 +30,11 @@ export function buildProfile(
     version: 2,
     learnerStage: "adult",
     contentDepth:
-      answers.contentDepth?.[0] === "Deeper" ? "deeper" : "foundation",
+      answers.contentDepth?.[0] === "Deeper"
+        ? "deeper"
+        : answers.contentDepth?.[0] === "Comfortable"
+          ? "comfortable"
+          : "foundation",
     newToTerminology:
       answers.newToTerminology?.[0] !== "Familiar with the terms",
     interests: answers.interests ?? [],

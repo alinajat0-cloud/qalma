@@ -73,7 +73,7 @@ export function resolveLesson(
       blocks = blocks.map((b) =>
         b.type === "shortRecall" ? { ...b, title: variant.recall } : b,
       );
-    } else {
+    } else if (preferences.contentDepth === "deeper") {
       blocks.splice(1, 0, {
         id: "depth-context",
         type: "explanation",

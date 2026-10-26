@@ -10,7 +10,9 @@ export default function Profile() {
       <Body>
         {d.profile?.contentDepth === "deeper"
           ? "Deeper explanations"
-          : "Foundation explanations"}{" "}
+          : d.profile?.contentDepth === "comfortable"
+            ? "Comfortable explanations"
+            : "Foundation explanations"}{" "}
         ·{" "}
         {d.profile?.newToTerminology
           ? "Introduce terminology gradually"

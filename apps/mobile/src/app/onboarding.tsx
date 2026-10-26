@@ -25,7 +25,11 @@ export default function Onboarding() {
       d.profile
         ? {
             contentDepth: [
-              d.profile.contentDepth === "deeper" ? "Deeper" : "Foundation",
+              d.profile.contentDepth === "deeper"
+                ? "Deeper"
+                : d.profile.contentDepth === "comfortable"
+                  ? "Comfortable"
+                  : "Foundation",
             ],
             newToTerminology: [
               d.profile.newToTerminology
@@ -123,7 +127,9 @@ export default function Onboarding() {
             <Body>
               {profile.contentDepth === "deeper"
                 ? "Deeper explanations"
-                : "Foundation explanations"}
+                : profile.contentDepth === "comfortable"
+                  ? "Comfortable explanations"
+                  : "Foundation explanations"}
             </Body>
             <Kicker>YOUR FOCUS</Kicker>
             <Body>{profile.interests.join(" · ") || "Foundations"}</Body>

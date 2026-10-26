@@ -13,6 +13,7 @@ import {
   StyleSheet,
   Text,
   View,
+  useWindowDimensions,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
@@ -35,6 +36,8 @@ export function Screen({
   header?: React.ReactNode;
 }) {
   const s = useLearning();
+  const { fontScale } = useWindowDimensions();
+  const scrollControls = fontScale > 1.5;
   return (
     <SafeAreaView
       edges={["top", "bottom", "left", "right"]}
@@ -44,12 +47,13 @@ export function Screen({
         style={{ flex: 1 }}
         behavior={Platform.OS === "ios" ? "padding" : "height"}
       >
-        {s.ready && !s.blocked && header}
+        {s.ready && !s.blocked && !scrollControls && header}
         <ScrollView
           contentContainerStyle={styles.content}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
         >
+          {s.ready && !s.blocked && scrollControls && header}
           {back && (
             <Button
               label="‹ Back"
@@ -106,8 +110,9 @@ export function Screen({
               {children}
             </>
           )}
+          {s.ready && !s.blocked && scrollControls && footer}
         </ScrollView>
-        {s.ready && !s.blocked && footer && (
+        {s.ready && !s.blocked && !scrollControls && footer && (
           <View
             style={{
               paddingHorizontal: 24,
@@ -123,12 +128,16 @@ export function Screen({
   );
 }
 export function Button({
+  selected,
+  accessibilityLabel,
   label,
   onPress,
   secondary = false,
   compact = false,
   disabled = false,
 }: {
+  selected?: boolean;
+  accessibilityLabel?: string;
   label: string;
   onPress: () => void;
   secondary?: boolean;
@@ -138,7 +147,8 @@ export function Button({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ disabled }}
+      accessibilityLabel={accessibilityLabel ?? label}
+      accessibilityState={{ disabled, selected }}
       disabled={disabled}
       onPress={onPress}
       style={({ pressed }) => [

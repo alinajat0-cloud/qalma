@@ -99,7 +99,7 @@ export default function Today() {
           <Text style={styles.note}>
             {reviewOnly
               ? `Review · ${plan.due.length} ideas`
-              : `Learn · about ${plan.next?.minutes ?? 5} min / Recall · included${plan.due.length ? ` / Review · ${plan.due.length} ideas` : ""}`}
+              : `Learn · about ${plan.next?.minutes ?? 5} min / Check · included${plan.due.length ? ` / Review · ${plan.due.length} ideas` : ""}`}
           </Text>
         )}
         <Kicker>
@@ -125,7 +125,7 @@ export default function Today() {
         />
         {!plan.done && !plan.learned.length && plan.next && (
           <Text style={styles.note}>
-            About {plan.next.minutes} min · recall included
+            About {plan.next.minutes} min · short check included
           </Text>
         )}
         {plan.done && (

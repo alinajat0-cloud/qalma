@@ -1,10 +1,13 @@
 import { z } from "zod";
+import { signalSchema } from "./interactions/engine";
 import { scheduleReview, scheduleSchema } from "./scheduling";
 // Zod strips obsolete profile fields when older snapshots are read. Progress lives separately.
 export const profileSchema = z.object({
   version: z.union([z.literal(1), z.literal(2)]).transform(() => 2 as const),
   learnerStage: z.literal("adult").default("adult"),
-  contentDepth: z.enum(["foundation", "deeper"]).default("foundation"),
+  contentDepth: z
+    .enum(["foundation", "comfortable", "deeper"])
+    .default("foundation"),
   newToTerminology: z.boolean().default(true),
   interests: z.array(z.string()),
   primaryJourney: z.string(),
@@ -12,6 +15,8 @@ export const profileSchema = z.object({
 });
 export type PersonalLearningProfile = z.infer<typeof profileSchema>;
 export const stateSchema = z.object({
+  interactionHistory: z.array(signalSchema).default([]),
+  lessonReached: z.record(z.string(), z.array(z.string())).default({}),
   sensory: z
     .object({ sound: z.boolean(), haptics: z.boolean() })
     .default({ sound: false, haptics: true }),
@@ -21,7 +26,7 @@ export const stateSchema = z.object({
     .object({
       lessonId: z.string(),
       blockId: z.string(),
-      depth: z.enum(["foundation", "deeper"]),
+      depth: z.enum(["foundation", "comfortable", "deeper"]),
       newToTerminology: z.boolean(),
     })
     .nullable()
@@ -57,6 +62,8 @@ export const stateSchema = z.object({
 });
 export type LearningState = z.infer<typeof stateSchema>;
 export const emptyState: LearningState = {
+  interactionHistory: [],
+  lessonReached: {},
   sensory: { sound: false, haptics: true },
   methodIntroduced: false,
   version: 2,

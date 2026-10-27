@@ -6,6 +6,8 @@ const item = z.object({ id: text, label: text });
 const base = {
   id: text,
   conceptIds: z.array(text).min(1),
+  primaryConceptId: text.optional(),
+  supportingConceptIds: z.array(text).optional(),
   sourceIds: z.array(text).min(1),
   prompt: text,
   feedback: text,
@@ -75,6 +77,15 @@ export const interactionSchema = z
     const unique = (ids: string[]) => new Set(ids).size === ids.length;
     if (!unique(v.conceptIds) || !unique(v.sourceIds))
       fail("Duplicate evidence or concept IDs");
+    if (v.primaryConceptId && !v.conceptIds.includes(v.primaryConceptId))
+      fail("Primary target must be a referenced concept");
+    if (
+      v.supportingConceptIds &&
+      (!unique(v.supportingConceptIds) ||
+        v.supportingConceptIds.includes(v.primaryConceptId ?? "") ||
+        v.supportingConceptIds.some((id) => !v.conceptIds.includes(id)))
+    )
+      fail("Invalid supporting concepts");
     if ("options" in v) {
       const ids = v.options.map((x) => x.id);
       if (
@@ -125,4 +136,27 @@ export function supportsObjective(
   type: InteractionType,
 ) {
   return (objectives[objective] as readonly InteractionType[]).includes(type);
+}
+
+/** Metadata-only audit: legacy broad evidence is retained until an editor assigns a target. */
+export function conceptTargetWarnings(
+  activity: LessonInteraction,
+  knownConceptIds: ReadonlySet<string>,
+) {
+  const warnings: string[] = [];
+  if (!activity.primaryConceptId && activity.conceptIds.length > 1)
+    warnings.push(`Broad legacy target mapping: ${activity.id}`);
+  for (const id of [
+    activity.primaryConceptId,
+    ...(activity.supportingConceptIds ?? []),
+  ].filter((id): id is string => !!id)) {
+    if (!knownConceptIds.has(id))
+      warnings.push(`Unknown concept target: ${id}`);
+  }
+  if (
+    activity.primaryConceptId &&
+    activity.supportingConceptIds?.includes(activity.primaryConceptId)
+  )
+    warnings.push(`Primary target repeated as supporting: ${activity.id}`);
+  return warnings;
 }

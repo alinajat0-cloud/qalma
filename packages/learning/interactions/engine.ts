@@ -105,7 +105,7 @@ export function makeSignal(
   return signalSchema.parse({
     lessonId,
     interactionId: a.id,
-    conceptIds: a.conceptIds,
+    conceptIds: a.primaryConceptId ? [a.primaryConceptId] : a.conceptIds,
     interactionType: a.type,
     depth: a.depth,
     correct: r.correct,

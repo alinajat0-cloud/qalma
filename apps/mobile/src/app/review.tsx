@@ -1,3 +1,4 @@
+import { getRecommendedPath } from "../../../../packages/learning/graph/recommend";
 import { LessonContext } from "../components/lesson-context";
 import { useEffect, useRef, useState } from "react";
 import { router, useLocalSearchParams } from "expo-router";
@@ -34,6 +35,11 @@ export default function Review() {
         ...old,
         state: startReview(old.state, old.profile!, new Date(), {
           conceptId: concept,
+          prerequisiteIds: getRecommendedPath({
+            state: old.state,
+            profile: old.profile!,
+            now: new Date(),
+          }).suggestedReviewConceptIds,
         }),
       }))
       .then((ok) => {

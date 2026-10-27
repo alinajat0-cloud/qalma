@@ -1,7 +1,6 @@
-import { selectReviewConcepts } from "./memory/sessions";
 import { encounterConcepts } from "./memory/state";
 import { recommendedPath } from "./path";
-import { stageGroups } from "./lesson-flow";
+import { curriculumIndex, getStageProgress } from "./graph";
 import { journeys, lessons, recommendJourney } from "./curriculum";
 import {
   completeLesson,
@@ -21,7 +20,7 @@ export function today(
       journeys.find((j) => j.id === profile.primaryJourney) ??
       journeys[0],
     nextLesson: path.nextLesson,
-    due: selectReviewConcepts(state, now).map(({ memory }) => ({
+    due: path.recommendedReview.map(({ memory }) => ({
       conceptId: memory.conceptId,
       due: memory.nextReviewAt,
       interval: 1,
@@ -103,42 +102,21 @@ export interface LearningRepository {
 }
 
 export function journeyStages(journey: Journey, state: LearningState) {
-  const stageTitles: Record<string, string[]> = {
-    foundations: [
-      "Belief and belonging",
-      "Oneness and intention",
-      "Excellence in practice",
-    ],
-    hadith: [
-      "Reports and prophetic practice",
-      "Chains and texts",
-      "Understanding reliability",
-    ],
-    schools: [
-      "Schools and interpretation",
-      "Reasoning and analogy",
-      "Agreement and its scope",
-    ],
-    character: [
-      "Sincerity and patience",
-      "Reliance and remembrance",
-      "Reflecting on action",
-    ],
-  };
-  const titles = stageTitles[journey.id] ?? ["Begin", "Connect", "Review"];
-  const journeyLessons = lessons.filter((l) => l.journey === journey.id);
-  return stageGroups(journeyLessons).map((rows, index) => {
-    const done = rows.filter((l) => state.completedLessons[l.id]).length;
+  return curriculumIndex.getJourneyStages(journey.id).map((stage) => {
+    const progress = getStageProgress(state, stage.id);
     return {
-      id: `${journey.id}-${index}`,
-      title: titles[index] ?? `Further connections ${index + 1}`,
-      lessons: rows,
-      done,
-      total: rows.length,
-      complete: done === rows.length,
+      id: stage.id,
+      title: stage.title,
+      lessons: curriculumIndex
+        .getStageLessons(stage.id)
+        .map((row) => lessons.find((l) => l.id === row.id)!),
+      done: progress.lessonsCompleted,
+      total: progress.lessonsRequired,
+      complete: progress.complete,
     };
   });
 }
+
 export function learningReason(
   profile: PersonalLearningProfile,
   state: LearningState,

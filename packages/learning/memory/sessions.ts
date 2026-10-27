@@ -170,7 +170,12 @@ export function buildReviewSession(
       conceptId: m.conceptId,
       lessonId: selected.lessonId,
       reason: choice.reason,
-      activity: { ...selected.activity, conceptIds: [m.conceptId] },
+      activity: {
+        ...selected.activity,
+        conceptIds: [m.conceptId],
+        primaryConceptId: m.conceptId,
+        supportingConceptIds: [],
+      },
     });
     covered.add(m.conceptId);
     usedActivities.add(selected.activity.id);
@@ -186,7 +191,7 @@ export function startReview(
   state: LearningState,
   profile: Pick<PersonalLearningProfile, "contentDepth">,
   now = new Date(),
-  options: { conceptId?: string } = {},
+  options: { conceptId?: string; prerequisiteIds?: string[] } = {},
 ) {
   state = migrateMemory(state);
   const session = buildReviewSession(state, profile, now, options);

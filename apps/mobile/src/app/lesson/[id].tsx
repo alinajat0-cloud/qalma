@@ -1,3 +1,7 @@
+import {
+  curriculumIndex,
+  betaLessonIds,
+} from "../../../../../packages/learning/graph";
 import { encounterConcepts } from "../../../../../packages/learning/memory/state";
 import { Entrance } from "../../components/motion";
 import { useFeedback } from "../../components/sensory";
@@ -59,7 +63,9 @@ function Player({ id }: { id: string }) {
     contentDepth: depth,
     newToTerminology: d.profile?.newToTerminology ?? true,
   };
-  const lesson = resolveLesson(id, preferences);
+  const lesson = curriculumIndex.released(id, betaLessonIds)
+    ? resolveLesson(id, preferences)
+    : null;
   const plan = lesson ? lessonPlan(lesson, depth) : [];
   const [step, setStep] = useState(() =>
     resumePlan(plan, active?.lessonId === id ? active.blockId : undefined),

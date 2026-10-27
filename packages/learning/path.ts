@@ -1,8 +1,13 @@
 import { utcDay } from "./memory/engine";
-import { selectReviewConcepts } from "./memory/sessions";
 import { journeys, lessons } from "./curriculum";
 import type { LearningState, PersonalLearningProfile } from "./model";
-import { stageGroups } from "./lesson-flow";
+import {
+  betaLessonIds,
+  curriculumIndex,
+  getStageProgress,
+  readiness,
+} from "./graph";
+import { getRecommendedPath } from "./graph/recommend";
 export type NodeState =
   "locked" | "available" | "current" | "completed" | "review";
 export type PathNode = {
@@ -29,102 +34,89 @@ export function recommendedPath(
   state: LearningState,
   now = new Date(),
 ) {
-  const interested = journeys
-    .filter((j) => profile.interests.includes(j.subject))
-    .map((j) => j.id);
-  const fallback = profile.newToTerminology
-    ? ["foundations", "character", "hadith", "schools"]
-    : profile.contentDepth === "deeper"
-      ? ["hadith", "schools", "foundations", "character"]
-      : ["character", "foundations", "hadith", "schools"];
-  const order = [
-    ...new Set([
-      profile.primaryJourney,
-      ...interested,
-      ...profile.activeJourneys,
-      ...fallback,
-    ]),
-  ].filter((id) => journeys.some((j) => j.id === id));
+  const recommendation = getRecommendedPath({ profile, state, now });
+  const order = recommendation.order;
   const orderedLessons = order.flatMap((id) =>
-    lessons.filter((l) => l.journey === id),
+    curriculumIndex
+      .getJourneyStages(id)
+      .flatMap((s) => curriculumIndex.getStageLessons(s.id))
+      .map((row) => lessons.find((l) => l.id === row.id)!),
   );
-  const active =
-    state.activeLesson && !state.completedLessons[state.activeLesson.lessonId]
-      ? lessons.find((l) => l.id === state.activeLesson!.lessonId)
-      : undefined;
   const nextLesson =
-    active ?? orderedLessons.find((l) => !state.completedLessons[l.id]) ?? null;
+    lessons.find(
+      (l) => l.id === recommendation.recommendedLearning?.lessonId,
+    ) ?? null;
+  const active =
+    recommendation.recommendedLearning?.type === "resume" ? nextLesson : null;
   const stages: PathStage[] = order.flatMap((journeyId) => {
     const j = journeys.find((j) => j.id === journeyId)!;
-    return stageGroups(lessons.filter((l) => l.journey === journeyId)).map(
-      (rows, index) => {
-        const done = rows.filter((l) => state.completedLessons[l.id]).length;
-        const nodes: PathNode[] = rows.map((l) => {
-          const previous =
-            orderedLessons[
-              orderedLessons.findIndex((row) => row.id === l.id) - 1
-            ];
-          const completed = !!state.completedLessons[l.id];
-          return {
-            id: l.id,
-            kind: "lesson",
-            title: l.title,
-            lessonId: l.id,
-            prerequisites: previous ? [previous.id] : [],
-            state: completed
-              ? "completed"
-              : l.id === nextLesson?.id
-                ? "current"
-                : !previous || state.completedLessons[previous.id]
-                  ? "available"
-                  : "locked",
-          };
-        });
-        const concepts = rows.flatMap((l) => l.conceptIds);
-        const due = state.reviewQueue.find(
-          (q) =>
-            concepts.includes(q.conceptId) &&
-            Date.parse(q.due) <= now.getTime(),
-        );
-        const reviewed = concepts.some((id) =>
-          state.reviewHistory.some((r) => r.conceptId === id),
-        );
-        nodes.push({
-          id: `${journeyId}-${index}-review`,
-          kind: "review",
-          title: due
-            ? "This idea has returned"
-            : reviewed
-              ? "Memory practice begun"
-              : "A moment to remember",
-          state: due ? "review" : reviewed ? "completed" : "locked",
-          conceptId: due?.conceptId,
-          prerequisites: rows.map((l) => l.id),
-        });
-        nodes.push({
-          id: `${journeyId}-${index}-milestone`,
-          kind: "milestone",
-          title: `${j.subject} · chapter ${index + 1}`,
-          state: done === rows.length ? "completed" : "locked",
-          prerequisites: rows.map((l) => l.id),
-        });
+    return curriculumIndex.getJourneyStages(journeyId).map((stage, index) => {
+      const rows = curriculumIndex
+        .getStageLessons(stage.id)
+        .map((row) => lessons.find((l) => l.id === row.id)!);
+      const progress = getStageProgress(state, stage.id, now);
+      const done = progress.lessonsCompleted;
+      const nodes: PathNode[] = rows.map((l) => {
+        const prerequisites = curriculumIndex.getPrerequisites(l.id);
+        const blocked =
+          !curriculumIndex.released(l.id, betaLessonIds) ||
+          readiness(state, prerequisites, now).blockedBy.length > 0;
+        const completed = !!state.completedLessons[l.id];
         return {
-          id: `${journeyId}-${index}`,
-          title:
-            index === 0
-              ? `Enter ${j.subject}`
-              : `Make new connections · ${index + 1}`,
-          journeyId,
-          nodes,
-          done,
-          total: rows.length,
-          complete: done === rows.length,
+          id: l.id,
+          kind: "lesson",
+          title: l.title,
+          lessonId: l.id,
+          prerequisites: prerequisites.map((p) => p.conceptId),
+          state: completed
+            ? "completed"
+            : l.id === nextLesson?.id
+              ? "current"
+              : !blocked
+                ? "available"
+                : "locked",
         };
-      },
-    );
+      });
+      const concepts = rows.flatMap((l) => l.conceptIds);
+      const due = state.reviewQueue.find(
+        (q) =>
+          concepts.includes(q.conceptId) && Date.parse(q.due) <= now.getTime(),
+      );
+      const reviewed = concepts.some((id) =>
+        state.reviewHistory.some((r) => r.conceptId === id),
+      );
+      nodes.push({
+        id: `${journeyId}-${index}-review`,
+        kind: "review",
+        title: due
+          ? "This idea has returned"
+          : reviewed
+            ? "Memory practice begun"
+            : "A moment to remember",
+        state: due ? "review" : reviewed ? "completed" : "locked",
+        conceptId: due?.conceptId,
+        prerequisites: rows.map((l) => l.id),
+      });
+      nodes.push({
+        id: `${journeyId}-${index}-milestone`,
+        kind: "milestone",
+        title: `${j.subject} · chapter ${index + 1}`,
+        state: done === rows.length ? "completed" : "locked",
+        prerequisites: rows.map((l) => l.id),
+      });
+      return {
+        id: stage.id,
+        title: stage.title,
+        journeyId,
+        nodes,
+        done,
+        total: progress.lessonsRequired,
+        complete: progress.complete,
+      };
+    });
   });
   const day = utcDay;
-  const dueNow = selectReviewConcepts(state, now)[0]?.memory;
+  const dueNow = recommendation.recommendedReview[0]?.memory;
   const learnedToday = Object.values(state.completedLessons).some(
     (at) => day(new Date(at)) === day(now),
   );
@@ -153,11 +145,13 @@ export function recommendedPath(
     completed: orderedLessons.filter((l) => state.completedLessons[l.id])
       .length,
     total: orderedLessons.length,
-    complete: !nextLesson,
+    complete: recommendation.complete,
+    recommendedLearning: recommendation.recommendedLearning,
+    recommendedReview: recommendation.recommendedReview,
+    blockedBy: recommendation.blockedBy,
+    suggestedReviewConceptIds: recommendation.suggestedReviewConceptIds,
     branches: journeys.filter((j) => j.id !== nextLesson?.journey),
-    reason: active
-      ? "Your saved place comes first."
-      : `Starting with ${journeys.find((j) => j.id === order[0])?.subject ?? "your interests"}, then connecting related ideas.`,
+    reason: recommendation.reason,
     depth: profile.contentDepth,
   };
 }

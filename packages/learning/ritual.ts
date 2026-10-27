@@ -1,5 +1,4 @@
 import { utcDay } from "./memory/engine";
-import { selectReviewConcepts } from "./memory/sessions";
 import { recommendedPath } from "./path";
 import { lessons, journeys } from "./curriculum";
 import type { LearningState, PersonalLearningProfile } from "./model";
@@ -23,25 +22,24 @@ export function dailyRitual(
       .filter((r) => localDay(new Date(r.at)) === day)
       .map((r) => r.conceptId),
   );
-  const due = selectReviewConcepts(state, now).map(({ memory }) => ({
+  const path = recommendedPath(profile, state, now);
+  const due = path.recommendedReview.map(({ memory }) => ({
     conceptId: memory.conceptId,
     due: memory.nextReviewAt,
     interval: 1,
   }));
   const active =
-    state.activeLesson && !state.completedLessons[state.activeLesson.lessonId]
-      ? lessons.find((l) => l.id === state.activeLesson!.lessonId)
-      : undefined;
+    path.recommendedLearning?.type === "resume" ? path.nextLesson : undefined;
   const journey =
     journeys.find(
       (j) =>
         j.id ===
         (active?.journey ??
           learned.at(-1)?.journey ??
-          recommendedPath(profile, state, now).nextLesson?.journey ??
+          path.nextLesson?.journey ??
           profile.primaryJourney),
     ) ?? journeys[0];
-  const next = active ?? recommendedPath(profile, state, now).nextLesson;
+  const next = active ?? path.nextLesson;
   return {
     day,
     journey,

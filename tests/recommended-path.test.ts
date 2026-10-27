@@ -15,7 +15,7 @@ import { feedbackPlan, motionDuration } from "../packages/learning/sensory";
 const now = new Date("2026-10-23T12:00:00Z");
 const profile = buildProfile({ interests: ["Hadith"] });
 describe("recommended path", () => {
-  it("honours interests and exposes one current lesson with locked future steps", () => {
+  it("honours interests and exposes one current lesson while allowing exploration", () => {
     const path = recommendedPath(profile, emptyState, now);
     expect(path.nextLesson?.id).toBe("hadith-hadith");
     expect(
@@ -23,7 +23,7 @@ describe("recommended path", () => {
     ).toHaveLength(1);
     expect(
       path.stages[0].nodes.find((n) => n.lessonId === "hadith-sunnah")?.state,
-    ).toBe("locked");
+    ).toBe("available");
   });
   it("moves past a complete Journey without requiring another manual selection", () => {
     let state = stateSchema.parse(emptyState);
@@ -77,8 +77,14 @@ describe("recommended path", () => {
     expect(recommendedPath(profile, state, now).nextStep.kind).toBe("rest");
   });
   it("keeps the same lesson-first daily action before learning, even with due reviews", () => {
-    const state = stateSchema.parse({ ...emptyState, reviewQueue: [{ conceptId: "hadith", due: "2026-10-22", interval: 1 }] });
-    expect(recommendedPath(profile, state, now).nextStep).toEqual({ kind: "lesson", lessonId: "hadith-hadith" });
+    const state = stateSchema.parse({
+      ...emptyState,
+      reviewQueue: [{ conceptId: "hadith", due: "2026-10-22", interval: 1 }],
+    });
+    expect(recommendedPath(profile, state, now).nextStep).toEqual({
+      kind: "lesson",
+      lessonId: "hadith-hadith",
+    });
   });
   it("retains every lesson exactly once, including short final stages", () => {
     const p = recommendedPath(profile, emptyState, now);

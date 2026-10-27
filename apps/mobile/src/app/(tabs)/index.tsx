@@ -43,7 +43,6 @@ export default function Today() {
               reviewOnly
                 ? router.push({
                     pathname: "/review",
-                    params: { concept: plan.due[0]?.conceptId },
                   })
                 : plan.next
                   ? router.push(`/lesson/${plan.next.id}`)
@@ -146,7 +145,6 @@ export default function Today() {
           onPress={() =>
             router.push({
               pathname: "/review",
-              params: { concept: plan.due[0].conceptId },
             })
           }
         />

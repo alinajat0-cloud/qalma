@@ -38,7 +38,7 @@ describe("finite daily ritual", () => {
       dailyRitual(profile, state, new Date("2026-10-20T12:00:00Z")).done,
     ).toBe(false);
   });
-  it("caps daily review and includes concepts due earlier today", () => {
+  it("uses the Stage 2 budget and includes concepts due earlier today", () => {
     const state = {
       ...emptyState,
       reviewQueue: ["hadith", "isnad", "matn"].map((conceptId) => ({
@@ -47,7 +47,7 @@ describe("finite daily ritual", () => {
         interval: 1,
       })),
     };
-    expect(dailyRitual(profile, state, now).due).toHaveLength(2);
+    expect(dailyRitual(profile, state, now).due).toHaveLength(3);
   });
   it("does not fabricate review credentials or label every lesson disputed", () => {
     expect(lessonTrust("schools-madhhab").knowledgeStatus).toBe(

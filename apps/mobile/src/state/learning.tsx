@@ -1,3 +1,4 @@
+import { migrateMemory } from "../../../../packages/learning/memory/state";
 import React, {
   createContext,
   useContext,
@@ -47,7 +48,7 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
           const d = JSON.parse(raw);
           const valid = {
             profile: d.profile ? profileSchema.parse(d.profile) : null,
-            state: stateSchema.parse(d.state),
+            state: migrateMemory(stateSchema.parse(d.state)),
           };
           current.current = valid;
           setData(valid);

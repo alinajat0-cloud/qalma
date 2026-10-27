@@ -18,11 +18,13 @@ import { useFeedback } from "./sensory";
 /** All activities use ordinary labelled controls; no drag gesture is required. */
 export function InteractionView({
   activity,
+  retryLabel = "Try once more",
   lessonId,
   previous,
   onComplete,
   busy,
 }: {
+  retryLabel?: string;
   activity: LessonInteraction;
   lessonId: string;
   previous?: InteractionSignal;
@@ -33,6 +35,7 @@ export function InteractionView({
   return valid.success ? (
     <Activity
       key={`${activity.id}-${activity.depth}`}
+      retryLabel={retryLabel}
       activity={valid.data}
       lessonId={lessonId}
       previous={previous}
@@ -51,11 +54,13 @@ export function InteractionView({
 }
 function Activity({
   activity: a,
+  retryLabel,
   lessonId,
   previous,
   onComplete,
   busy,
 }: {
+  retryLabel: string;
   activity: LessonInteraction;
   lessonId: string;
   previous?: InteractionSignal;
@@ -327,7 +332,7 @@ function Activity({
           )}
           {a.type !== "shortRecall" && a.type !== "reveal" && (
             <Button
-              label="Try once more"
+              label={retryLabel}
               secondary
               disabled={busy}
               onPress={() => {

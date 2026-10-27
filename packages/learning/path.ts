@@ -1,3 +1,5 @@
+import { utcDay } from "./memory/engine";
+import { selectReviewConcepts } from "./memory/sessions";
 import { journeys, lessons } from "./curriculum";
 import type { LearningState, PersonalLearningProfile } from "./model";
 import { stageGroups } from "./lesson-flow";
@@ -121,21 +123,8 @@ export function recommendedPath(
       },
     );
   });
-  const day = (date: Date) =>
-    `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
-  const reviewedToday = new Set(
-    state.reviewHistory
-      .filter((r) => day(new Date(r.at)) === day(now))
-      .map((r) => r.conceptId),
-  );
-  const dueNow =
-    reviewedToday.size < 2
-      ? state.reviewQueue.find(
-          (q) =>
-            Date.parse(q.due) <= now.getTime() &&
-            !reviewedToday.has(q.conceptId),
-        )
-      : undefined;
+  const day = utcDay;
+  const dueNow = selectReviewConcepts(state, now)[0]?.memory;
   const learnedToday = Object.values(state.completedLessons).some(
     (at) => day(new Date(at)) === day(now),
   );
@@ -144,12 +133,12 @@ export function recommendedPath(
     : !learnedToday && nextLesson
       ? { kind: "lesson" as const, lessonId: nextLesson.id }
       : dueNow
-      ? { kind: "review" as const, conceptId: dueNow.conceptId }
-      : learnedToday
-        ? { kind: "rest" as const }
-        : nextLesson
-          ? { kind: "lesson" as const, lessonId: nextLesson.id }
-          : { kind: "complete" as const };
+        ? { kind: "review" as const, conceptId: dueNow.conceptId }
+        : learnedToday
+          ? { kind: "rest" as const }
+          : nextLesson
+            ? { kind: "lesson" as const, lessonId: nextLesson.id }
+            : { kind: "complete" as const };
   const currentStage =
     stages.find((s) => s.nodes.some((n) => n.lessonId === nextLesson?.id)) ??
     stages.at(-1);

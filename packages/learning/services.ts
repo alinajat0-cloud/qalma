@@ -1,3 +1,5 @@
+import { selectReviewConcepts } from "./memory/sessions";
+import { encounterConcepts } from "./memory/state";
 import { recommendedPath } from "./path";
 import { stageGroups } from "./lesson-flow";
 import { journeys, lessons, recommendJourney } from "./curriculum";
@@ -19,7 +21,11 @@ export function today(
       journeys.find((j) => j.id === profile.primaryJourney) ??
       journeys[0],
     nextLesson: path.nextLesson,
-    due: state.reviewQueue.filter((q) => Date.parse(q.due) <= now.getTime()),
+    due: selectReviewConcepts(state, now).map(({ memory }) => ({
+      conceptId: memory.conceptId,
+      due: memory.nextReviewAt,
+      interval: 1,
+    })),
   };
 }
 export function buildProfile(
@@ -48,15 +54,20 @@ export function finishLesson(state: LearningState, lessonId: string) {
   if (state.completedLessons[lesson.id]) return state;
   const next = completeLesson(state, lesson.id, lesson.journey, lesson.term.id);
   const due = next.reviewQueue.find((q) => q.conceptId === lesson.term.id)!.due;
-  return {
-    ...next,
-    reviewQueue: [
-      ...next.reviewQueue,
-      ...lesson.conceptIds
-        .filter((id) => !next.reviewQueue.some((q) => q.conceptId === id))
-        .map((conceptId) => ({ conceptId, due, interval: 1 })),
-    ],
-  };
+  return encounterConcepts(
+    {
+      ...next,
+      reviewQueue: [
+        ...next.reviewQueue,
+        ...lesson.conceptIds
+          .filter((id) => !next.reviewQueue.some((q) => q.conceptId === id))
+          .map((conceptId) => ({ conceptId, due, interval: 1 })),
+      ],
+    },
+    lesson.id,
+    lesson.conceptIds,
+    next.completedLessons[lesson.id],
+  );
 }
 export function review(
   state: LearningState,

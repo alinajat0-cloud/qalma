@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { memorySchema, sessionSchema } from "./memory/schema";
 import { signalSchema } from "./interactions/engine";
 import { scheduleReview, scheduleSchema } from "./scheduling";
 // Zod strips obsolete profile fields when older snapshots are read. Progress lives separately.
@@ -15,6 +16,11 @@ export const profileSchema = z.object({
 });
 export type PersonalLearningProfile = z.infer<typeof profileSchema>;
 export const stateSchema = z.object({
+  memoryVersion: z.union([z.literal(0), z.literal(1)]).default(0),
+  conceptMemory: z.record(z.string(), memorySchema).default({}),
+  memoryEvidenceIds: z.record(z.string(), z.boolean()).default({}),
+  activeReview: sessionSchema.nullable().default(null),
+  reviewSessions: z.array(sessionSchema).default([]),
   interactionHistory: z.array(signalSchema).default([]),
   lessonReached: z.record(z.string(), z.array(z.string())).default({}),
   sensory: z
@@ -62,6 +68,11 @@ export const stateSchema = z.object({
 });
 export type LearningState = z.infer<typeof stateSchema>;
 export const emptyState: LearningState = {
+  memoryVersion: 0,
+  conceptMemory: {},
+  memoryEvidenceIds: {},
+  activeReview: null,
+  reviewSessions: [],
   interactionHistory: [],
   lessonReached: {},
   sensory: { sound: false, haptics: true },

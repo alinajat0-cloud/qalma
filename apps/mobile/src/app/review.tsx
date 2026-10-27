@@ -1,122 +1,147 @@
-import { useFeedback } from "../components/sensory";
-import { trackLearningEvent } from "../../../../packages/learning/analytics";
-import { useState } from "react";
-import { Text, TextInput, View } from "react-native";
+import { LessonContext } from "../components/lesson-context";
+import { useEffect, useRef, useState } from "react";
 import { router, useLocalSearchParams } from "expo-router";
-import {
-  confidenceLabels,
-  review,
-  type Confidence,
-} from "../../../../packages/learning";
-import { glossary } from "../../../../packages/learning/glossary";
 import { useLearning } from "../state/learning";
-import { Screen, Title, Body, Kicker, Button, styles } from "../components/ui";
+import { Screen, Title, Body, Kicker, Button } from "../components/ui";
+import { InteractionView } from "../components/interaction";
+import {
+  startReview,
+  completeReviewItem,
+  reviewSummary,
+} from "../../../../packages/learning/memory/sessions";
+import { trackLearningEvent } from "../../../../packages/learning/analytics";
 export default function Review() {
-  const feedback = useFeedback();
-  const d = useLearning(),
-    { concept } = useLocalSearchParams<{ concept?: string }>();
-  const [answer, setAnswer] = useState(""),
-    [show, setShow] = useState(false),
-    [scheduled, setScheduled] = useState("");
-  const [now] = useState(() => Date.now());
-  const q = concept
-    ? d.state.reviewQueue.find((q) => q.conceptId === concept)
-    : d.state.reviewQueue
-        .filter((q) => Date.parse(q.due) <= now)
-        .sort((a, b) => Date.parse(a.due) - Date.parse(b.due))[0];
-  const term = glossary.find((t) => t.id === q?.conceptId);
-  async function choose(conf: Confidence) {
-    let date = "";
-    const ok = await d.update((old) => {
-      const state = review(old.state, q!.conceptId, conf);
-      date = state.reviewQueue.find(
-        (item) => item.conceptId === q!.conceptId,
-      )!.due;
-      return { ...old, state };
-    });
-    if (ok) {
-      if (conf === "comfortable") feedback("remembered");
-      trackLearningEvent({ name: "review_complete" });
-      setScheduled(date);
-    }
-  }
+  const d = useLearning();
+  const { concept } = useLocalSearchParams<{ concept?: string }>();
+  const [started, setStarted] = useState(false);
+  const starting = useRef(false);
+  const [startFailed, setStartFailed] = useState(false);
+  const session = d.state.activeReview;
+  useEffect(() => {
+    if (
+      !d.ready ||
+      d.blocked ||
+      !d.profile ||
+      started ||
+      d.busy ||
+      starting.current ||
+      startFailed
+    )
+      return;
+    starting.current = true;
+    void d
+      .update((old) => ({
+        ...old,
+        state: startReview(old.state, old.profile!, new Date(), {
+          conceptId: concept,
+        }),
+      }))
+      .then((ok) => {
+        starting.current = false;
+        if (!ok) setStartFailed(true);
+        if (ok) {
+          setStarted(true);
+          trackLearningEvent({ name: "review_session_started" });
+        }
+      });
+  }, [d, started, concept, startFailed]);
+  const [showResult, setShowResult] = useState<string | null>(null);
+  const item =
+    session?.items.find((i) => i.conceptId === showResult) ??
+    session?.items.find((i) => !session.results[i.conceptId]);
+  const summary = session ? reviewSummary(session) : null;
   return (
     <Screen back>
-      {scheduled ? (
+      {!started ? (
         <>
-          <Kicker>REVIEW SAVED</Kicker>
+          <Body>
+            {startFailed
+              ? "Your review could not be saved. Please try again."
+              : "Preparing your review…"}
+          </Body>
+          {startFailed && (
+            <Button label="Try again" onPress={() => setStartFailed(false)} />
+          )}
+        </>
+      ) : session?.completedAt && !showResult ? (
+        <>
+          <Kicker>REVIEW COMPLETE</Kicker>
           <Title>A little easier to bring back.</Title>
           <Body>
-            We’ll bring this back on{" "}
-            {new Date(scheduled).toLocaleDateString(undefined, {
-              weekday: "long",
-              month: "short",
-              day: "numeric",
-            })}
-            .
+            {summary!.completed} ideas revisited. {summary!.reinforced}{" "}
+            reinforced.
+          </Body>
+          {summary!.returningSooner > 0 && (
+            <Body>
+              {summary!.returningSooner} will return sooner for another look.
+            </Body>
+          )}
+          <Button
+            label="Back to Today"
+            onPress={() => router.replace("/(tabs)")}
+          />
+        </>
+      ) : !item || !session ? (
+        <>
+          <Title>You’re done with review for now.</Title>
+          <Body>
+            Your next small review will appear when it’s time. There’s no
+            backlog to clear today.
           </Body>
           <Button
             label="Back to Today"
             onPress={() => router.replace("/(tabs)")}
           />
         </>
-      ) : !term ? (
-        <>
-          <Title>You’re up to date.</Title>
-          <Body>
-            No concepts are due right now. Your next review will appear here
-            when it’s time.
-          </Body>
-          <Button
-            label="Explore your memory"
-            onPress={() => router.push("/(tabs)/library")}
-          />
-        </>
       ) : (
         <>
           <Kicker>
-            {Date.parse(q!.due) > now
-              ? "OPTIONAL EARLY PRACTICE"
-              : "READY TO REVIEW"}
+            REVIEW · {session.items.indexOf(item) + 1} / {session.items.length}
           </Kicker>
-          <Title>What does {term.title} mean?</Title>
           <Body>
-            Explain the idea before revealing it. An example can help.
+            {item.reason === "recent struggle" ||
+            item.reason === "recurring misconception"
+              ? "Another look at a useful distinction."
+              : "Bring a familiar idea back to mind."}
           </Body>
-          <TextInput
-            accessibilityLabel="Your review answer"
-            multiline
-            maxLength={1200}
-            style={styles.input}
-            value={answer}
-            onChangeText={setAnswer}
-            placeholder="In my own words…"
-            placeholderTextColor="#C9A96B"
+          <InteractionView
+            key={`${session.id}:${item.conceptId}`}
+            activity={item.activity}
+            retryLabel="Practice again (first result stays saved)"
+            lessonId={item.lessonId}
+            previous={session.results[item.conceptId]}
+            busy={d.busy}
+            onComplete={async (signal) => {
+              setShowResult(item.conceptId);
+              const ok = await d.update((old) => ({
+                ...old,
+                state: completeReviewItem(
+                  old.state,
+                  session.id,
+                  item.conceptId,
+                  signal,
+                ),
+              }));
+              if (ok) {
+                setShowResult(item.conceptId);
+                trackLearningEvent({ name: "review_item_attempted" });
+              }
+              return ok;
+            }}
           />
-          {!show ? (
+          <LessonContext
+            id={item.lessonId}
+            sourceIds={item.activity.sourceIds}
+          />
+          {session.results[item.conceptId] && (
             <Button
-              label="Reveal the explanation"
-              disabled={!answer.trim()}
-              onPress={() => setShow(true)}
+              label={session.completedAt ? "Finish review" : "Next idea"}
+              onPress={() => {
+                setShowResult(null);
+                if (session.completedAt)
+                  trackLearningEvent({ name: "review_session_completed" });
+              }}
             />
-          ) : (
-            <>
-              <View style={styles.hero}>
-                <Body>{term.meaning}</Body>
-              </View>
-              <Text style={styles.heading}>How well did that come back?</Text>
-              {(Object.keys(confidenceLabels) as Confidence[]).map((conf) => (
-                <Button
-                  key={conf}
-                  label={confidenceLabels[conf]}
-                  secondary
-                  disabled={d.busy}
-                  onPress={() => {
-                    void choose(conf);
-                  }}
-                />
-              ))}
-            </>
           )}
         </>
       )}

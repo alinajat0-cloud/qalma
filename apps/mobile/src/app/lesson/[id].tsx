@@ -1,3 +1,4 @@
+import { encounterConcepts } from "../../../../../packages/learning/memory/state";
 import { Entrance } from "../../components/motion";
 import { useFeedback } from "../../components/sensory";
 import { trackLearningEvent } from "../../../../../packages/learning/analytics";
@@ -70,7 +71,12 @@ function Player({ id }: { id: string }) {
     void d.update((old) => ({
       ...old,
       state: {
-        ...old.state,
+        ...encounterConcepts(
+          old.state,
+          id,
+          lesson.conceptIds,
+          new Date().toISOString(),
+        ),
         activeLesson: {
           lessonId: id,
           blockId: plan[step].id,

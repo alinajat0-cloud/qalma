@@ -1,3 +1,4 @@
+import { getPublishedTrust } from "../../../../packages/learning/governance/public";
 import { sourceRole } from "../../../../packages/learning/source-roles";
 import { resolveLesson } from "../../../../packages/learning";
 import {
@@ -27,6 +28,7 @@ export function LessonContext({
     null,
   );
   const trust = lessonTrust(id);
+  const published = getPublishedTrust(id);
   const [sourceId, setSourceId] = useState<string | null>(null);
   const actions = availableHelpActions(id, semanticTutorAvailable);
   const [action, setAction] = useState<HelpAction>(
@@ -43,6 +45,10 @@ export function LessonContext({
     fallbackLesson?.blocks[0];
   return (
     <>
+      <Text style={styles.note}>
+        {published?.summary.label ?? "Lesson context"} ·{" "}
+        {published?.summary.description ?? "Review status unavailable."}
+      </Text>
       <Button
         label="Sources & context"
         secondary
@@ -73,8 +79,8 @@ export function LessonContext({
         >
           {open === "sources" && (
             <Text style={styles.note}>
-              Qalma editorial lesson · specialist review pending. Source
-              metadata checks are not a scholarly review of this lesson.
+              {published?.summary.description ?? "Review status unavailable."}{" "}
+              Source metadata checks are not a scholarly review of this lesson.
             </Text>
           )}
           {open === "disagreement" ? (
@@ -159,6 +165,7 @@ export function LessonContext({
       {sourceId && (
         <SourceDetail
           id={sourceId}
+          lessonId={id}
           closeLabel="Back to sources"
           context={
             fallbackLesson?.blocks

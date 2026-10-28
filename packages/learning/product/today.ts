@@ -3,7 +3,6 @@ import { lessons } from "../curriculum";
 import { getRecommendedPath } from "../graph/recommend";
 import {
   curriculumIndex,
-  betaLessonIds,
   completionTransitions,
   getStageProgress,
   type CurriculumIndex,
@@ -117,7 +116,7 @@ export function getTodayModel({
     learned.length ||
     reviewedCount ||
     (path.complete &&
-      index.data.lessons.some((l) => index.released(l.id, betaLessonIds)) &&
+      index.data.lessons.some((l) => index.released(l.id)) &&
       Object.keys(state.completedLessons).length)
   )
     kind = "done_today";

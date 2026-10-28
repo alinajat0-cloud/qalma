@@ -1,4 +1,5 @@
 import type { LearningState, PersonalLearningProfile } from "../model";
+import { canAccessPublishedContent } from "../governance/public";
 import { lessons } from "../curriculum";
 import { resolveLesson } from "../variants";
 import { lessonPlan } from "../interactions/plan";
@@ -19,6 +20,7 @@ export function reviewCatalog(depth: Depth) {
   if (cached) return cached;
   const catalog = new Map<string, Candidate[]>();
   for (const lesson of lessons) {
+    if (!canAccessPublishedContent(lesson.id)) continue;
     const resolved = resolveLesson(lesson.id, {
       contentDepth: depth,
       newToTerminology: true,

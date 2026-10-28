@@ -2,7 +2,6 @@ import { utcDay } from "./memory/engine";
 import { journeys, lessons } from "./curriculum";
 import type { LearningState, PersonalLearningProfile } from "./model";
 import {
-  betaLessonIds,
   curriculumIndex,
   getStageProgress,
   readiness,
@@ -59,7 +58,7 @@ export function recommendedPath(
       const nodes: PathNode[] = rows.map((l) => {
         const prerequisites = curriculumIndex.getPrerequisites(l.id);
         const blocked =
-          !curriculumIndex.released(l.id, betaLessonIds) ||
+          !curriculumIndex.released(l.id) ||
           readiness(state, prerequisites, now).blockedBy.length > 0;
         const completed = !!state.completedLessons[l.id];
         return {

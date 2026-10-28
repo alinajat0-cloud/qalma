@@ -70,13 +70,6 @@ export type Curriculum = {
   lessons: CurriculumLesson[];
   conceptIds: string[];
 };
-/** Release and specialist review are deliberately separate. Default policy requires both. */
-export function isPlayable(item: Release, allowDraftBeta = false) {
-  return (
-    item.status === "playable" &&
-    (item.editorialStatus === "reviewed" || allowDraftBeta)
-  );
-}
 export const isVisible = (item: Release) => item.status !== "unavailable";
 export const isComingSoon = (item: Release) =>
   [

@@ -1,3 +1,4 @@
+import { getPublishedTrust } from "../../../../packages/learning/governance/public";
 import { sourceRole } from "../../../../packages/learning/source-roles";
 import { openOriginalSource } from "../../../../packages/learning/source-link";
 import { useState } from "react";
@@ -7,16 +8,21 @@ import { ContextSheet } from "./context-sheet";
 import { Body, Button, Kicker, styles } from "./ui";
 export function SourceDetail({
   id,
+  lessonId,
   context,
   close,
   closeLabel,
 }: {
   id: string;
+  lessonId?: string;
   context?: string;
   close: () => void;
   closeLabel?: string;
 }) {
   const source = sources.find((s) => s.id === id);
+  const provenance = lessonId
+    ? getPublishedTrust(lessonId)?.sources.find((s) => s?.source.id === id)
+    : undefined;
   const [details, setDetails] = useState(false);
   const [error, setError] = useState(false);
   return (
@@ -33,6 +39,25 @@ export function SourceDetail({
             {context ??
               "This reference accompanies the lesson’s explanation. It lets you check the wider context and attribution; it is not a specialist review of Qalma’s lesson."}
           </Body>
+          {provenance?.relationships.map((relation) => (
+            <View key={relation.claimId} style={styles.hero}>
+              <Kicker>{relation.role.replaceAll("_", " ")}</Kicker>
+              <Body>{relation.claim}</Body>
+              <Body>{relation.context}</Body>
+              <Text style={styles.note}>
+                {relation.locator.surah
+                  ? `Qur’an ${relation.locator.surah}:${relation.locator.ayah}`
+                  : relation.locator.hadithNumber
+                    ? `${relation.locator.collection} ${relation.locator.hadithNumber}`
+                    : "Precise locator verification pending."}
+              </Text>
+              {!relation.verified && (
+                <Text style={styles.note}>
+                  Claim support is awaiting verification.
+                </Text>
+              )}
+            </View>
+          ))}
           <Button
             label={details ? "Hide source details" : "About this source"}
             secondary

@@ -4,7 +4,6 @@ import {
 } from "../../../../../packages/learning/product/preferences";
 import {
   curriculumIndex,
-  betaLessonIds,
 } from "../../../../../packages/learning/graph";
 import { encounterConcepts } from "../../../../../packages/learning/memory/state";
 import { Entrance } from "../../components/motion";
@@ -67,7 +66,7 @@ function Player({ id }: { id: string }) {
     contentDepth: depth,
     newToTerminology: d.profile?.newToTerminology ?? true,
   };
-  const lesson = curriculumIndex.released(id, betaLessonIds)
+  const lesson = curriculumIndex.released(id)
     ? resolveLesson(id, preferences)
     : null;
   const plan = lesson ? lessonPlan(lesson, depth) : [];

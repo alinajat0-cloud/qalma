@@ -1,7 +1,6 @@
 import type { LearningState, PersonalLearningProfile } from "../model";
 import { selectReviewConcepts } from "../memory/sessions";
 import {
-  betaLessonIds,
   curriculumIndex,
   getJourneyProgress,
   readiness,
@@ -13,7 +12,6 @@ export function getRecommendedPath({
   profile,
   now,
   index = curriculumIndex,
-  releasedBetaIds = betaLessonIds,
   interestedSubjectIds = profile.interestedSubjectIds ?? [],
   preferredJourneyIds = profile.preferredJourneyIds ?? [],
 }: {
@@ -21,7 +19,6 @@ export function getRecommendedPath({
   profile: PersonalLearningProfile;
   now: Date;
   index?: CurriculumIndex;
-  releasedBetaIds?: ReadonlySet<string>;
   interestedSubjectIds?: string[];
   preferredJourneyIds?: string[];
 }) {
@@ -62,9 +59,7 @@ export function getRecommendedPath({
   ].filter((id): id is string => !!id && index.journeyById.has(id));
   const activeId = state.activeLesson?.lessonId;
   const active =
-    activeId &&
-    !state.completedLessons[activeId] &&
-    index.released(activeId, releasedBetaIds)
+    activeId && !state.completedLessons[activeId] && index.released(activeId)
       ? index.lessonById.get(activeId)
       : undefined;
   const candidates = order
@@ -84,7 +79,7 @@ export function getRecommendedPath({
         l &&
         !l.optional &&
         !state.completedLessons[l.id] &&
-        index.released(l.id, releasedBetaIds),
+        index.released(l.id),
     );
   const checks = candidates.map((l) => ({
     lesson: l,
@@ -160,10 +155,9 @@ export function lessonStates(
   recommendedId: string | undefined,
   now: Date,
   index = curriculumIndex,
-  betaIds = betaLessonIds,
 ): CurriculumNodeState[] {
   const lesson = index.lessonById.get(id);
-  if (!lesson || !index.released(id, betaIds)) return ["coming_soon"];
+  if (!lesson || !index.released(id)) return ["coming_soon"];
   const result: CurriculumNodeState[] = [];
   if (state.completedLessons[id]) result.push("completed");
   else if (state.activeLesson?.lessonId === id) result.push("current");

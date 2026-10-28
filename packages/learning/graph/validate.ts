@@ -4,7 +4,6 @@ import { createCurriculumIndex } from "./index";
 export function validateCurriculum(
   data: Curriculum,
   expectedLessonIds: string[],
-  betaIds: ReadonlySet<string> = new Set(),
 ) {
   const errors: string[] = [],
     warnings: string[] = [];
@@ -112,13 +111,13 @@ export function validateCurriculum(
           .filter((p) => p.mode === "required")
           .map((p) => p.conceptId),
       ]);
-    if (index.released(l.id, betaIds))
+    if (index.released(l.id))
       for (const p of prerequisites.filter((p) => p.mode === "required")) {
         if (
           !data.lessons.some(
             (provider) =>
               provider.primaryConceptIds.includes(p.conceptId) &&
-              index.released(provider.id, betaIds),
+              index.released(provider.id),
           )
         )
           errors.push(

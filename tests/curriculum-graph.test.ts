@@ -3,7 +3,6 @@ import { curriculum } from "../packages/learning/graph/registry";
 import {
   createCurriculumIndex,
   curriculumIndex,
-  betaLessonIds,
   getStageProgress,
   getJourneyProgress,
   getSubjectProgress,
@@ -16,7 +15,6 @@ import {
   lessonStates,
 } from "../packages/learning/graph/recommend";
 import {
-  isPlayable,
   isComingSoon,
   isVisible,
 } from "../packages/learning/graph/schema";
@@ -37,8 +35,7 @@ const validate = (data = clone()) =>
   validateCurriculum(
     data,
     lessons.map((l) => l.id),
-    betaLessonIds,
-  );
+    );
 const recommend = (state = fresh(), data = curriculum, p = profile) =>
   getRecommendedPath({
     state,
@@ -79,20 +76,20 @@ describe("canonical curriculum", () => {
   it("separates beta release from specialist review", () => {
     const l = curriculum.lessons[0];
     expect(l.editorialStatus).toBe("draft");
-    expect(isPlayable(l)).toBe(false);
-    expect(curriculumIndex.released(l.id, betaLessonIds)).toBe(true);
+    // Draft beta access now requires a human publication record, not editorial promotion.
+    expect(curriculumIndex.released(l.id)).toBe(true);
   });
   it("never releases a future draft through blanket beta permission", () => {
     const c = clone();
     c.lessons[0].id = "future-lesson";
     const i = createCurriculumIndex(c);
-    expect(i.released("future-lesson", betaLessonIds)).toBe(false);
+    expect(i.released("future-lesson")).toBe(false);
   });
   it("exposes planned visibility without playability", () => {
     const s = curriculum.subjects.find((s) => s.id === "quran")!;
     expect(isVisible(s)).toBe(true);
     expect(isComingSoon(s)).toBe(true);
-    expect(isPlayable(s, true)).toBe(false);
+    expect(s.status).toBe("planned");
   });
   it("provides ordered next utilities", () => {
     expect(curriculumIndex.getNextLesson("hadith-sunnah")?.id).toBe(

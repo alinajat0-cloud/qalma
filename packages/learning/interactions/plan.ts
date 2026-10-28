@@ -1,4 +1,5 @@
 import type { LessonBlock } from "../lesson-blocks";
+import { getActivityProvenance } from "../governance/public";
 import type { resolveLesson } from "../variants";
 import {
   interactionSchema,
@@ -204,7 +205,21 @@ export function lessonPlan(lesson: Lesson, depth: Depth): LearningStep[] {
         "Compare the ideas, not the exact wording. Your own assessment helps plan another look.",
       required: pilot && depth === "deeper",
     });
-  return steps;
+  return steps.map((step) =>
+    step.type === "interaction"
+      ? {
+          ...step,
+          activity: {
+            ...step.activity,
+            provenance: getActivityProvenance(
+              lesson.id,
+              step.activity.conceptIds,
+              step.activity.sourceIds,
+            ),
+          },
+        }
+      : step,
+  );
 }
 export type LessonSession = { reached: string[]; signals: InteractionSignal[] };
 export function planComplete(plan: LearningStep[], session: LessonSession) {

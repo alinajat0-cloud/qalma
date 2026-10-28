@@ -1,6 +1,5 @@
 import {
   curriculumIndex,
-  betaLessonIds,
   getJourneyProgress,
   readiness,
   type CurriculumIndex,
@@ -20,7 +19,7 @@ export function getJourneySummary(
   const released = index
     .getJourneyStages(id)
     .flatMap((s) => index.getStageLessons(s.id))
-    .filter((l) => index.released(l.id, betaLessonIds));
+    .filter((l) => index.released(l.id));
   const progress = getJourneyProgress(state, id, now, index);
   return {
     id: j.id,

@@ -1,5 +1,6 @@
+import { getPublishedTrust } from "../governance/public";
 import { selectReviewConcepts } from "../memory/sessions";
-import { curriculumIndex, betaLessonIds } from "../graph";
+import { curriculumIndex } from "../graph";
 import { lessons } from "../curriculum";
 import { glossary } from "../glossary";
 import { getConceptMemoryState } from "../memory/engine";
@@ -11,6 +12,7 @@ export function getLibraryModel(
   now: Date,
   journeyId?: string,
   ready = true,
+  index = curriculumIndex,
 ) {
   if (!ready)
     return {
@@ -37,7 +39,8 @@ export function getLibraryModel(
       title: l.title,
       journeyId: l.journey,
       completed: !!state.completedLessons[l.id],
-      playable: curriculumIndex.released(l.id, betaLessonIds),
+      trust: getPublishedTrust(l.id)?.summary,
+      playable: index.released(l.id),
     }));
   const recent = new Set(
     [...state.reviewHistory]
@@ -50,9 +53,7 @@ export function getLibraryModel(
       (m) =>
         !journeyId ||
         m.sourceLessonIds.some(
-          (id) =>
-            curriculumIndex.getCurriculumAncestors(id).journey?.id ===
-            journeyId,
+          (id) => index.getCurriculumAncestors(id).journey?.id === journeyId,
         ),
     )
     .map((m) => {
@@ -75,10 +76,9 @@ export function getLibraryModel(
         reviewable:
           selectReviewConcepts(state, now, { conceptId: m.conceptId }).length >
             0 &&
-          curriculumIndex.data.lessons.some(
+          index.data.lessons.some(
             (l) =>
-              l.primaryConceptIds.includes(m.conceptId) &&
-              curriculumIndex.released(l.id, betaLessonIds),
+              l.primaryConceptIds.includes(m.conceptId) && index.released(l.id),
           ),
       };
     });

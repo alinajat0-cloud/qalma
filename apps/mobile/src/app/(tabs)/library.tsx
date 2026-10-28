@@ -124,6 +124,7 @@ export default function Library() {
               <Text style={styles.note}>
                 {l.completed ? "Learned" : "In progress"}
                 {!l.playable ? " · Currently unavailable" : ""}
+                {l.trust ? ` · ${l.trust.label}` : ""}
               </Text>
               {l.playable && (
                 <Button

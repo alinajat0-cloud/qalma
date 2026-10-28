@@ -1,4 +1,5 @@
 import { getRecommendedPath } from "../../../../packages/learning/graph/recommend";
+import { canUseReviewActivity } from "../../../../packages/learning/governance/public";
 import { LessonContext } from "../components/lesson-context";
 import { useEffect, useRef, useState } from "react";
 import { router, useLocalSearchParams } from "expo-router";
@@ -93,6 +94,21 @@ export default function Review() {
           <Body>
             Your next small review will appear when it’s time. There’s no
             backlog to clear today.
+          </Body>
+          <Button
+            label="Back to Today"
+            onPress={() => router.replace("/(tabs)")}
+          />
+        </>
+      ) : !canUseReviewActivity(
+          item.lessonId,
+          item.activity.provenance?.contentVersion,
+        ) ? (
+        <>
+          <Title>This review is paused.</Title>
+          <Body>
+            The lesson’s availability or version has changed. Your previous
+            learning and review results are still saved.
           </Body>
           <Button
             label="Back to Today"

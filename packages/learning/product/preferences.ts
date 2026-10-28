@@ -3,7 +3,7 @@ import {
   type PersonalLearningProfile,
   type LearningState,
 } from "../model";
-import { curriculumIndex, betaLessonIds, type CurriculumIndex } from "../graph";
+import { curriculumIndex, type CurriculumIndex } from "../graph";
 import { getRecommendedPath } from "../graph/recommend";
 import { subjectAliases } from "../graph/taxonomy";
 export const onboardingPages = [
@@ -194,7 +194,7 @@ export function exploreJourney(
       .some((s) =>
         index
           .getStageLessons(s.id)
-          .some((l) => index.released(l.id, betaLessonIds)),
+          .some((l) => index.released(l.id)),
       )
   )
     return profile;

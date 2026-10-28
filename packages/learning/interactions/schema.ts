@@ -9,6 +9,15 @@ const base = {
   primaryConceptId: text.optional(),
   supportingConceptIds: z.array(text).optional(),
   sourceIds: z.array(text).min(1),
+  provenance: z
+    .object({
+      lessonId: text,
+      contentVersion: text.optional(),
+      claimIds: z.array(text),
+      sourceIds: z.array(text),
+      coverage: z.enum(["verified", "pending"]),
+    })
+    .optional(),
   prompt: text,
   feedback: text,
   required: z.boolean().default(true),

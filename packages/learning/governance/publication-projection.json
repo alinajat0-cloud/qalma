@@ -1,0 +1,936 @@
+{
+  "foundations-islam": {
+    "contentVersion": "stage5-baseline-1",
+    "betaAccess": true,
+    "productionAccess": false,
+    "summary": {
+      "releaseStatus": "beta",
+      "editorialStatus": "draft",
+      "sourceGrounded": false,
+      "specialistReviewed": false,
+      "sourceCount": 2,
+      "hasRelevantDisagreement": false,
+      "label": "Beta lesson",
+      "description": "Sources are included. Specialist review is still pending."
+    },
+    "sources": [
+      {
+        "source": {
+          "id": "pluralism-diversity",
+          "title": "One Ummah with Many Views",
+          "author": "The Pluralism Project",
+          "sourceType": "modern_academic",
+          "status": "active",
+          "url": "https://pluralism.org/one-ummah-with-many-views"
+        },
+        "relationships": [],
+        "note": "A listed source does not support every claim in a lesson."
+      },
+      {
+        "source": {
+          "id": "pluralism-quran",
+          "title": "Qur’an: The Word of God",
+          "author": "The Pluralism Project",
+          "sourceType": "modern_academic",
+          "status": "active",
+          "url": "https://pluralism.org/qur%E2%80%99an-the-word-of-god"
+        },
+        "relationships": [],
+        "note": "A listed source does not support every claim in a lesson."
+      }
+    ],
+    "claims": []
+  },
+  "foundations-iman": {
+    "contentVersion": "stage5-baseline-1",
+    "betaAccess": true,
+    "productionAccess": false,
+    "summary": {
+      "releaseStatus": "beta",
+      "editorialStatus": "draft",
+      "sourceGrounded": false,
+      "specialistReviewed": false,
+      "sourceCount": 2,
+      "hasRelevantDisagreement": false,
+      "label": "Beta lesson",
+      "description": "Sources are included. Specialist review is still pending."
+    },
+    "sources": [
+      {
+        "source": {
+          "id": "quran-16-97",
+          "title": "Qur’an 16:97",
+          "author": "Qur’an",
+          "sourceType": "quran",
+          "status": "active",
+          "url": "https://quran.com/16/97"
+        },
+        "relationships": [],
+        "note": "A listed source does not support every claim in a lesson."
+      },
+      {
+        "source": {
+          "id": "sep-arabic-islamic-religion",
+          "title": "Arabic and Islamic Philosophy of Religion",
+          "author": "Jon McGinnis; Rahim Acar",
+          "sourceType": "modern_academic",
+          "status": "active",
+          "url": "https://plato.stanford.edu/entries/arabic-islamic-religion/"
+        },
+        "relationships": [],
+        "note": "A listed source does not support every claim in a lesson."
+      }
+    ],
+    "claims": []
+  },
+  "foundations-tawhid": {
+    "contentVersion": "stage5-baseline-1",
+    "betaAccess": true,
+    "productionAccess": false,
+    "summary": {
+      "releaseStatus": "beta",
+      "editorialStatus": "draft",
+      "sourceGrounded": false,
+      "specialistReviewed": false,
+      "sourceCount": 3,
+      "hasRelevantDisagreement": false,
+      "label": "Beta lesson",
+      "description": "Sources are included. Specialist review is still pending."
+    },
+    "sources": [
+      {
+        "source": {
+          "id": "quran-112-1",
+          "title": "Qur’an 112:1",
+          "author": "Qur’an",
+          "sourceType": "quran",
+          "status": "active",
+          "url": "https://quran.com/112/1"
+        },
+        "relationships": [],
+        "note": "A listed source does not support every claim in a lesson."
+      },
+      {
+        "source": {
+          "id": "quran-112-4",
+          "title": "Qur’an 112:4",
+          "author": "Qur’an",
+          "sourceType": "quran",
+          "status": "active",
+          "url": "https://quran.com/112/4"
+        },
+        "relationships": [],
+        "note": "A listed source does not support every claim in a lesson."
+      },
+      {
+        "source": {
+          "id": "sep-arabic-islamic-religion",
+          "title": "Arabic and Islamic Philosophy of Religion",
+          "author": "Jon McGinnis; Rahim Acar",
+          "sourceType": "modern_academic",
+          "status": "active",
+          "url": "https://plato.stanford.edu/entries/arabic-islamic-religion/"
+        },
+        "relationships": [],
+        "note": "A listed source does not support every claim in a lesson."
+      }
+    ],
+    "claims": []
+  },
+  "foundations-niyyah": {
+    "contentVersion": "stage5-baseline-1",
+    "betaAccess": true,
+    "productionAccess": false,
+    "summary": {
+      "releaseStatus": "beta",
+      "editorialStatus": "draft",
+      "sourceGrounded": false,
+      "specialistReviewed": false,
+      "sourceCount": 1,
+      "hasRelevantDisagreement": false,
+      "label": "Beta lesson",
+      "description": "Sources are included. Specialist review is still pending."
+    },
+    "sources": [
+      {
+        "source": {
+          "id": "bukhari-1",
+          "title": "Sahih al-Bukhari 1 · intentions",
+          "author": "Sahih al-Bukhari",
+          "sourceType": "hadith_collection",
+          "status": "active",
+          "url": "https://sunnah.com/bukhari:1"
+        },
+        "relationships": [
+          {
+            "claimId": "foundations-niyyah:definition",
+            "claim": "The intention accompanying an action. Hadith about intentions explains its religious significance; a claimed good intention does not alone settle every action’s status.",
+            "role": "primary",
+            "locator": {
+              "sourceId": "bukhari-1",
+              "hadithNumber": "1",
+              "collection": "Sahih al-Bukhari",
+              "note": "Existing contextual reference. Precise claim support has not yet been verified."
+            },
+            "context": "Attached to the existing Niyyah explanation; not approval of every assertion or qualification.",
+            "verified": false
+          }
+        ],
+        "note": "A listed source does not support every claim in a lesson."
+      }
+    ],
+    "claims": [
+      {
+        "id": "foundations-niyyah:definition",
+        "conceptIds": [
+          "niyyah"
+        ],
+        "sourceIds": [
+          "bukhari-1"
+        ]
+      }
+    ]
+  },
+  "foundations-ihsan": {
+    "contentVersion": "stage5-baseline-1",
+    "betaAccess": true,
+    "productionAccess": false,
+    "summary": {
+      "releaseStatus": "beta",
+      "editorialStatus": "draft",
+      "sourceGrounded": false,
+      "specialistReviewed": false,
+      "sourceCount": 2,
+      "hasRelevantDisagreement": false,
+      "label": "Beta lesson",
+      "description": "Sources are included. Specialist review is still pending."
+    },
+    "sources": [
+      {
+        "source": {
+          "id": "pluralism-sufism",
+          "title": "Sufism: Seeking God",
+          "author": "The Pluralism Project",
+          "sourceType": "modern_academic",
+          "status": "active",
+          "url": "https://pluralism.org/sufism-seeking-god"
+        },
+        "relationships": [],
+        "note": "A listed source does not support every claim in a lesson."
+      },
+      {
+        "source": {
+          "id": "quran-16-97",
+          "title": "Qur’an 16:97",
+          "author": "Qur’an",
+          "sourceType": "quran",
+          "status": "active",
+          "url": "https://quran.com/16/97"
+        },
+        "relationships": [],
+        "note": "A listed source does not support every claim in a lesson."
+      }
+    ],
+    "claims": []
+  },
+  "hadith-hadith": {
+    "contentVersion": "stage5-baseline-1",
+    "betaAccess": true,
+    "productionAccess": false,
+    "summary": {
+      "releaseStatus": "beta",
+      "editorialStatus": "draft",
+      "sourceGrounded": false,
+      "specialistReviewed": false,
+      "sourceCount": 2,
+      "hasRelevantDisagreement": false,
+      "label": "Beta lesson",
+      "description": "Sources are included. Specialist review is still pending."
+    },
+    "sources": [
+      {
+        "source": {
+          "id": "yaqeen-hadith",
+          "title": "Can We Trust Hadith Literature? Understanding the Processes of Transmission and Preservation",
+          "author": "Muntasir Zaman",
+          "sourceType": "institutional",
+          "status": "active",
+          "url": "https://yaqeeninstitute.org/read/paper/can-we-trust-hadith-literature-understanding-the-process-of-transmission-and-preservation"
+        },
+        "relationships": [],
+        "note": "A listed source does not support every claim in a lesson."
+      },
+      {
+        "source": {
+          "id": "sg-grading",
+          "title": "What Is the Difference Between a Sahih, Hasan, and Da’if Hadith?",
+          "author": "Jamir Meah",
+          "sourceType": "specialist_reference",
+          "status": "active",
+          "url": "https://seekersguidance.org/answers/hadith/difference-sahih-hasan-daif-hadith/"
+        },
+        "relationships": [],
+        "note": "A listed source does not support every claim in a lesson."
+      }
+    ],
+    "claims": []
+  },
+  "hadith-sunnah": {
+    "contentVersion": "stage5-baseline-1",
+    "betaAccess": true,
+    "productionAccess": false,
+    "summary": {
+      "releaseStatus": "beta",
+      "editorialStatus": "draft",
+      "sourceGrounded": false,
+      "specialistReviewed": false,
+      "sourceCount": 2,
+      "hasRelevantDisagreement": false,
+      "label": "Beta lesson",
+      "description": "Sources are included. Specialist review is still pending."
+    },
+    "sources": [
+      {
+        "source": {
+          "id": "lexicon-sunnah",
+          "title": "Quranic Arabic Corpus: س-ن-ن",
+          "author": "Quranic Arabic Corpus",
+          "sourceType": "modern_academic",
+          "status": "active",
+          "url": "https://corpus.quran.com/qurandictionary.jsp?q=snn"
+        },
+        "relationships": [],
+        "note": "A listed source does not support every claim in a lesson."
+      },
+      {
+        "source": {
+          "id": "quran-33-62",
+          "title": "Qur’an 33:62",
+          "author": "Qur’an",
+          "sourceType": "quran",
+          "status": "active",
+          "url": "https://quran.com/33/62"
+        },
+        "relationships": [],
+        "note": "A listed source does not support every claim in a lesson."
+      }
+    ],
+    "claims": []
+  },
+  "hadith-isnad": {
+    "contentVersion": "stage5-baseline-1",
+    "betaAccess": true,
+    "productionAccess": false,
+    "summary": {
+      "releaseStatus": "beta",
+      "editorialStatus": "draft",
+      "sourceGrounded": false,
+      "specialistReviewed": false,
+      "sourceCount": 2,
+      "hasRelevantDisagreement": false,
+      "label": "Beta lesson",
+      "description": "Sources are included. Specialist review is still pending."
+    },
+    "sources": [
+      {
+        "source": {
+          "id": "yaqeen-hadith",
+          "title": "Can We Trust Hadith Literature? Understanding the Processes of Transmission and Preservation",
+          "author": "Muntasir Zaman",
+          "sourceType": "institutional",
+          "status": "active",
+          "url": "https://yaqeeninstitute.org/read/paper/can-we-trust-hadith-literature-understanding-the-process-of-transmission-and-preservation"
+        },
+        "relationships": [
+          {
+            "claimId": "hadith-isnad:definition",
+            "claim": "The chain through which a report is said to have been transmitted. Studying it involves continuity and the assessment of transmitters.",
+            "role": "supporting",
+            "locator": {
+              "sourceId": "yaqeen-hadith",
+              "note": "Existing contextual reference. Precise claim support has not yet been verified."
+            },
+            "context": "Attached to the existing Isnad explanation; not approval of every assertion or qualification.",
+            "verified": false
+          }
+        ],
+        "note": "A listed source does not support every claim in a lesson."
+      },
+      {
+        "source": {
+          "id": "sg-grading",
+          "title": "What Is the Difference Between a Sahih, Hasan, and Da’if Hadith?",
+          "author": "Jamir Meah",
+          "sourceType": "specialist_reference",
+          "status": "active",
+          "url": "https://seekersguidance.org/answers/hadith/difference-sahih-hasan-daif-hadith/"
+        },
+        "relationships": [
+          {
+            "claimId": "hadith-isnad:definition",
+            "claim": "The chain through which a report is said to have been transmitted. Studying it involves continuity and the assessment of transmitters.",
+            "role": "supporting",
+            "locator": {
+              "sourceId": "sg-grading",
+              "note": "Existing contextual reference. Precise claim support has not yet been verified."
+            },
+            "context": "Attached to the existing Isnad explanation; not approval of every assertion or qualification.",
+            "verified": false
+          }
+        ],
+        "note": "A listed source does not support every claim in a lesson."
+      }
+    ],
+    "claims": [
+      {
+        "id": "hadith-isnad:definition",
+        "conceptIds": [
+          "isnad"
+        ],
+        "sourceIds": [
+          "yaqeen-hadith",
+          "sg-grading"
+        ]
+      }
+    ]
+  },
+  "hadith-matn": {
+    "contentVersion": "stage5-baseline-1",
+    "betaAccess": true,
+    "productionAccess": false,
+    "summary": {
+      "releaseStatus": "beta",
+      "editorialStatus": "draft",
+      "sourceGrounded": false,
+      "specialistReviewed": false,
+      "sourceCount": 2,
+      "hasRelevantDisagreement": false,
+      "label": "Beta lesson",
+      "description": "Sources are included. Specialist review is still pending."
+    },
+    "sources": [
+      {
+        "source": {
+          "id": "yaqeen-hadith",
+          "title": "Can We Trust Hadith Literature? Understanding the Processes of Transmission and Preservation",
+          "author": "Muntasir Zaman",
+          "sourceType": "institutional",
+          "status": "active",
+          "url": "https://yaqeeninstitute.org/read/paper/can-we-trust-hadith-literature-understanding-the-process-of-transmission-and-preservation"
+        },
+        "relationships": [],
+        "note": "A listed source does not support every claim in a lesson."
+      },
+      {
+        "source": {
+          "id": "sg-grading",
+          "title": "What Is the Difference Between a Sahih, Hasan, and Da’if Hadith?",
+          "author": "Jamir Meah",
+          "sourceType": "specialist_reference",
+          "status": "active",
+          "url": "https://seekersguidance.org/answers/hadith/difference-sahih-hasan-daif-hadith/"
+        },
+        "relationships": [],
+        "note": "A listed source does not support every claim in a lesson."
+      }
+    ],
+    "claims": []
+  },
+  "hadith-sahih": {
+    "contentVersion": "stage5-baseline-1",
+    "betaAccess": true,
+    "productionAccess": false,
+    "summary": {
+      "releaseStatus": "beta",
+      "editorialStatus": "draft",
+      "sourceGrounded": false,
+      "specialistReviewed": false,
+      "sourceCount": 1,
+      "hasRelevantDisagreement": false,
+      "label": "Beta lesson",
+      "description": "Sources are included. Specialist review is still pending."
+    },
+    "sources": [
+      {
+        "source": {
+          "id": "sg-grading",
+          "title": "What Is the Difference Between a Sahih, Hasan, and Da’if Hadith?",
+          "author": "Jamir Meah",
+          "sourceType": "specialist_reference",
+          "status": "active",
+          "url": "https://seekersguidance.org/answers/hadith/difference-sahih-hasan-daif-hadith/"
+        },
+        "relationships": [],
+        "note": "A listed source does not support every claim in a lesson."
+      }
+    ],
+    "claims": []
+  },
+  "schools-madhhab": {
+    "contentVersion": "stage5-baseline-1",
+    "betaAccess": true,
+    "productionAccess": false,
+    "summary": {
+      "releaseStatus": "beta",
+      "editorialStatus": "draft",
+      "sourceGrounded": false,
+      "specialistReviewed": false,
+      "sourceCount": 2,
+      "hasRelevantDisagreement": true,
+      "label": "Beta lesson",
+      "description": "Sources are included. Specialist review is still pending."
+    },
+    "sources": [
+      {
+        "source": {
+          "id": "sg-madhhab",
+          "title": "As a Convert How Do I Choose a School of Thought?",
+          "author": "SeekersGuidance Answers Service",
+          "sourceType": "specialist_reference",
+          "status": "active",
+          "url": "https://seekersguidance.org/answers/general-counsel/as-a-convert-how-do-i-choose-a-school-of-thought/"
+        },
+        "relationships": [],
+        "note": "A listed source does not support every claim in a lesson."
+      },
+      {
+        "source": {
+          "id": "sg-approach",
+          "title": "What Is the Belief and Approach of SeekersGuidance?",
+          "author": "Faraz Rabbani",
+          "sourceType": "specialist_reference",
+          "status": "active",
+          "url": "https://seekersguidance.org/answers/general-counsel/what-is-the-belief-and-approach-of-seekersguidance-and-its-online-islamic-courses/"
+        },
+        "relationships": [],
+        "note": "A listed source does not support every claim in a lesson."
+      }
+    ],
+    "claims": []
+  },
+  "schools-fiqh": {
+    "contentVersion": "stage5-baseline-1",
+    "betaAccess": true,
+    "productionAccess": false,
+    "summary": {
+      "releaseStatus": "beta",
+      "editorialStatus": "draft",
+      "sourceGrounded": false,
+      "specialistReviewed": false,
+      "sourceCount": 3,
+      "hasRelevantDisagreement": true,
+      "label": "Beta lesson",
+      "description": "Sources are included. Specialist review is still pending."
+    },
+    "sources": [
+      {
+        "source": {
+          "id": "sg-madhhab",
+          "title": "As a Convert How Do I Choose a School of Thought?",
+          "author": "SeekersGuidance Answers Service",
+          "sourceType": "specialist_reference",
+          "status": "active",
+          "url": "https://seekersguidance.org/answers/general-counsel/as-a-convert-how-do-i-choose-a-school-of-thought/"
+        },
+        "relationships": [
+          {
+            "claimId": "schools-fiqh:definition",
+            "claim": "Scholarly understanding of practical religious duties and rules. Fiqh is human interpretation and should be distinguished from the ideal of divine guidance.",
+            "role": "supporting",
+            "locator": {
+              "sourceId": "sg-madhhab",
+              "note": "Existing contextual reference. Precise claim support has not yet been verified."
+            },
+            "context": "Attached to the existing Fiqh explanation; not approval of every assertion or qualification.",
+            "verified": false
+          }
+        ],
+        "note": "A listed source does not support every claim in a lesson."
+      },
+      {
+        "source": {
+          "id": "sg-approach",
+          "title": "What Is the Belief and Approach of SeekersGuidance?",
+          "author": "Faraz Rabbani",
+          "sourceType": "specialist_reference",
+          "status": "active",
+          "url": "https://seekersguidance.org/answers/general-counsel/what-is-the-belief-and-approach-of-seekersguidance-and-its-online-islamic-courses/"
+        },
+        "relationships": [
+          {
+            "claimId": "schools-fiqh:definition",
+            "claim": "Scholarly understanding of practical religious duties and rules. Fiqh is human interpretation and should be distinguished from the ideal of divine guidance.",
+            "role": "supporting",
+            "locator": {
+              "sourceId": "sg-approach",
+              "note": "Existing contextual reference. Precise claim support has not yet been verified."
+            },
+            "context": "Attached to the existing Fiqh explanation; not approval of every assertion or qualification.",
+            "verified": false
+          }
+        ],
+        "note": "A listed source does not support every claim in a lesson."
+      },
+      {
+        "source": {
+          "id": "lexicon-ijtihad",
+          "title": "Quranic Arabic Corpus: ج-ه-د",
+          "author": "Quranic Arabic Corpus",
+          "sourceType": "modern_academic",
+          "status": "active",
+          "url": "https://corpus.quran.com/qurandictionary.jsp?q=jhd"
+        },
+        "relationships": [],
+        "note": "A listed source does not support every claim in a lesson."
+      }
+    ],
+    "claims": [
+      {
+        "id": "schools-fiqh:definition",
+        "conceptIds": [
+          "fiqh"
+        ],
+        "sourceIds": [
+          "sg-madhhab",
+          "sg-approach"
+        ]
+      }
+    ]
+  },
+  "schools-ijtihad": {
+    "contentVersion": "stage5-baseline-1",
+    "betaAccess": true,
+    "productionAccess": false,
+    "summary": {
+      "releaseStatus": "beta",
+      "editorialStatus": "draft",
+      "sourceGrounded": false,
+      "specialistReviewed": false,
+      "sourceCount": 2,
+      "hasRelevantDisagreement": false,
+      "label": "Beta lesson",
+      "description": "Sources are included. Specialist review is still pending."
+    },
+    "sources": [
+      {
+        "source": {
+          "id": "lexicon-ijtihad",
+          "title": "Quranic Arabic Corpus: ج-ه-د",
+          "author": "Quranic Arabic Corpus",
+          "sourceType": "modern_academic",
+          "status": "active",
+          "url": "https://corpus.quran.com/qurandictionary.jsp?q=jhd"
+        },
+        "relationships": [],
+        "note": "A listed source does not support every claim in a lesson."
+      },
+      {
+        "source": {
+          "id": "quran-29-69",
+          "title": "Qur’an 29:69",
+          "author": "Qur’an",
+          "sourceType": "quran",
+          "status": "active",
+          "url": "https://quran.com/29/69"
+        },
+        "relationships": [],
+        "note": "A listed source does not support every claim in a lesson."
+      }
+    ],
+    "claims": []
+  },
+  "schools-qiyas": {
+    "contentVersion": "stage5-baseline-1",
+    "betaAccess": true,
+    "productionAccess": false,
+    "summary": {
+      "releaseStatus": "beta",
+      "editorialStatus": "draft",
+      "sourceGrounded": false,
+      "specialistReviewed": false,
+      "sourceCount": 1,
+      "hasRelevantDisagreement": false,
+      "label": "Beta lesson",
+      "description": "Sources are included. Specialist review is still pending."
+    },
+    "sources": [
+      {
+        "source": {
+          "id": "sg-approach",
+          "title": "What Is the Belief and Approach of SeekersGuidance?",
+          "author": "Faraz Rabbani",
+          "sourceType": "specialist_reference",
+          "status": "active",
+          "url": "https://seekersguidance.org/answers/general-counsel/what-is-the-belief-and-approach-of-seekersguidance-and-its-online-islamic-courses/"
+        },
+        "relationships": [],
+        "note": "A listed source does not support every claim in a lesson."
+      }
+    ],
+    "claims": []
+  },
+  "schools-ijma": {
+    "contentVersion": "stage5-baseline-1",
+    "betaAccess": true,
+    "productionAccess": false,
+    "summary": {
+      "releaseStatus": "beta",
+      "editorialStatus": "draft",
+      "sourceGrounded": false,
+      "specialistReviewed": false,
+      "sourceCount": 2,
+      "hasRelevantDisagreement": false,
+      "label": "Beta lesson",
+      "description": "Sources are included. Specialist review is still pending."
+    },
+    "sources": [
+      {
+        "source": {
+          "id": "lexicon-ijma",
+          "title": "Quranic Arabic Corpus: ج-م-ع",
+          "author": "Quranic Arabic Corpus",
+          "sourceType": "modern_academic",
+          "status": "active",
+          "url": "https://corpus.quran.com/qurandictionary.jsp?q=jmE"
+        },
+        "relationships": [],
+        "note": "A listed source does not support every claim in a lesson."
+      },
+      {
+        "source": {
+          "id": "quran-10-71",
+          "title": "Qur’an 10:71",
+          "author": "Qur’an",
+          "sourceType": "quran",
+          "status": "active",
+          "url": "https://quran.com/10/71"
+        },
+        "relationships": [],
+        "note": "A listed source does not support every claim in a lesson."
+      }
+    ],
+    "claims": []
+  },
+  "character-ikhlas": {
+    "contentVersion": "stage5-baseline-1",
+    "betaAccess": true,
+    "productionAccess": false,
+    "summary": {
+      "releaseStatus": "beta",
+      "editorialStatus": "draft",
+      "sourceGrounded": false,
+      "specialistReviewed": false,
+      "sourceCount": 2,
+      "hasRelevantDisagreement": false,
+      "label": "Beta lesson",
+      "description": "Sources are included. Specialist review is still pending."
+    },
+    "sources": [
+      {
+        "source": {
+          "id": "bukhari-1",
+          "title": "Sahih al-Bukhari 1 · intentions",
+          "author": "Sahih al-Bukhari",
+          "sourceType": "hadith_collection",
+          "status": "active",
+          "url": "https://sunnah.com/bukhari:1"
+        },
+        "relationships": [],
+        "note": "A listed source does not support every claim in a lesson."
+      },
+      {
+        "source": {
+          "id": "pluralism-sufism",
+          "title": "Sufism: Seeking God",
+          "author": "The Pluralism Project",
+          "sourceType": "modern_academic",
+          "status": "active",
+          "url": "https://pluralism.org/sufism-seeking-god"
+        },
+        "relationships": [],
+        "note": "A listed source does not support every claim in a lesson."
+      }
+    ],
+    "claims": []
+  },
+  "character-sabr": {
+    "contentVersion": "stage5-baseline-1",
+    "betaAccess": true,
+    "productionAccess": false,
+    "summary": {
+      "releaseStatus": "beta",
+      "editorialStatus": "draft",
+      "sourceGrounded": false,
+      "specialistReviewed": false,
+      "sourceCount": 1,
+      "hasRelevantDisagreement": false,
+      "label": "Beta lesson",
+      "description": "Sources are included. Specialist review is still pending."
+    },
+    "sources": [
+      {
+        "source": {
+          "id": "quran-33-35",
+          "title": "Qur’an 33:35",
+          "author": "Qur’an",
+          "sourceType": "quran",
+          "status": "active",
+          "url": "https://quran.com/33/35"
+        },
+        "relationships": [
+          {
+            "claimId": "character-sabr:definition",
+            "claim": "Steadfastness and restraint in difficulty or duty. It should not be used to dismiss someone’s suffering or prevent appropriate help.",
+            "role": "primary",
+            "locator": {
+              "sourceId": "quran-33-35",
+              "surah": 33,
+              "ayah": 35,
+              "note": "Existing contextual reference. Precise claim support has not yet been verified."
+            },
+            "context": "Attached to the existing Sabr explanation; not approval of every assertion or qualification.",
+            "verified": false
+          }
+        ],
+        "note": "A listed source does not support every claim in a lesson."
+      }
+    ],
+    "claims": [
+      {
+        "id": "character-sabr:definition",
+        "conceptIds": [
+          "sabr"
+        ],
+        "sourceIds": [
+          "quran-33-35"
+        ]
+      }
+    ]
+  },
+  "character-tawakkul": {
+    "contentVersion": "stage5-baseline-1",
+    "betaAccess": true,
+    "productionAccess": false,
+    "summary": {
+      "releaseStatus": "beta",
+      "editorialStatus": "draft",
+      "sourceGrounded": false,
+      "specialistReviewed": false,
+      "sourceCount": 2,
+      "hasRelevantDisagreement": false,
+      "label": "Beta lesson",
+      "description": "Sources are included. Specialist review is still pending."
+    },
+    "sources": [
+      {
+        "source": {
+          "id": "yaqeen-qadr",
+          "title": "Predestination vs. Free Will in Islam: Understanding Allah’s Qadr",
+          "author": "Anonymous Guest Author (current publisher attribution)",
+          "sourceType": "institutional",
+          "status": "active",
+          "url": "https://yaqeeninstitute.org/read/paper/predestination-vs-free-will-in-islam-understanding-allahs-qadr"
+        },
+        "relationships": [],
+        "note": "A listed source does not support every claim in a lesson."
+      },
+      {
+        "source": {
+          "id": "quran-13-11",
+          "title": "Qur’an 13:11",
+          "author": "Qur’an · verse reference",
+          "sourceType": "quran",
+          "status": "active",
+          "url": "https://quran.com/13/11"
+        },
+        "relationships": [],
+        "note": "A listed source does not support every claim in a lesson."
+      }
+    ],
+    "claims": []
+  },
+  "character-dhikr": {
+    "contentVersion": "stage5-baseline-1",
+    "betaAccess": true,
+    "productionAccess": false,
+    "summary": {
+      "releaseStatus": "beta",
+      "editorialStatus": "draft",
+      "sourceGrounded": false,
+      "specialistReviewed": false,
+      "sourceCount": 2,
+      "hasRelevantDisagreement": false,
+      "label": "Beta lesson",
+      "description": "Sources are included. Specialist review is still pending."
+    },
+    "sources": [
+      {
+        "source": {
+          "id": "lexicon-dhikr",
+          "title": "Quranic Arabic Corpus: ذ-ك-ر",
+          "author": "Quranic Arabic Corpus",
+          "sourceType": "modern_academic",
+          "status": "active",
+          "url": "https://corpus.quran.com/qurandictionary.jsp?q=%2Akr"
+        },
+        "relationships": [],
+        "note": "A listed source does not support every claim in a lesson."
+      },
+      {
+        "source": {
+          "id": "quran-13-28",
+          "title": "Qur’an 13:28",
+          "author": "Qur’an",
+          "sourceType": "quran",
+          "status": "active",
+          "url": "https://quran.com/13/28"
+        },
+        "relationships": [],
+        "note": "A listed source does not support every claim in a lesson."
+      }
+    ],
+    "claims": []
+  },
+  "character-muhasabah": {
+    "contentVersion": "stage5-baseline-1",
+    "betaAccess": true,
+    "productionAccess": false,
+    "summary": {
+      "releaseStatus": "beta",
+      "editorialStatus": "draft",
+      "sourceGrounded": false,
+      "specialistReviewed": false,
+      "sourceCount": 2,
+      "hasRelevantDisagreement": false,
+      "label": "Beta lesson",
+      "description": "Sources are included. Specialist review is still pending."
+    },
+    "sources": [
+      {
+        "source": {
+          "id": "lexicon-muhasabah",
+          "title": "Quranic Arabic Corpus: ح-س-ب",
+          "author": "Quranic Arabic Corpus",
+          "sourceType": "modern_academic",
+          "status": "active",
+          "url": "https://corpus.quran.com/qurandictionary.jsp?q=Hsb"
+        },
+        "relationships": [],
+        "note": "A listed source does not support every claim in a lesson."
+      },
+      {
+        "source": {
+          "id": "quran-59-18",
+          "title": "Qur’an 59:18",
+          "author": "Qur’an",
+          "sourceType": "quran",
+          "status": "active",
+          "url": "https://quran.com/59/18"
+        },
+        "relationships": [],
+        "note": "A listed source does not support every claim in a lesson."
+      }
+    ],
+    "claims": []
+  }
+}

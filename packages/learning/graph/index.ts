@@ -1,9 +1,12 @@
-import type { Curriculum, Prerequisite, Release } from "./schema";
-import { isPlayable } from "./schema";
+import type { Curriculum, Prerequisite } from "./schema";
+import { canAccessPublishedContent } from "../governance/public";
 import { curriculum } from "./registry";
 import { prerequisiteReadiness, getMemorySummary } from "../memory/progress";
 import type { LearningState } from "../model";
-export function createCurriculumIndex(data: Curriculum) {
+export function createCurriculumIndex(
+  data: Curriculum,
+  access: (id: string) => boolean = canAccessPublishedContent,
+) {
   const map = <T extends { id: string }>(rows: T[]) =>
     new Map(rows.map((r) => [r.id, r]));
   const domainById = map(data.domains),
@@ -40,10 +43,22 @@ export function createCurriculumIndex(data: Curriculum) {
       ...(lesson?.prerequisites ?? []),
     ];
   };
-  const released = (id: string, betaIds: ReadonlySet<string> = new Set()) => {
+  const released = (id: string) => {
     const { lesson, stage, journey, subject } = getCurriculumAncestors(id);
-    return [lesson, stage, journey, subject].every(
-      (r) => r && isPlayable(r as Release, betaIds.has(id)),
+    const placementValid =
+      !!lesson &&
+      !!stage &&
+      !!journey &&
+      !!subject &&
+      stage.lessons.some((m) => m.lessonId === id) &&
+      journey.stageIds.includes(stage.id) &&
+      subject.journeyIds.includes(journey.id);
+    return (
+      [lesson, stage, journey, subject].every(
+        (r) => r?.status === "playable",
+      ) &&
+      placementValid &&
+      access(id)
     );
   };
   return {
@@ -91,29 +106,6 @@ export function createCurriculumIndex(data: Curriculum) {
 }
 export type CurriculumIndex = ReturnType<typeof createCurriculumIndex>;
 export const curriculumIndex = createCurriculumIndex(curriculum);
-/** Explicit owner-approved grandfathered beta release list, not blanket permission for future drafts. */
-export const betaLessonIds: ReadonlySet<string> = new Set([
-  "foundations-islam",
-  "foundations-iman",
-  "foundations-tawhid",
-  "foundations-niyyah",
-  "foundations-ihsan",
-  "hadith-hadith",
-  "hadith-sunnah",
-  "hadith-isnad",
-  "hadith-matn",
-  "hadith-sahih",
-  "schools-madhhab",
-  "schools-fiqh",
-  "schools-ijtihad",
-  "schools-qiyas",
-  "schools-ijma",
-  "character-ikhlas",
-  "character-sabr",
-  "character-tawakkul",
-  "character-dhikr",
-  "character-muhasabah",
-]);
 export function readiness(
   state: LearningState,
   prerequisites: Prerequisite[],

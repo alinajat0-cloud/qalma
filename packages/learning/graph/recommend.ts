@@ -14,8 +14,8 @@ export function getRecommendedPath({
   now,
   index = curriculumIndex,
   releasedBetaIds = betaLessonIds,
-  interestedSubjectIds = [],
-  preferredJourneyIds = [],
+  interestedSubjectIds = profile.interestedSubjectIds ?? [],
+  preferredJourneyIds = profile.preferredJourneyIds ?? [],
 }: {
   state: LearningState;
   profile: PersonalLearningProfile;

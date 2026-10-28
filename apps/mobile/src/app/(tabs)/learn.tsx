@@ -1,11 +1,7 @@
-import { curriculumRoadmap } from "../../../../../packages/learning/roadmap";
+import { useMemo, useState } from "react";
 import { Text, View } from "react-native";
 import { router } from "expo-router";
-import {
-  journeys,
-  today,
-  journeyStages,
-} from "../../../../../packages/learning";
+import { getLearnModel } from "../../../../../packages/learning/product/discovery";
 import { useLearning } from "../../state/learning";
 import {
   Screen,
@@ -13,80 +9,77 @@ import {
   Body,
   Kicker,
   Button,
-  Progress,
   styles,
 } from "../../components/ui";
 export default function Learn() {
-  const d = useLearning();
-  if (!d.profile) return null;
-  const p = today(d.profile, d.state);
-  const others = journeys.filter((j) => j.id !== p.journey.id);
+  const d = useLearning(),
+    [domain, setDomain] = useState<string>();
+  const model = useMemo(
+    () =>
+      d.profile ? getLearnModel(d.profile, d.state, new Date(), domain) : null,
+    [d.profile, d.state, domain],
+  );
+  if (!model) return <Screen>{null}</Screen>;
   return (
     <Screen>
-      <Title>A world to explore.</Title>
-      <Kicker>YOUR RECOMMENDED PATH</Kicker>
-      <View style={styles.hero}>
-        <Text style={styles.heading}>{p.journey.title}</Text>
-        <Body>{p.journey.purpose}</Body>
-        <Progress
-          done={d.state.journeyProgress[p.journey.id] ?? 0}
-          total={p.journey.terms.length}
-        />
+      <Kicker>LEARN · FOLLOW YOUR CURIOSITY</Kicker>
+      <Title>{model.selectedDomain?.title ?? "A world to explore."}</Title>
+      {domain ? (
         <Button
-          label="See my recommended path"
-          onPress={() => router.push("/path")}
+          label="All domains"
+          secondary
+          compact
+          onPress={() => setDomain(undefined)}
         />
-      </View>
-      <Kicker>YOUR ACTIVE JOURNEYS</Kicker>
-      {others
-        .filter((j) => d.profile!.activeJourneys.includes(j.id))
-        .map((j) => (
-          <View key={j.id} style={styles.row}>
-            <Text style={styles.heading}>{j.title}</Text>
-            <Button
-              label={`${d.state.journeyProgress[j.id] ?? 0} of ${j.terms.length} lessons · Continue`}
-              secondary
-              onPress={() => router.push(`/journey/${j.id}`)}
-            />
-          </View>
-        ))}
-      <Kicker>EXPLORE ANOTHER SUBJECT</Kicker>
-      {others
-        .filter((j) => !d.profile!.activeJourneys.includes(j.id))
-        .map((j) => (
-          <View key={j.id} style={styles.row}>
-            <Text style={styles.note}>
-              {j.subject}
-              {d.profile!.interests.includes(j.subject)
-                ? " · From your interests"
-                : ""}
-            </Text>
-            <Text style={styles.heading}>{j.title}</Text>
-            <Body>{j.purpose}</Body>
-            <Text style={styles.note}>
-              {j.level} · {journeyStages(j, d.state).length} stages ·{" "}
-              {j.terms.length} lessons
-            </Text>
-            <Button
-              label="Explore Journey →"
-              secondary
-              onPress={() => router.push(`/journey/${j.id}`)}
-            />
-          </View>
-        ))}
-      <Kicker>THE WORLD AHEAD</Kicker>
-      <Body>
-        Future paths we’re planning. These lessons are not available yet.
-      </Body>
-      {curriculumRoadmap.map((family) => (
-        <View key={family.id} style={styles.row}>
-          <Text style={styles.heading}>{family.title}</Text>
-          <Body>{family.focus}</Body>
-          <Text style={styles.note}>
-            In planning · content and specialist review still required
-          </Text>
-        </View>
-      ))}
+      ) : (
+        <>
+          {model.recommended && (
+            <View style={styles.row}>
+              <Kicker>YOUR RECOMMENDED JOURNEY</Kicker>
+              <Text style={styles.heading}>{model.recommended.title}</Text>
+              <Button
+                label="View my path"
+                secondary
+                compact
+                onPress={() => router.push("/path")}
+              />
+            </View>
+          )}
+          <Body>Explore a knowledge area. Your main path stays saved.</Body>
+          {model.domains.map((item) => (
+            <View key={item.id} style={styles.row}>
+              <Text style={styles.heading}>{item.title}</Text>
+              <Button
+                label={`Explore ${item.title}`}
+                secondary
+                compact
+                onPress={() => setDomain(item.id)}
+              />
+            </View>
+          ))}
+        </>
+      )}
+      {model.selectedDomain && (
+        <>
+          <Kicker>SUBJECTS</Kicker>
+          {model.subjects.map((s) => (
+            <View key={s.id} style={styles.row}>
+              <Text style={styles.heading}>{s.title}</Text>
+              <Text style={styles.note}>
+                {s.playable
+                  ? `${s.journeyCount} available Journey`
+                  : "Coming soon"}
+              </Text>
+              <Button
+                label={s.playable ? `Explore ${s.title}` : `About ${s.title}`}
+                secondary
+                compact
+                onPress={() => router.push(`/subject/${s.id}`)}
+              />
+            </View>
+          ))}
+        </>
+      )}
     </Screen>
   );
 }

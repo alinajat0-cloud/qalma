@@ -1,3 +1,4 @@
+import { learnerDestination } from "../../../../../packages/learning/product/preferences";
 import { Image } from "react-native";
 import { Redirect, Tabs } from "expo-router";
 import { useLearning } from "../../state/learning";
@@ -5,7 +6,8 @@ import { colors, Screen } from "../../components/ui";
 export default function Layout() {
   const d = useLearning();
   if (!d.ready || d.blocked) return <Screen>{null}</Screen>;
-  if (!d.profile) return <Redirect href="/onboarding" />;
+  if (learnerDestination(d.ready, d.profile) !== "today")
+    return <Redirect href="/onboarding" />;
   return (
     <Tabs
       screenOptions={{

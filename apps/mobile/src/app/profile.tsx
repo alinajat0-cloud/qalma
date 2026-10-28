@@ -1,3 +1,4 @@
+import { curriculumIndex } from "../../../../packages/learning/graph";
 import { router } from "expo-router";
 import { Text } from "react-native";
 import { useLearning } from "../state/learning";
@@ -18,7 +19,14 @@ export default function Profile() {
           ? "Introduce terminology gradually"
           : "Familiar terminology"}
       </Body>
-      <Body>{d.profile?.interests.join(" · ")}</Body>
+      <Body>
+        {d.profile?.interestedSubjectIds
+          ?.map((id) => curriculumIndex.getSubject(id)?.title)
+          .filter(Boolean)
+          .join(" · ") ||
+          d.profile?.interests.join(" · ") ||
+          "No interests selected"}
+      </Body>
       <Button
         label="Edit preferences"
         onPress={() => router.push("/onboarding")}

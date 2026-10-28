@@ -6,13 +6,25 @@ import { scheduleReview, scheduleSchema } from "./scheduling";
 export const profileSchema = z.object({
   version: z.union([z.literal(1), z.literal(2)]).transform(() => 2 as const),
   learnerStage: z.literal("adult").default("adult"),
+  onboardingComplete: z.boolean().optional(),
+  onboardingAdultConfirmed: z.boolean().optional(),
+  onboardingVersion: z.literal(1).optional(),
+  onboardingStep: z.number().int().min(0).max(6).optional(),
+  legacyOnboardingMigration: z.boolean().optional(),
+  learnerExperience: z
+    .enum(["beginning", "some_basics", "comfortable", "deeper"])
+    .catch("beginning")
+    .optional(),
+  interestedSubjectIds: z.array(z.string()).catch([]).optional(),
+  preferredJourneyIds: z.array(z.string()).catch([]).optional(),
   contentDepth: z
     .enum(["foundation", "comfortable", "deeper"])
-    .default("foundation"),
-  newToTerminology: z.boolean().default(true),
-  interests: z.array(z.string()),
-  primaryJourney: z.string(),
-  activeJourneys: z.array(z.string()),
+    .default("foundation")
+    .catch("foundation"),
+  newToTerminology: z.boolean().default(true).catch(true),
+  interests: z.array(z.string()).catch([]),
+  primaryJourney: z.string().catch("foundations"),
+  activeJourneys: z.array(z.string()).catch([]),
 });
 export type PersonalLearningProfile = z.infer<typeof profileSchema>;
 export const stateSchema = z.object({

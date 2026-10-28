@@ -1,3 +1,4 @@
+import { normalizePreferences } from "../../../../packages/learning/product/preferences";
 import { migrateMemory } from "../../../../packages/learning/memory/state";
 import React, {
   createContext,
@@ -42,14 +43,22 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     let active = true;
     AsyncStorage.getItem("qalma.learning.v1")
-      .then((raw) => {
+      .then(async (raw) => {
         if (!active) return;
         if (raw) {
           const d = JSON.parse(raw);
           const valid = {
-            profile: d.profile ? profileSchema.parse(d.profile) : null,
+            profile: d.profile
+              ? normalizePreferences(profileSchema.parse(d.profile))
+              : null,
             state: migrateMemory(stateSchema.parse(d.state)),
           };
+          if (JSON.stringify(valid) !== raw)
+            await AsyncStorage.setItem(
+              "qalma.learning.v1",
+              JSON.stringify(valid),
+            );
+          if (!active) return;
           current.current = valid;
           setData(valid);
         }
@@ -76,7 +85,9 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
     try {
       const candidate = fn(current.current);
       const next = {
-        profile: profileSchema.nullable().parse(candidate.profile),
+        profile: candidate.profile
+          ? normalizePreferences(profileSchema.parse(candidate.profile))
+          : null,
         state: stateSchema.parse(candidate.state),
       };
       await AsyncStorage.setItem("qalma.learning.v1", JSON.stringify(next));

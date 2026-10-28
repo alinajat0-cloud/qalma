@@ -1,3 +1,7 @@
+import { getJourneySummary } from "../../../../../packages/learning/product/discovery";
+import { exploreJourney } from "../../../../../packages/learning/product/preferences";
+import { trackLearningEvent } from "../../../../../packages/learning/analytics";
+import { router } from "expo-router";
 import { PathMap } from "../../components/path-map";
 import { WorldLandmark } from "../../components/world";
 import { recommendedPath } from "../../../../../packages/learning/path";
@@ -18,10 +22,15 @@ export default function Journey() {
   const { id } = useLocalSearchParams<{ id: string }>(),
     d = useLearning();
   const j = journeys.find((j) => j.id === id);
-  if (!j)
+  const summary = getJourneySummary(id, d.state, new Date());
+  if (!j || !summary?.playable)
     return (
       <Screen back>
-        <Title>Journey not found</Title>
+        <Title>Journey unavailable</Title>
+        <Body>
+          This Journey is not available to start. Your existing progress is
+          saved.
+        </Body>
       </Screen>
     );
   const stages = journeyStages(j, d.state),
@@ -37,6 +46,25 @@ export default function Journey() {
         done={d.state.journeyProgress[j.id] ?? 0}
         total={j.terms.length}
       />
+      {summary.nextLessonId && (
+        <Button
+          label={summary.complete ? "Revisit Journey" : "Explore this Journey"}
+          disabled={d.busy}
+          onPress={() => {
+            void d
+              .update((old) => ({
+                ...old,
+                profile: old.profile ? exploreJourney(old.profile, j.id) : null,
+              }))
+              .then((ok) => {
+                if (ok) {
+                  trackLearningEvent({ name: "learn_journey_opened" });
+                  router.push(`/lesson/${summary.nextLessonId!}`);
+                }
+              });
+          }}
+        />
+      )}
       {d.profile?.primaryJourney !== j.id && (
         <Button
           label="Make this my current Journey"
@@ -45,13 +73,7 @@ export default function Journey() {
             void d.update((old) => ({
               ...old,
               profile: old.profile
-                ? {
-                    ...old.profile,
-                    primaryJourney: j.id,
-                    activeJourneys: [
-                      ...new Set([...old.profile.activeJourneys, j.id]),
-                    ],
-                  }
+                ? exploreJourney(old.profile, j.id, true)
                 : null,
             }));
           }}

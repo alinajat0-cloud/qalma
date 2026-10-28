@@ -1,12 +1,6 @@
-import { useState } from "react";
-import { Text, TextInput, View } from "react-native";
+import { useEffect } from "react";
+import { Text, View } from "react-native";
 import { router } from "expo-router";
-import {
-  buildProfile,
-  questions,
-  journeys,
-  today,
-} from "../../../../packages/learning";
 import { useLearning } from "../state/learning";
 import {
   Screen,
@@ -17,144 +11,212 @@ import {
   Progress,
   styles,
 } from "../components/ui";
+import {
+  onboardingPages,
+  experiences,
+  depths,
+  freshOnboardingProfile,
+  completeOnboarding,
+  getOnboardingRecommendation,
+} from "../../../../packages/learning/product/preferences";
+import { curriculumIndex } from "../../../../packages/learning/graph";
+import type { PersonalLearningProfile } from "../../../../packages/learning/model";
+import { trackLearningEvent } from "../../../../packages/learning/analytics";
 export default function Onboarding() {
   const d = useLearning(),
-    [step, setStep] = useState(0);
-  const [answers, setAnswers] = useState<Record<string, string[]>>(
-    (): Record<string, string[]> =>
-      d.profile
-        ? {
-            contentDepth: [
-              d.profile.contentDepth === "deeper"
-                ? "Deeper"
-                : d.profile.contentDepth === "comfortable"
-                  ? "Comfortable"
-                  : "Foundation",
-            ],
-            newToTerminology: [
-              d.profile.newToTerminology
-                ? "Introduce terms gradually"
-                : "Familiar with the terms",
-            ],
-            interests: d.profile.interests,
-          }
-        : {},
-  );
-  const q = questions[step],
-    selected = q ? (answers[q.key] ?? []) : [],
-    profile = buildProfile(answers),
-    journey = journeys.find((j) => j.id === profile.primaryJourney)!;
-  async function begin() {
-    const next = d.profile
-      ? {
-          ...profile,
-          activeJourneys: [
-            ...new Set([...d.profile.activeJourneys, profile.primaryJourney]),
-          ],
-        }
-      : profile;
-    const ok = await d.update((old) => ({ ...old, profile: next }));
+    p = d.profile ?? freshOnboardingProfile(),
+    step = p.onboardingStep ?? (p.onboardingComplete ? 5 : 0),
+    page = onboardingPages[step];
+  useEffect(() => {
+    trackLearningEvent({ name: "onboarding_started" });
+  }, []);
+  const update = (change: Partial<PersonalLearningProfile>) =>
+    d.update((old) => ({
+      ...old,
+      profile: { ...(old.profile ?? freshOnboardingProfile()), ...change },
+    }));
+  const recommendation = getOnboardingRecommendation(p, d.state, new Date());
+  const journey = recommendation.recommendedLearning
+    ? curriculumIndex.getJourney(recommendation.recommendedLearning.journeyId)
+    : undefined;
+  async function finish() {
+    const ok = await d.update((old) => ({
+      ...old,
+      profile: completeOnboarding(old.profile ?? p, old.state, new Date()),
+    }));
     if (ok) {
-      const first = today(next, d.state).nextLesson;
-      router.replace(
-        !d.state.methodIntroduced
-          ? "/method"
-          : first
-            ? `/lesson/${first.id}`
-            : "/(tabs)",
-      );
+      trackLearningEvent({ name: "onboarding_completed" });
+      router.replace("/(tabs)");
     }
   }
   return (
     <Screen key={step}>
-      <Progress done={step} total={questions.length} />
-      {q ? (
+      <Progress done={step} total={6} />
+      <Kicker>
+        {step < 5 ? `MEET QALMA · ${step + 1} / 5` : "YOUR STARTING POINT"}
+      </Kicker>
+      <Title>{page?.title ?? "A good place to begin."}</Title>
+      <Body>
+        {page?.body ??
+          "Your path is ready. Your learning and reviews stay on this device."}
+      </Body>
+      {step < 5 ? (
         <>
-          <Kicker>
-            YOUR STARTING POINT · {step + 1} / {questions.length}
-          </Kicker>
-          <Title>{q.title}</Title>
-          <Body>{q.note}</Body>
-          {q.options.map((o) => (
-            <Button
-              key={o}
-              label={`${selected.includes(o) ? "✓ " : ""}${o}`}
-              secondary={!selected.includes(o)}
-              onPress={() =>
-                setAnswers({
-                  ...answers,
-                  [q.key]: q.multi
-                    ? selected.includes(o)
-                      ? selected.filter((v) => v !== o)
-                      : [...selected, o]
-                    : [o],
-                })
-              }
-            />
-          ))}
-          {!q.options.length && (
-            <TextInput
-              accessibilityLabel="Optional regions"
-              style={styles.input}
-              value={selected.join(", ")}
-              onChangeText={(s) =>
-                setAnswers({
-                  ...answers,
-                  [q.key]: s
-                    .split(",")
-                    .map((v) => v.trim())
-                    .filter(Boolean),
-                })
-              }
-              maxLength={160}
-            />
-          )}
           <Button
-            label={"Continue"}
-            disabled={!selected.length}
-            onPress={() => setStep(step + 1)}
-          />
-          {step > 0 && (
-            <Button label="Back" secondary onPress={() => setStep(step - 1)} />
-          )}
-        </>
-      ) : (
-        <>
-          <Kicker>YOUR QALMA PATH IS READY</Kicker>
-          <Title>A clear place to start.</Title>
-          <View style={styles.hero}>
-            <Text style={styles.heading}>Short lessons, one at a time</Text>
-            <Body>
-              {profile.contentDepth === "deeper"
-                ? "Deeper explanations"
-                : profile.contentDepth === "comfortable"
-                  ? "Comfortable explanations"
-                  : "Foundation explanations"}
-            </Body>
-            <Kicker>YOUR FOCUS</Kicker>
-            <Body>{profile.interests.join(" · ") || "Foundations"}</Body>
-            <Kicker>STARTING JOURNEY</Kicker>
-            <Text style={styles.heading}>{journey.title}</Text>
-            <Body>{journey.purpose}</Body>
-          </View>
-          <Text style={styles.note}>
-            {profile.interests.includes(journey.subject)
-              ? `Chosen from your interest in ${journey.subject}.`
-              : "Start with foundations while we build more subjects. You can choose another Journey at any time."}
-          </Text>
-          <Button
-            label={d.busy ? "Saving your path…" : "Start with one question"}
+            label="Continue"
             disabled={d.busy}
             onPress={() => {
-              void begin();
+              void update({ onboardingStep: step + 1 });
             }}
           />
           <Button
-            label="Adjust my answers"
+            label="Skip introduction"
             secondary
-            onPress={() => setStep(0)}
+            disabled={d.busy}
+            onPress={() => {
+              void update({ onboardingStep: 5 });
+            }}
           />
         </>
+      ) : step === 5 ? (
+        <>
+          <Body>This beta is for adults aged 18 and over.</Body>
+          <Button
+            label="I am 18 or older"
+            selected={!!p.onboardingAdultConfirmed}
+            secondary={!p.onboardingAdultConfirmed}
+            disabled={d.busy}
+            onPress={() => {
+              void update({
+                onboardingAdultConfirmed: !p.onboardingAdultConfirmed,
+              });
+            }}
+          />
+          <Kicker>HOW FAMILIAR ARE YOU WITH ISLAMIC STUDIES?</Kicker>
+          {experiences.map((e) => (
+            <Button
+              key={e.id}
+              label={e.label}
+              selected={p.learnerExperience === e.id}
+              secondary={p.learnerExperience !== e.id}
+              disabled={d.busy}
+              onPress={() => {
+                void update({
+                  learnerExperience: e.id,
+                  contentDepth: e.depth,
+                  newToTerminology: e.id === "beginning",
+                });
+              }}
+            />
+          ))}
+          <Kicker>CHOOSE YOUR DEPTH</Kicker>
+          <Body>
+            Depth changes the explanation, not your place in the Journey.
+          </Body>
+          {depths.map((depth) => (
+            <Button
+              key={depth.id}
+              label={`${depth.label} — ${depth.description}`}
+              selected={p.contentDepth === depth.id}
+              secondary={p.contentDepth !== depth.id}
+              disabled={d.busy}
+              onPress={() => {
+                trackLearningEvent({ name: "onboarding_depth_selected" });
+                void update({ contentDepth: depth.id });
+              }}
+            />
+          ))}
+          <Kicker>WHAT INTERESTS YOU? OPTIONAL</Kicker>
+          <Body>
+            Choose up to three areas. These guide suggestions; they aren’t a
+            commitment.
+          </Body>
+          {curriculumIndex.data.domains.map((domain) => {
+            const selected = domain.subjectIds.some((id) =>
+              p.interestedSubjectIds?.includes(id),
+            );
+            const count = curriculumIndex.data.domains.filter((d) =>
+              d.subjectIds.some((id) => p.interestedSubjectIds?.includes(id)),
+            ).length;
+            return (
+              <Button
+                key={domain.id}
+                label={domain.title}
+                selected={selected}
+                secondary={!selected}
+                disabled={d.busy || (!selected && count >= 3)}
+                onPress={() => {
+                  trackLearningEvent({ name: "onboarding_interest_selected" });
+                  void update({
+                    interestedSubjectIds: selected
+                      ? (p.interestedSubjectIds ?? []).filter(
+                          (id) => !domain.subjectIds.includes(id),
+                        )
+                      : [
+                          ...new Set([
+                            ...(p.interestedSubjectIds ?? []),
+                            ...domain.subjectIds,
+                          ]),
+                        ],
+                  });
+                }}
+              />
+            );
+          })}
+          <Button
+            label="Skip interests"
+            secondary
+            disabled={d.busy}
+            onPress={() => {
+              void update({
+                interestedSubjectIds: [],
+                onboardingStep: p.onboardingAdultConfirmed ? 6 : 5,
+              });
+            }}
+          />
+          <Button
+            label="See my starting Journey"
+            disabled={d.busy || !p.onboardingAdultConfirmed}
+            onPress={() => {
+              void update({ onboardingStep: 6 });
+            }}
+          />
+        </>
+      ) : (
+        <>
+          <View style={styles.row}>
+            <Kicker>YOUR RECOMMENDED JOURNEY</Kicker>
+            <Text style={styles.heading}>
+              {journey?.title ?? "Your place is saved"}
+            </Text>
+            <Body>
+              {journey?.description ??
+                "We’ll show available learning on Today."}
+            </Body>
+            <Body>
+              {depths.find((depth) => depth.id === p.contentDepth)?.label} depth
+              · change it any time
+            </Body>
+          </View>
+          <Body>{recommendation.reason}</Body>
+          <Button
+            label={d.busy ? "Saving…" : "Go to Today"}
+            disabled={d.busy || !p.onboardingAdultConfirmed}
+            onPress={() => {
+              void finish();
+            }}
+          />
+        </>
+      )}
+      {step > 0 && (
+        <Button
+          label="Back"
+          secondary
+          disabled={d.busy}
+          onPress={() => {
+            void update({ onboardingStep: step - 1 });
+          }}
+        />
       )}
     </Screen>
   );

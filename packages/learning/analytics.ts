@@ -23,6 +23,13 @@ export const learningEventSchema = z.discriminatedUnion("name", [
     .object({
       name: z.enum([
         "onboarding_complete",
+        "onboarding_started",
+        "onboarding_completed",
+        "onboarding_depth_selected",
+        "onboarding_interest_selected",
+        "today_primary_action",
+        "learn_journey_opened",
+        "library_item_opened",
         "lesson_resume",
         "source_opened",
         "disagreement_opened",

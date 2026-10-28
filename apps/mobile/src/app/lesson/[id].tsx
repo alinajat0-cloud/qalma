@@ -1,4 +1,8 @@
 import {
+  lessonVisitCursor,
+  exploreJourney,
+} from "../../../../../packages/learning/product/preferences";
+import {
   curriculumIndex,
   betaLessonIds,
 } from "../../../../../packages/learning/graph";
@@ -76,6 +80,7 @@ function Player({ id }: { id: string }) {
     trackLearningEvent({ name: "lesson_started", lessonId: id, depth });
     void d.update((old) => ({
       ...old,
+      profile: old.profile ? exploreJourney(old.profile, lesson.journey) : null,
       state: {
         ...encounterConcepts(
           old.state,
@@ -83,12 +88,12 @@ function Player({ id }: { id: string }) {
           lesson.conceptIds,
           new Date().toISOString(),
         ),
-        activeLesson: {
+        activeLesson: lessonVisitCursor(old.state, {
           lessonId: id,
           blockId: plan[step].id,
           depth,
           newToTerminology: preferences.newToTerminology,
-        },
+        }),
       },
     }));
     // Mount captures the saved session once; navigation saves subsequent changes.
@@ -129,12 +134,12 @@ function Player({ id }: { id: string }) {
       ...old,
       state: {
         ...recordInteraction(old.state, signal),
-        activeLesson: {
+        activeLesson: lessonVisitCursor(old.state, {
           lessonId: id,
           blockId: current.id,
           depth,
           newToTerminology: preferences.newToTerminology,
-        },
+        }),
       },
     }));
     if (ok) {
@@ -195,12 +200,12 @@ function Player({ id }: { id: string }) {
       ...old,
       state: {
         ...old.state,
-        activeLesson: {
+        activeLesson: lessonVisitCursor(old.state, {
           lessonId: id,
           blockId: nextPlan[position].id,
           depth: nextDepth,
           newToTerminology: preferences.newToTerminology,
-        },
+        }),
       },
     }));
     if (ok) {
@@ -230,12 +235,12 @@ function Player({ id }: { id: string }) {
             ]),
           ],
         },
-        activeLesson: {
+        activeLesson: lessonVisitCursor(old.state, {
           lessonId: id,
           blockId: plan[position].id,
           depth,
           newToTerminology: preferences.newToTerminology,
-        },
+        }),
       },
     }));
     if (ok) {

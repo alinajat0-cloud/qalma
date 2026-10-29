@@ -178,6 +178,23 @@ export function getPermittedKnowledgeContext(
         id: p!.id,
         name: p!.name,
       })),
+      disagreementContext: claim.disagreementId
+        ? (() => {
+            const d = getDisagreement(claim.disagreementId!, index);
+            return d && !d.criticalUnresolved
+              ? {
+                  id: d.id,
+                  learnerNote: d.learnerNote ?? "",
+                  positions: d.positions.map((p) => ({
+                    label: p.label,
+                    summary: p.summary,
+                    sourceIds: p.sourceIds,
+                    perspectiveId: p.perspectiveId,
+                  })),
+                }
+              : undefined;
+          })()
+        : undefined,
       disagreement: claim.disagreementId
         ? getDisagreement(claim.disagreementId, index)?.learnerNote
         : undefined,

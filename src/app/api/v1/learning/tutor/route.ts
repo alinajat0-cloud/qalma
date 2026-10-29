@@ -1,3 +1,9 @@
+import { canAccessContent } from "../../../../../../packages/learning/governance/policy";
+import {
+  trustIndex,
+  getPermittedKnowledgeContext,
+} from "../../../../../../packages/learning/governance/service";
+import { canonicalTutorContext } from "@/lib/tutor/lesson-adapter";
 import { respondToLesson } from "@/lib/tutor/lesson-adapter";
 import { productAgent } from "@/lib/product/agent-service";
 import { allowRequest } from "@/lib/product/controls";
@@ -15,10 +21,19 @@ export async function POST(request: Request) {
     const enabled =
       process.env.QALMA_MOBILE_TUTOR_ENABLED === "true" &&
       process.env.QALMA_TUTOR_RELEASE_APPROVED === "true";
+    const raw = await readProductRequest(request, 12000, true);
+    const context = canonicalTutorContext(raw);
+    if (!canAccessContent(trustIndex, context.lesson.id))
+      throw new Error("Lesson unavailable");
+    const permitted = context.lesson.conceptIds.every(
+      (conceptId) =>
+        getPermittedKnowledgeContext({ lessonId: context.lesson.id, conceptId })
+          .allowed,
+    );
     const result = await respondToLesson(
-      await readProductRequest(request, 12000, true),
+      raw,
       productAgent,
-      enabled,
+      enabled && permitted,
     );
     return Response.json(result, { headers: privateHeaders });
   } catch {

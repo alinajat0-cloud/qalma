@@ -1,10 +1,9 @@
+import { getPublishedTrust } from "../../../../../packages/learning/governance/public";
 import {
   lessonVisitCursor,
   exploreJourney,
 } from "../../../../../packages/learning/product/preferences";
-import {
-  curriculumIndex,
-} from "../../../../../packages/learning/graph";
+import { curriculumIndex } from "../../../../../packages/learning/graph";
 import { encounterConcepts } from "../../../../../packages/learning/memory/state";
 import { Entrance } from "../../components/motion";
 import { useFeedback } from "../../components/sensory";
@@ -445,7 +444,27 @@ function Player({ id }: { id: string }) {
           />
         )}
       </Entrance>
-      <LessonContext id={id} sourceIds={lesson.sourceIds} />
+      <LessonContext
+        id={id}
+        sourceIds={lesson.sourceIds}
+        guideContext={{
+          lessonId: id,
+          contentVersion: getPublishedTrust(id)!.contentVersion,
+          conceptId: lesson.conceptIds[0],
+          blockId: current.type === "teaching" ? current.block.id : undefined,
+          activityId:
+            current.type === "interaction" ? current.activity.id : undefined,
+          depth,
+          entryPoint: current.type === "interaction" ? "interaction" : "lesson",
+          retrieval:
+            current.type === "interaction"
+              ? previous
+                ? "after_attempt"
+                : "before_attempt"
+              : "not_active",
+          hintLevel: 0,
+        }}
+      />
       <Text style={styles.note}>
         Your place and learning checks are saved on this device. Written answers
         stay in this session.

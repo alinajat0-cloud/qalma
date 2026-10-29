@@ -1,6 +1,14 @@
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useState } from "react";
-import { Modal, Pressable, ScrollView, Text, View } from "react-native";
+import {
+  KeyboardAvoidingView,
+  Platform,
+  Modal,
+  Pressable,
+  ScrollView,
+  Text,
+  View,
+} from "react-native";
 import {
   splitTermText,
   type GlossaryTerm,
@@ -20,7 +28,8 @@ export function ContextSheet({
   const insets = useSafeAreaInsets();
   return (
     <Modal transparent animationType="none" onRequestClose={close}>
-      <View
+      <KeyboardAvoidingView
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
         style={{
           flex: 1,
           backgroundColor: "#1F1F1D99",
@@ -54,7 +63,7 @@ export function ContextSheet({
           </ScrollView>
           <Button label={closeLabel} secondary onPress={close} />
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }

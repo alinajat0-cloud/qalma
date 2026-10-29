@@ -1,13 +1,8 @@
 import { getPublishedTrust } from "../../../../packages/learning/governance/public";
 import { sourceRole } from "../../../../packages/learning/source-roles";
 import { resolveLesson } from "../../../../packages/learning";
-import {
-  authoredHelp,
-  availableHelpActions,
-  type HelpAction,
-} from "../../../../packages/learning/help";
-import { ContextualTutor } from "./contextual-tutor";
-import { semanticTutorAvailable } from "../api";
+import { QalmaGuide } from "./qalma-guide";
+import type { GuideContext } from "../../../../packages/learning/guide/contract";
 import { SourceDetail } from "./source-detail";
 import { trackLearningEvent } from "../../../../packages/learning/analytics";
 import { lessonTrust } from "../../../../packages/learning/trust";
@@ -20,9 +15,11 @@ import { Button, styles } from "./ui";
 export function LessonContext({
   id,
   sourceIds,
+  guideContext,
 }: {
   id: string;
   sourceIds: string[];
+  guideContext?: GuideContext;
 }) {
   const [open, setOpen] = useState<"sources" | "help" | "disagreement" | null>(
     null,
@@ -30,19 +27,10 @@ export function LessonContext({
   const trust = lessonTrust(id);
   const published = getPublishedTrust(id);
   const [sourceId, setSourceId] = useState<string | null>(null);
-  const actions = availableHelpActions(id, semanticTutorAvailable);
-  const [action, setAction] = useState<HelpAction>(
-    () => actions[0] ?? "Explain differently",
-  );
-  const selectedAction = actions.includes(action) ? action : actions[0];
-  const explanation = selectedAction ? authoredHelp(id, selectedAction) : null;
   const fallbackLesson = resolveLesson(id, {
     contentDepth: "foundation",
     newToTerminology: true,
   });
-  const fallbackBlock =
-    fallbackLesson?.blocks.find((b) => b.type === "explanation") ??
-    fallbackLesson?.blocks[0];
   return (
     <>
       <Text style={styles.note}>
@@ -50,7 +38,11 @@ export function LessonContext({
         {published?.summary.description ?? "Review status unavailable."}
       </Text>
       <Button
-        label="Sources & context"
+        label={
+          guideContext?.retrieval === "before_attempt"
+            ? "Leave retrieval to view sources"
+            : "Sources & context"
+        }
         secondary
         compact
         onPress={() => {
@@ -58,9 +50,9 @@ export function LessonContext({
           setOpen("sources");
         }}
       />
-      {actions.length > 0 && (
+      {guideContext && (
         <Button
-          label="Help with this idea"
+          label="Qalma Guide"
           secondary
           compact
           onPress={() => setOpen("help")}
@@ -73,7 +65,7 @@ export function LessonContext({
               ? "Sources & context"
               : open === "disagreement"
                 ? "Understanding disagreement"
-                : "Grounded in this lesson"
+                : "Qalma Guide"
           }
           close={() => setOpen(null)}
         >
@@ -91,45 +83,13 @@ export function LessonContext({
               about your own practice.
             </Text>
           ) : open === "help" ? (
-            <>
-              <Text style={styles.note}>
-                {explanation
-                  ? "From the authored lesson."
-                  : "Additional help is available only when a grounded Tutor connection is enabled."}{" "}
-                Personal rulings are outside this tool’s scope.
-              </Text>
-              {actions.map((label) => (
-                <Button
-                  key={label}
-                  label={label}
-                  secondary={selectedAction !== label}
-                  onPress={() => setAction(label)}
-                />
-              ))}
-              <Text style={styles.body}>
-                {explanation
-                  ? explanation.text
-                  : "There is not enough additional reviewed material attached to this lesson to go deeper reliably. Explore the attached sources, or ask a qualified teacher for personal religious guidance."}
-              </Text>
-              {!explanation &&
-                fallbackBlock &&
-                semanticTutorAvailable &&
-                (selectedAction === "Explain differently" ||
-                  selectedAction === "Give me an example") && (
-                  <ContextualTutor
-                    key={selectedAction}
-                    request={{
-                      lessonId: id,
-                      blockId: fallbackBlock.id,
-                      sourceIds,
-                      action:
-                        selectedAction === "Explain differently"
-                          ? "explainDifferently"
-                          : "giveExample",
-                    }}
-                  />
-                )}
-            </>
+            guideContext ? (
+              <QalmaGuide
+                key={JSON.stringify(guideContext)}
+                context={guideContext}
+                showSources={() => setOpen("sources")}
+              />
+            ) : null
           ) : (
             sourceIds.map((id) => {
               const source = sources.find((s) => s.id === id);

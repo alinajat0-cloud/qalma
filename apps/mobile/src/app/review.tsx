@@ -1,5 +1,8 @@
 import { getRecommendedPath } from "../../../../packages/learning/graph/recommend";
-import { canUseReviewActivity } from "../../../../packages/learning/governance/public";
+import {
+  canUseReviewActivity,
+  getPublishedTrust,
+} from "../../../../packages/learning/governance/public";
 import { LessonContext } from "../components/lesson-context";
 import { useEffect, useRef, useState } from "react";
 import { router, useLocalSearchParams } from "expo-router";
@@ -154,6 +157,20 @@ export default function Review() {
           <LessonContext
             id={item.lessonId}
             sourceIds={item.activity.sourceIds}
+            guideContext={{
+              lessonId: item.lessonId,
+              contentVersion:
+                item.activity.provenance?.contentVersion ??
+                getPublishedTrust(item.lessonId)!.contentVersion,
+              conceptId: item.conceptId,
+              activityId: item.activity.id,
+              depth: item.activity.depth,
+              entryPoint: "review",
+              retrieval: session.results[item.conceptId]
+                ? "after_attempt"
+                : "before_attempt",
+              hintLevel: 0,
+            }}
           />
           {session.results[item.conceptId] && (
             <Button

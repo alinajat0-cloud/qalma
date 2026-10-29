@@ -17,13 +17,23 @@ The new suite tests exact 20-lesson migration, draft/pending labels, no producti
 
 Synthetic approvals and disagreement positions exist only in test fixtures. No test fixture approval is included in the actual ledger. Existing Stage 1–4 regressions remain in the passing total.
 
-## Native QA limitation
+## Native QA — 28–29 October 2026
 
-Device Hub was attempted twice for Stage 5. Both attempts reported: “The Mac is locked and automatic unlock could not unlock it.” An unlock request was sent while automated checks continued.
+Device Hub was initially blocked by the locked Mac. After the owner unlocked it, the existing **Qalma Stage 4 QA** iPhone 17 / iOS 26.0 simulator was used with the Stage 5 JavaScript bundle. The app was relaunched to load that bundle; no simulator data was reset.
 
-Consequently **no Stage 5 native interaction flow is claimed as verified**. The lesson Beta label, source relationship/locator panel, planned-content launch protection, existing-progress preservation and Today/Learn flows need a native smoke pass once the Mac is available. Stage 4 observations are not relabelled as Stage 5 evidence. Expo exports establish bundling only, not native interaction correctness. Physical iOS/Android and full accessibility testing also remain unverified.
+Actually exercised:
 
-No learner data was reset, and no simulator content was erased for this iteration.
+1. Cold relaunch returned to Today with the existing unfinished Hadith lesson and primary Journey retained, without replaying onboarding.
+2. Continue opened the real lesson and displayed “Beta lesson · Sources are included. Specialist review is still pending.”
+3. Sources & context displayed the existing Hadith references and explicitly distinguished metadata checks from scholarly review.
+4. Path opened the Isnad pilot. Its Yaqeen source panel showed the source title, author (Muntasir Zaman), institution, supporting role, existing claim wording, and the relationship to the Isnad explanation.
+5. The same panel explicitly displayed “Precise locator verification pending” and “Claim support is awaiting verification,” rather than claiming verified support.
+6. Leaving the pilot returned to Today with Isnad as the saved unfinished lesson and Following the thread as the retained primary Journey.
+7. Learn → Revelation & Scripture showed Hadith as available and Qur'an/Tafsir/Hadith Sciences as coming soon. The Qur'an page explained its planned status and provided no Start action.
+
+The simulator's development warning overlay obscured the source drawer's bottom control during the continuation; the backdrop dismissed the drawer successfully. No code change was made on the basis of an obscured development control.
+
+Not exercised natively: synthetic internal/retired/revised-content fixtures, complete Review sessions with the new provenance fields, the older separate simulator's completion history, full VoiceOver/large-font matrix, or physical iOS/Android devices. These are not inferred from unit tests or exports. Qur'an/Hadith locator formatting is covered in automated tests; the native source-panel pilot inspected was Isnad, whose precise locator is explicitly pending.
 
 ## Operational limits
 

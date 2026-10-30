@@ -1,0 +1,15 @@
+# Controlled Give editorial intake
+
+Give review is separate from Stage 5 Islamic-content publishing. No assistant, discovery job, learner or public API may activate a project. The checked-in registry is staged, with zero approval receipts. Both existing appeals remain pending.
+
+Before a future activation, a named authorised human editor must record a restricted review record covering legal entity/registration where applicable, official identity and contact, recent activity, project existence and geography, evidence for each claim, donation ownership and exact URL, redirect destination checks, consent/rights and dignity. Store the reviewer identity, private notes and private documents outside the public/mobile registry. Retain an auditable reference ID and reviewed revision. Do not place private documents in source control.
+
+Only after that review may the controlled repository workflow add a public-safe receipt (reviewId, revision, reviewedAt, reviewDueAt, completed check categories and approvedUrl), update statuses, and submit a human-reviewed change. The receipt is an attestation, not cryptographic proof. Repository write permission is a trust boundary; this release adds no role-based CMS. Changing any reviewed partner/project content must increment its revision and invalidate the old receipt. Recheck all linked evidence; a passing validator does not establish truth or replace the review.
+
+Use `canPublishGiveProject` at publication and on handoff. Use `giveEditorialQueue` for pending projects, review expiry, stale updates, invalid links and unsupported claims. The model supports disabling a link, pausing a project, or suspending a partner without deleting history. Publish that change to the server promptly: handoff requires current server agreement, so an older mobile bundle cannot override a server-side withdrawal. Context remains readable offline.
+
+Donation domains are exact and reviewed, never inferred from brand similarity. HTTPS only; no credentials, query strings, fragments, custom ports or encoded path redirects. Link reviews expire after 14 days even when other review windows are longer. No server fetches arbitrary user-provided URLs. Redirects must be manually inspected during editorial review; unexpected destinations require a disabled link. No automated crawler is claimed.
+
+Keep approved context historical when appropriate and display report dates. Keep impact claims attributed, scoped and tied to claim-specific evidence. Do not copy sensitive beneficiary material into public evidence. A future real-photo integration needs separate asset provenance and permission checks. Zakat verification is explicitly blocked pending a dedicated framework.
+
+Staged content changes are reviewed code/data changes for now. `/api/v2/give` is public read-only projection only. Legacy `/api/v1/give` and web fundraising administration do not provide approval receipts to this Stage 7 registry. A future migration must preserve IDs without silently promoting legacy records to verified.

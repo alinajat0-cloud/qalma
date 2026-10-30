@@ -1,0 +1,319 @@
+{
+  "version": 2,
+  "mode": "staged",
+  "places": [
+    {
+      "id": "gaza",
+      "name": "Gaza",
+      "alternateLabels": ["State of Palestine"],
+      "regionType": "territory",
+      "summary": "Gaza is a coastal territory on the eastern Mediterranean.",
+      "humanitarianContext": "UNICEF’s February 2026 update describes damage to shelter, water systems and health services affecting children and families. This dated context is not a live assessment.",
+      "sourceIds": ["gaza-context"],
+      "updatedAt": "2026-10-30",
+      "status": "context_only",
+      "causeIds": ["food", "water", "medical", "shelter"],
+      "imageKey": "give-place-gaza"
+    },
+    {
+      "id": "sudan",
+      "name": "Sudan",
+      "alternateLabels": [],
+      "regionType": "country",
+      "summary": "Sudan is in north-eastern Africa.",
+      "humanitarianContext": "UNHCR describes displacement within Sudan and across its borders following the conflict that began in April 2023. Families face disrupted services, schooling and access to food.",
+      "sourceIds": ["sudan-context"],
+      "updatedAt": "2026-10-30",
+      "status": "context_only",
+      "causeIds": ["food", "water", "displacement"],
+      "imageKey": "give-place-sudan"
+    },
+    {
+      "id": "yemen",
+      "name": "Yemen",
+      "alternateLabels": [],
+      "regionType": "country",
+      "summary": "Yemen lies at the southern end of the Arabian Peninsula.",
+      "humanitarianContext": "UNHCR describes a prolonged emergency involving conflict, displacement, economic pressures and disrupted public services. Shelter and protection are among the areas of humanitarian support.",
+      "sourceIds": ["yemen-context"],
+      "updatedAt": "2026-10-30",
+      "status": "context_only",
+      "causeIds": ["shelter", "displacement", "medical"],
+      "imageKey": "give-place-yemen"
+    },
+    {
+      "id": "syria",
+      "name": "Syria",
+      "alternateLabels": [],
+      "regionType": "country",
+      "summary": "Syria is in the eastern Mediterranean region.",
+      "humanitarianContext": "UNICEF’s 2026 appeal describes needs linked to displacement, returning families, damaged infrastructure and strained services. Water, education and health support are among the response categories.",
+      "sourceIds": ["syria-context"],
+      "updatedAt": "2026-10-30",
+      "status": "context_only",
+      "causeIds": ["water", "education", "medical"],
+      "imageKey": "give-place-syria"
+    },
+    {
+      "id": "somalia",
+      "name": "Somalia",
+      "alternateLabels": [],
+      "regionType": "country",
+      "summary": "Somalia is in the Horn of Africa.",
+      "humanitarianContext": "A September 2026 UNICEF and UN statement describes food insecurity and malnutrition, with flooding and funding shortfalls affecting access to support. These are dated reported conditions, not a live forecast.",
+      "sourceIds": ["somalia-context"],
+      "updatedAt": "2026-10-30",
+      "status": "context_only",
+      "causeIds": ["food", "water", "medical"],
+      "imageKey": "give-place-somalia"
+    },
+    {
+      "id": "pakistan",
+      "name": "Pakistan",
+      "alternateLabels": [],
+      "regionType": "country",
+      "summary": "Pakistan is in South Asia.",
+      "humanitarianContext": "UNICEF’s September 2025 flood update describes damage from monsoon rains and a response spanning health, nutrition, water and education. This is historical context; it does not establish the status of a current project.",
+      "sourceIds": ["pakistan-context"],
+      "updatedAt": "2026-10-30",
+      "status": "context_only",
+      "causeIds": ["water", "shelter", "education"],
+      "imageKey": "give-place-pakistan"
+    },
+    {
+      "id": "uyghur",
+      "name": "Uyghur humanitarian context",
+      "alternateLabels": [],
+      "regionType": "community",
+      "summary": "This context concerns Uyghur communities, including those connected to Xinjiang.",
+      "humanitarianContext": "OHCHR published a human-rights assessment concerning Xinjiang in August 2022. Read it as a dated rights context, not evidence that a donation route is currently available. Qalma has no verified direct giving project here.",
+      "sourceIds": ["uyghur-context"],
+      "updatedAt": "2026-10-30",
+      "status": "context_only",
+      "causeIds": ["family-support"],
+      "imageKey": "give-place-uyghur"
+    }
+  ],
+  "causes": [
+    {
+      "id": "food",
+      "type": "food",
+      "title": "Food and nutrition",
+      "description": "Access to food and nutrition support.",
+      "placeIds": ["gaza", "sudan", "somalia"]
+    },
+    {
+      "id": "water",
+      "type": "water",
+      "title": "Water and sanitation",
+      "description": "Safe water, sanitation and hygiene support.",
+      "placeIds": ["gaza", "sudan", "syria", "somalia", "pakistan"]
+    },
+    {
+      "id": "medical",
+      "type": "medical",
+      "title": "Health services",
+      "description": "Access to care, supplies and health services.",
+      "placeIds": ["gaza", "yemen", "syria", "somalia"]
+    },
+    {
+      "id": "shelter",
+      "type": "shelter",
+      "title": "Shelter",
+      "description": "Safe shelter and essential household support.",
+      "placeIds": ["gaza", "yemen", "pakistan"]
+    },
+    {
+      "id": "education",
+      "type": "education",
+      "title": "Education",
+      "description": "Continuity of learning and access to education.",
+      "placeIds": ["syria", "pakistan"]
+    },
+    {
+      "id": "displacement",
+      "type": "displacement",
+      "title": "Displacement support",
+      "description": "Protection and essential support for displaced people.",
+      "placeIds": ["sudan", "yemen"]
+    },
+    {
+      "id": "family-support",
+      "type": "family_support",
+      "title": "Family and community support",
+      "description": "Support for family wellbeing and community needs.",
+      "placeIds": ["uyghur"]
+    }
+  ],
+  "partners": [
+    {
+      "id": "islamic-relief-uk",
+      "name": "Islamic Relief UK",
+      "website": "https://www.islamic-relief.org.uk/",
+      "allowedDomains": ["www.islamic-relief.org.uk"],
+      "registrationRequired": true,
+      "status": "pending",
+      "revision": 1
+    },
+    {
+      "id": "unicef-uk",
+      "name": "UNICEF UK",
+      "website": "https://www.unicef.org.uk/",
+      "allowedDomains": ["www.unicef.org.uk"],
+      "registrationRequired": true,
+      "status": "pending",
+      "revision": 1
+    }
+  ],
+  "projects": [
+    {
+      "id": "sudan-islamic-relief",
+      "title": "Sudan emergency appeal",
+      "placeId": "sudan",
+      "causeIds": ["food", "water"],
+      "partnerId": "islamic-relief-uk",
+      "summary": "An existing appeal record awaiting Qalma’s documented partner, project and donation-route review. It is not an active giving opportunity in this preview.",
+      "status": "planned",
+      "verificationStatus": "unverified",
+      "revision": 1,
+      "donationMode": "external",
+      "donationUrl": "https://www.islamic-relief.org.uk/giving/appeals/sudan-appeal/",
+      "linkStatus": "unavailable",
+      "evidenceIds": ["sudan-islamic-relief-page"],
+      "updatedAt": "2026-10-30",
+      "impactClaims": [],
+      "zakatStatus": "not_claimed"
+    },
+    {
+      "id": "palestine-unicef",
+      "title": "UNICEF appeal for children in Gaza",
+      "placeId": "gaza",
+      "causeIds": ["food", "water"],
+      "partnerId": "unicef-uk",
+      "summary": "An existing appeal record awaiting Qalma’s documented partner, project and donation-route review. It is not an active giving opportunity in this preview.",
+      "status": "planned",
+      "verificationStatus": "unverified",
+      "revision": 1,
+      "donationMode": "external",
+      "donationUrl": "https://www.unicef.org.uk/donate/children-in-gaza-crisis-appeal/",
+      "linkStatus": "unavailable",
+      "evidenceIds": ["palestine-unicef-page"],
+      "updatedAt": "2026-10-30",
+      "impactClaims": [],
+      "zakatStatus": "not_claimed"
+    }
+  ],
+  "sources": [
+    {
+      "id": "gaza-context",
+      "title": "UNICEF — Gaza context",
+      "publisher": "UNICEF",
+      "url": "https://www.unicef.org/sop/reports/unicef-state-palestine-humanitarian-situation-update",
+      "reportDate": "February 2026",
+      "checkedAt": "2026-10-30",
+      "role": "humanitarian_context",
+      "supports": ["gaza"]
+    },
+    {
+      "id": "sudan-context",
+      "title": "UNHCR — Sudan context",
+      "publisher": "UNHCR",
+      "url": "https://www.unhcr.org/where-we-work/countries/sudan",
+      "reportDate": "Country overview; accessed 30 October 2026",
+      "checkedAt": "2026-10-30",
+      "role": "humanitarian_context",
+      "supports": ["sudan"]
+    },
+    {
+      "id": "yemen-context",
+      "title": "UNHCR — Yemen context",
+      "publisher": "UNHCR",
+      "url": "https://www.unhcr.org/yemen.html",
+      "reportDate": "2026 country overview",
+      "checkedAt": "2026-10-30",
+      "role": "humanitarian_context",
+      "supports": ["yemen"]
+    },
+    {
+      "id": "syria-context",
+      "title": "UNICEF — Syria context",
+      "publisher": "UNICEF",
+      "url": "https://www.unicef.org/appeals/syria",
+      "reportDate": "2026 appeal",
+      "checkedAt": "2026-10-30",
+      "role": "humanitarian_context",
+      "supports": ["syria"]
+    },
+    {
+      "id": "somalia-context",
+      "title": "UNICEF — Somalia context",
+      "publisher": "UNICEF",
+      "url": "https://www.unicef.org/somalia/press-releases/hunger-and-malnutrition-crises",
+      "reportDate": "23 September 2026",
+      "checkedAt": "2026-10-30",
+      "role": "humanitarian_context",
+      "supports": ["somalia"]
+    },
+    {
+      "id": "pakistan-context",
+      "title": "UNICEF — Pakistan context",
+      "publisher": "UNICEF",
+      "url": "https://www.unicef.org/pakistan/documents/pakistan-floods-2025-update",
+      "reportDate": "12 September 2025",
+      "checkedAt": "2026-10-30",
+      "role": "humanitarian_context",
+      "supports": ["pakistan"]
+    },
+    {
+      "id": "uyghur-context",
+      "title": "OHCHR — Uyghur human rights assessment",
+      "publisher": "OHCHR",
+      "url": "https://www.ohchr.org/sites/default/files/documents/countries/2022-08-31/22-08-31-final-assesment.pdf",
+      "reportDate": "31 August 2022",
+      "checkedAt": "2026-10-30",
+      "role": "humanitarian_context",
+      "supports": ["uyghur"]
+    },
+    {
+      "id": "sudan-islamic-relief-source",
+      "title": "Sudan emergency appeal — partner page",
+      "publisher": "Islamic Relief UK",
+      "url": "https://www.islamic-relief.org.uk/giving/appeals/sudan-appeal/",
+      "reportDate": "Undated appeal page; accessed 30 October 2026",
+      "checkedAt": "2026-10-30",
+      "role": "project_verification",
+      "supports": ["sudan-islamic-relief"]
+    },
+    {
+      "id": "palestine-unicef-source",
+      "title": "UNICEF appeal for children in Gaza — partner page",
+      "publisher": "UNICEF UK",
+      "url": "https://www.unicef.org.uk/donate/children-in-gaza-crisis-appeal/",
+      "reportDate": "Undated appeal page; accessed 30 October 2026",
+      "checkedAt": "2026-10-30",
+      "role": "project_verification",
+      "supports": ["palestine-unicef"]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "sudan-islamic-relief-page",
+      "projectId": "sudan-islamic-relief",
+      "sourceId": "sudan-islamic-relief-source",
+      "type": "partner_page",
+      "title": "Existence of an appeal page; not a completed partner review",
+      "checkedAt": "2026-10-30",
+      "supports": ["sudan-islamic-relief"]
+    },
+    {
+      "id": "palestine-unicef-page",
+      "projectId": "palestine-unicef",
+      "sourceId": "palestine-unicef-source",
+      "type": "partner_page",
+      "title": "Existence of an appeal page; not a completed partner review",
+      "checkedAt": "2026-10-30",
+      "supports": ["palestine-unicef"]
+    }
+  ],
+  "stories": []
+}

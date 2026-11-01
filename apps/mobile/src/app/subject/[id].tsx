@@ -1,3 +1,8 @@
+import { QalmaArt } from "../../visuals/art";
+import {
+  getSubjectAsset,
+  getJourneyAsset,
+} from "../../../../../packages/visuals/registry";
 import { Text, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { getSubjectModel } from "../../../../../packages/learning/product/discovery";
@@ -19,6 +24,7 @@ export default function Subject() {
     <Screen back>
       <Kicker>EXPLORE A SUBJECT</Kicker>
       <Title>{model?.title ?? "Subject unavailable"}</Title>
+      {model && <QalmaArt asset={getSubjectAsset(id)} label={model.title} />}
       {!model ? (
         <Body>
           This subject could not be found. Explore the available areas in Learn.
@@ -35,6 +41,7 @@ export default function Subject() {
         <>
           {model.journeys.map((j) => (
             <View key={j.id} style={styles.row}>
+              <QalmaArt asset={getJourneyAsset(j.id)} label={j.title} />
               <Text style={styles.heading}>{j.title}</Text>
               <Body>{j.description}</Body>
               <Text style={styles.note}>

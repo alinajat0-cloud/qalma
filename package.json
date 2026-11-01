@@ -15,7 +15,8 @@
     "agents:release-eval": "node --env-file-if-exists=.env.local --conditions=react-server --import tsx scripts/agent-release-eval.ts",
     "trust:check": "node --import tsx scripts/build-trust-projection.ts --check",
     "trust:project": "node --import tsx scripts/build-trust-projection.ts",
-    "prebuild": "npm run trust:check"
+    "prebuild": "npm run trust:check && npm run visuals:check",
+    "visuals:check": "node --import tsx scripts/check-visual-assets.ts --release"
   },
   "keywords": [],
   "author": "",

@@ -1,3 +1,8 @@
+import { QalmaArt } from "../../visuals/art";
+import {
+  getSubjectAsset,
+  getJourneyAsset,
+} from "../../../../../packages/visuals/registry";
 import { useMemo, useState } from "react";
 import { Text, View } from "react-native";
 import { router } from "expo-router";
@@ -36,6 +41,10 @@ export default function Learn() {
           {model.recommended && (
             <View style={styles.row}>
               <Kicker>YOUR RECOMMENDED JOURNEY</Kicker>
+              <QalmaArt
+                asset={getJourneyAsset(model.recommended.id)}
+                label={model.recommended.title}
+              />
               <Text style={styles.heading}>{model.recommended.title}</Text>
               <Button
                 label="View my path"
@@ -64,6 +73,11 @@ export default function Learn() {
           <Kicker>SUBJECTS</Kicker>
           {model.subjects.map((s) => (
             <View key={s.id} style={styles.row}>
+              <QalmaArt
+                asset={getSubjectAsset(s.id)}
+                label={s.title}
+                height={150}
+              />
               <Text style={styles.heading}>{s.title}</Text>
               <Text style={styles.note}>
                 {s.playable

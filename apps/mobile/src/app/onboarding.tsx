@@ -1,3 +1,5 @@
+import { QalmaArt } from "../visuals/art";
+import { getOnboardingAsset } from "../../../../packages/visuals/registry";
 import { useEffect } from "react";
 import { Text, View } from "react-native";
 import { router } from "expo-router";
@@ -55,6 +57,11 @@ export default function Onboarding() {
       <Kicker>
         {step < 5 ? `MEET QALMA · ${step + 1} / 5` : "YOUR STARTING POINT"}
       </Kicker>
+      <QalmaArt
+        asset={getOnboardingAsset(step)}
+        label={page?.title ?? "Your personal Journey"}
+        height={200}
+      />
       <Title>{page?.title ?? "A good place to begin."}</Title>
       <Body>
         {page?.body ??

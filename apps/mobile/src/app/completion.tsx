@@ -1,3 +1,4 @@
+import { CompletionArt } from "../visuals/completion-art";
 import { recommendedPath } from "../../../../packages/learning/path";
 import { ReminderPreference } from "../components/reminder-preference";
 import { Text, View } from "react-native";
@@ -54,6 +55,7 @@ export default function Completion() {
           {l.title}
         </Text>
       </Immersive>
+      <CompletionArt state={d.state} lessonId={id} />
       <Body>You connected these ideas:</Body>
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 12 }}>
         {l.conceptIds.map((id) => (

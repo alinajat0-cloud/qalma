@@ -1,3 +1,6 @@
+import { validateVisualConfiguration } from "../../../../packages/visuals/configuration";
+import { extendedVisualRenderers } from "./visual-learning/extended";
+import { VisualActivity } from "./visual-learning/renderers";
 import { useState } from "react";
 import { Keyboard, Text, TextInput, View } from "react-native";
 import {
@@ -18,12 +21,14 @@ import { useFeedback } from "./sensory";
 /** All activities use ordinary labelled controls; no drag gesture is required. */
 export function InteractionView({
   activity,
+  visualConfiguration,
   retryLabel = "Try once more",
   lessonId,
   previous,
   onComplete,
   busy,
 }: {
+  visualConfiguration?: unknown;
   retryLabel?: string;
   activity: LessonInteraction;
   lessonId: string;
@@ -37,6 +42,7 @@ export function InteractionView({
       key={`${activity.id}-${activity.depth}`}
       retryLabel={retryLabel}
       activity={valid.data}
+      visualConfiguration={visualConfiguration}
       lessonId={lessonId}
       previous={previous}
       onComplete={onComplete}
@@ -54,12 +60,14 @@ export function InteractionView({
 }
 function Activity({
   activity: a,
+  visualConfiguration,
   retryLabel,
   lessonId,
   previous,
   onComplete,
   busy,
 }: {
+  visualConfiguration?: unknown;
   retryLabel: string;
   activity: LessonInteraction;
   lessonId: string;
@@ -67,6 +75,10 @@ function Activity({
   onComplete: (s: InteractionSignal) => Promise<boolean>;
   busy: boolean;
 }) {
+  const configured = validateVisualConfiguration(visualConfiguration, a);
+  const Renderer = configured
+    ? extendedVisualRenderers[configured.config.renderer]
+    : VisualActivity;
   const feedback = useFeedback();
   const [started] = useState(Date.now);
   const initialOrder = orderForActivity(a);
@@ -105,142 +117,12 @@ function Activity({
       {"qualification" in a && a.qualification && (
         <Body>{a.qualification}</Body>
       )}
-      {"options" in a &&
-        a.options.map((o) => (
-          <Button
-            key={o.id}
-            label={`${response.selected?.includes(o.id) ? "Selected: " : ""}${o.label}`}
-            selected={response.selected?.includes(o.id)}
-            secondary={!response.selected?.includes(o.id)}
-            disabled={locked}
-            onPress={() =>
-              update({
-                selected:
-                  a.type === "multiChoice"
-                    ? response.selected?.includes(o.id)
-                      ? response.selected.filter((id) => id !== o.id)
-                      : [...(response.selected ?? []), o.id]
-                    : [o.id],
-              })
-            }
-          />
-        ))}
-      {"targets" in a && (
-        <>
-          {a.type === "map" && a.points && (
-            <View
-              accessible
-              accessibilityLabel={`Learning map. ${a.qualification ?? "Use the labelled controls below."}`}
-              style={[styles.hero, { height: 180 }]}
-            >
-              {a.points.map((p) => (
-                <Text
-                  key={p.itemId}
-                  style={{
-                    position: "absolute",
-                    left: `${p.x}%`,
-                    top: `${p.y}%`,
-                  }}
-                >
-                  {a.items.find((i) => i.id === p.itemId)?.label}
-                </Text>
-              ))}
-            </View>
-          )}
-          {a.items.map((item) => (
-            <View key={item.id} style={styles.row}>
-              <Text accessibilityRole="header" style={styles.heading}>
-                {item.label}
-              </Text>
-              {a.targets.map((t) => (
-                <Button
-                  key={t.id}
-                  label={`${response.assignments?.[item.id] === t.id ? "Selected: " : ""}${t.label}`}
-                  accessibilityLabel={`${item.label}: ${t.label}${response.assignments?.[item.id] === t.id ? ", selected" : ""}`}
-                  selected={response.assignments?.[item.id] === t.id}
-                  secondary={response.assignments?.[item.id] !== t.id}
-                  disabled={locked}
-                  onPress={() =>
-                    update({
-                      assignments: { ...response.assignments, [item.id]: t.id },
-                    })
-                  }
-                />
-              ))}
-            </View>
-          ))}
-        </>
-      )}
-      {"correctOrder" in a && (
-        <>
-          <Body>Use Move earlier or Move later. No dragging is needed.</Body>
-          {response.order?.map((id, i, order) => {
-            const fixed = a.fixedIds.includes(id);
-            const move = (delta: number) => {
-              const next = [...order];
-              let target = i + delta;
-              while (a.fixedIds.includes(next[target])) target += delta;
-              if (target < 0 || target >= order.length) return;
-              [next[i], next[target]] = [next[target], next[i]];
-              update({ order: next });
-            };
-            return (
-              <View key={id} style={styles.row}>
-                <Text style={styles.heading}>
-                  {i + 1}. {a.items.find((x) => x.id === id)!.label}
-                  {fixed ? " · Given" : ""}
-                </Text>
-                {!fixed && (
-                  <>
-                    <Button
-                      label="Move earlier"
-                      accessibilityLabel={`Move ${a.items.find((x) => x.id === id)!.label} earlier`}
-                      compact
-                      secondary
-                      disabled={
-                        locked ||
-                        !order.slice(0, i).some((x) => !a.fixedIds.includes(x))
-                      }
-                      onPress={() => move(-1)}
-                    />
-                    <Button
-                      label="Move later"
-                      accessibilityLabel={`Move ${a.items.find((x) => x.id === id)!.label} later`}
-                      compact
-                      secondary
-                      disabled={
-                        locked ||
-                        !order.slice(i + 1).some((x) => !a.fixedIds.includes(x))
-                      }
-                      onPress={() => move(1)}
-                    />
-                  </>
-                )}
-              </View>
-            );
-          })}
-        </>
-      )}
-      {a.type === "reveal" &&
-        a.items.map((item) => (
-          <View key={item.id} style={styles.row}>
-            <Button
-              label={`${response.revealed?.includes(item.id) ? "Opened: " : "Explore: "}${item.label}`}
-              secondary
-              disabled={locked}
-              onPress={() =>
-                update({
-                  revealed: [
-                    ...new Set([...(response.revealed ?? []), item.id]),
-                  ],
-                })
-              }
-            />
-            {response.revealed?.includes(item.id) && (
-              <Body>{item.explanation}</Body>
-            )}
-          </View>
-        ))}
+      <Renderer
+        activity={a}
+        response={response}
+        locked={locked}
+        update={update}
+      />
       {a.type === "shortRecall" && !result && (
         <>
           <Body>

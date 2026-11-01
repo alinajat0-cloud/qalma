@@ -1,3 +1,5 @@
+import { QalmaArt } from "../../visuals/art";
+import { getJourneyAsset } from "../../../../../packages/visuals/registry";
 import { getJourneySummary } from "../../../../../packages/learning/product/discovery";
 import { exploreJourney } from "../../../../../packages/learning/product/preferences";
 import { trackLearningEvent } from "../../../../../packages/learning/analytics";
@@ -38,6 +40,7 @@ export default function Journey() {
   return (
     <Screen back>
       <Immersive eyebrow={j.subject} title={j.title} />
+      <QalmaArt asset={getJourneyAsset(j.id)} label={j.title} height={230} />
       <Body>{j.purpose}</Body>
       <Text style={styles.note}>
         {j.level} · {j.terms.length} lessons · 5–7 min/day

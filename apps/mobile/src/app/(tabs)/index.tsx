@@ -1,3 +1,11 @@
+import { QalmaBadge } from "../../visuals/badge";
+import { OneShotArt } from "../../visuals/one-shot-art";
+import {
+  getStreakAsset,
+  streakVisualKey,
+} from "../../../../../packages/visuals/registry";
+import { QalmaArt } from "../../visuals/art";
+import { getJourneyAsset } from "../../../../../packages/visuals/registry";
 import { View, Text } from "react-native";
 import { router } from "expo-router";
 import { useLearning } from "../../state/learning";
@@ -58,6 +66,13 @@ export default function Today() {
       <Kicker>TODAY · A FEW MINUTES FOR LEARNING</Kicker>
       <Title>{model.heading}</Title>
       <Body>{model.detail}</Body>
+      {model.currentJourney && (
+        <QalmaArt
+          asset={getJourneyAsset(model.currentJourney.id)}
+          label={model.currentJourney.title}
+          height={170}
+        />
+      )}
       {model.completedToday && (
         <Body>
           You’re done for today. {model.learnedCount} lesson learned ·{" "}
@@ -77,11 +92,14 @@ export default function Today() {
         </View>
       )}
       {model.reviewAction && (
-        <Button
-          label={model.reviewAction.label}
-          secondary
-          onPress={() => open(model.reviewAction!)}
-        />
+        <View>
+          <QalmaBadge kind="review-ready-badge" label="Ready to revisit" />
+          <Button
+            label={model.reviewAction.label}
+            secondary
+            onPress={() => open(model.reviewAction!)}
+          />
+        </View>
       )}
       {model.suggestedReviewConceptIds?.length &&
       model.primaryAction?.kind === "lesson" ? (
@@ -90,10 +108,17 @@ export default function Today() {
         </Body>
       ) : null}
       {!!model.streak && (
-        <Text style={styles.note}>
-          {model.streak} consecutive learning{" "}
-          {model.streak === 1 ? "day" : "days"}
-        </Text>
+        <View>
+          <OneShotArt
+            asset={getStreakAsset(model.streak)}
+            receipt={`streak-${streakVisualKey(model.streak)}`}
+            fallback={null}
+          />
+          <Text style={styles.note}>
+            {model.streak} consecutive learning{" "}
+            {model.streak === 1 ? "day" : "days"}
+          </Text>
+        </View>
       )}
       <Button
         label={

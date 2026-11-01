@@ -13,7 +13,11 @@ import {
   styles,
 } from "../components/ui";
 import { PathMap } from "../components/path-map";
-import { WorldLandmark } from "../components/world";
+import { QalmaArt } from "../visuals/art";
+import {
+  getJourneyAsset,
+  getPathwayAsset,
+} from "../../../../packages/visuals/registry";
 export default function Path() {
   const d = useLearning();
   const [selected, setSelected] = useState<string | null>(null);
@@ -63,8 +67,23 @@ export default function Path() {
           />
         ))}
       </View>
-      <WorldLandmark journey={chapter} compact />
+      <QalmaArt
+        asset={getJourneyAsset(chapter)}
+        label={journeys.find((j) => j.id === chapter)?.title ?? "Your Journey"}
+        height={200}
+      />
       <PathMap stages={p.stages.filter((s) => s.journeyId === chapter)} />
+      <QalmaArt
+        asset={getPathwayAsset("journey-completion-destination")}
+        label={
+          p.stages
+            .filter((s) => s.journeyId === chapter)
+            .every((s) => s.complete)
+            ? "Journey complete"
+            : "Your Journey destination · continue the path to reach it"
+        }
+        height={150}
+      />
       <Body>
         Your path is a recommendation. You can revisit completed ideas or
         explore another Journey at any time.

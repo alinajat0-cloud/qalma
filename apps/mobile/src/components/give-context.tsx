@@ -1,3 +1,5 @@
+import { QalmaArt } from "../visuals/art";
+import { getGiveAsset } from "../../../../packages/visuals/registry";
 import { useState } from "react";
 import { Linking, Text, View, useWindowDimensions } from "react-native";
 import {
@@ -13,8 +15,18 @@ export function GiveContextMark({
   visualKey: string;
   label: string;
 }) {
+  const asset = getGiveAsset(visualKey);
   return (
     <View testID={resolveGiveVisual(visualKey)} style={styles.hero}>
+      <QalmaArt
+        asset={asset}
+        label={
+          asset
+            ? `Illustration of ${label}; not documentary evidence`
+            : "People, place and humanitarian context"
+        }
+        height={asset ? 190 : 90}
+      />
       <Kicker>PLACE & PEOPLE</Kicker>
       <Text accessibilityRole="header" style={styles.heading}>
         {label}

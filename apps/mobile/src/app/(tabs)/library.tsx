@@ -1,3 +1,6 @@
+import { QalmaBadge } from "../../visuals/badge";
+import { QalmaArt } from "../../visuals/art";
+import { getJourneyAsset } from "../../../../../packages/visuals/registry";
 import { useMemo, useState } from "react";
 import { Text, View } from "react-native";
 import { router } from "expo-router";
@@ -146,6 +149,11 @@ export default function Library() {
           {section === "In progress" &&
             model.inProgressJourneys.map((j) => (
               <View key={j.id} style={styles.row}>
+                <QalmaArt
+                  asset={getJourneyAsset(j.id)}
+                  label={j.title}
+                  height={80}
+                />
                 <Text style={styles.heading}>{j.title}</Text>
                 <Body>{j.completed} lessons learned</Body>
                 <Button
@@ -159,8 +167,16 @@ export default function Library() {
           {section === "Learned" &&
             model.completedJourneys.map((j) => (
               <View key={j.id} style={styles.row}>
+                <QalmaArt
+                  asset={getJourneyAsset(j.id)}
+                  label={j.title}
+                  height={80}
+                />
                 <Text style={styles.heading}>{j.title}</Text>
-                <Body>Journey complete</Body>
+                <QalmaBadge
+                  kind="journey-complete-badge"
+                  label="Journey complete"
+                />
               </View>
             ))}
         </>

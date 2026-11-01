@@ -1,3 +1,6 @@
+import { QalmaBadge } from "../visuals/badge";
+import { QalmaArt } from "../visuals/art";
+import { getCompletionAsset } from "../../../../packages/visuals/registry";
 import { getRecommendedPath } from "../../../../packages/learning/graph/recommend";
 import {
   canUseReviewActivity,
@@ -75,7 +78,18 @@ export default function Review() {
         </>
       ) : session?.completedAt && !showResult ? (
         <>
+          <QalmaArt
+            asset={getCompletionAsset("review-complete")}
+            label="Review complete"
+            height={180}
+          />
           <Kicker>REVIEW COMPLETE</Kicker>
+          {summary!.reinforced > 0 && (
+            <QalmaBadge
+              kind="concept-strengthened-badge"
+              label="Ideas strengthened through review"
+            />
+          )}
           <Title>A little easier to bring back.</Title>
           <Body>
             {summary!.completed} ideas revisited. {summary!.reinforced}{" "}

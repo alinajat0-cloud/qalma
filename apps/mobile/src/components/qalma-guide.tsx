@@ -1,3 +1,5 @@
+import { QalmaArt } from "../visuals/art";
+import { getTutorAsset } from "../../../../packages/visuals/registry";
 import { useEffect, useRef, useState } from "react";
 import { Text, TextInput, View } from "react-native";
 import {
@@ -76,6 +78,14 @@ export function QalmaGuide({
   };
   return (
     <View>
+      <QalmaArt
+        asset={getTutorAsset(
+          busy ? "tutor-thinking" : (result?.visualKey ?? "tutor-core"),
+        )}
+        label="Qalma Guide: lamp, book and pen"
+        height={100}
+        decorative
+      />
       <Kicker>AUTHORED LEARNING HELP · ON THIS DEVICE</Kicker>
       <Body>
         Work with this lesson’s wording. This is a local comparison aid, not a

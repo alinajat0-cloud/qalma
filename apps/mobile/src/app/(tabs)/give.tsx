@@ -1,3 +1,5 @@
+import { QalmaArt } from "../../visuals/art";
+import { getGiveAsset } from "../../../../../packages/visuals/registry";
 import { Text, View } from "react-native";
 import { router } from "expo-router";
 import { getGiveHomeModel } from "../../../../../packages/giving/maturity/service";
@@ -13,6 +15,11 @@ export default function Give() {
         Learn about people’s needs, explore the evidence, and choose whether to
         give.
       </Body>
+      <QalmaArt
+        asset={getGiveAsset("give-overview")}
+        label="Care for people and places"
+        height={100}
+      />
       <Text style={styles.note}>{home.freshness}</Text>
       {home.featuredContext && (
         <>
@@ -38,6 +45,11 @@ export default function Give() {
             secondary
             label={p.name}
             onPress={() => router.push(`/give/place/${p.id}`)}
+          />
+          <QalmaArt
+            asset={getGiveAsset(p.visualKey)}
+            label={`${p.name}: contextual illustration, not documentary evidence`}
+            height={110}
           />
           <Body>{p.summary}</Body>
         </View>

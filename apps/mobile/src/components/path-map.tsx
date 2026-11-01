@@ -1,3 +1,5 @@
+import { QalmaArt } from "../visuals/art";
+import { getPathwayAsset } from "../../../../packages/visuals/registry";
 import { Pressable, Text, View, useWindowDimensions } from "react-native";
 import { router } from "expo-router";
 import type { PathStage, PathNode } from "../../../../packages/learning/path";
@@ -14,6 +16,14 @@ export function PathMap({ stages }: { stages: PathStage[] }) {
             CHAPTER {i + 1} ·{" "}
             {s.complete ? "COMPLETE" : `${s.done} / ${s.total} LESSONS`}
           </Text>
+          <QalmaArt
+            asset={getPathwayAsset(
+              s.complete ? "stage-milestone" : "stage-gateway",
+            )}
+            label={s.complete ? "Stage complete" : "Stage entrance"}
+            height={90}
+            decorative
+          />
           <Text
             accessibilityRole="header"
             style={[
@@ -23,6 +33,21 @@ export function PathMap({ stages }: { stages: PathStage[] }) {
           >
             {s.title}
           </Text>
+          <View style={{ alignSelf: "flex-end", width: 110 }}>
+            <QalmaArt
+              asset={getPathwayAsset(
+                [
+                  "garden-rest-bench",
+                  "date-palm",
+                  "manuscript-stand",
+                  "small-library-doorway",
+                ][[...s.id].reduce((sum, c) => sum + c.charCodeAt(0), 0) % 4],
+              )}
+              label=""
+              height={90}
+              decorative
+            />
+          </View>
           {s.nodes.map((node, index) => (
             <PathStop
               key={node.id}
@@ -53,11 +78,7 @@ function PathStop({
     review = node.state === "review";
   const interactive =
     (node.kind === "lesson" && node.state !== "locked") || review;
-  const tone = review
-    ? colors.gold
-    : complete || active
-      ? colors.emerald
-      : "#E2E3D9";
+
   return (
     <Entrance identity={node.state}>
       <View
@@ -107,7 +128,7 @@ function PathStop({
               width: 76,
               height: 76,
               borderRadius: node.kind === "milestone" ? 22 : 38,
-              backgroundColor: tone,
+              backgroundColor: "transparent",
               borderWidth: active ? 3 : 1,
               borderColor: active ? colors.gold : "#0F4D3C28",
               borderBottomWidth: pressed ? 2 : 7,
@@ -121,26 +142,32 @@ function PathStop({
               elevation: interactive ? 3 : 0,
             })}
           >
-            <Text
-              allowFontScaling={false}
-              style={{
-                fontSize: node.kind === "milestone" ? 28 : 24,
-                color: active || complete ? colors.ivory : colors.emerald,
-              }}
-            >
-              {node.kind === "milestone"
-                ? "✧"
-                : complete
-                  ? "✓"
-                  : review
-                    ? "↻"
-                    : node.state === "locked"
-                      ? "·"
-                      : "→"}
-            </Text>
+            <QalmaArt
+              asset={getPathwayAsset(
+                node.kind === "milestone"
+                  ? "stage-milestone"
+                  : complete
+                    ? "completed-lesson-marker"
+                    : review
+                      ? "review-checkpoint"
+                      : node.state === "locked"
+                        ? "locked-future-marker"
+                        : "current-lesson-landmark",
+              )}
+              label=""
+              height={70}
+              decorative
+            />
           </Pressable>
         </View>
-        <View style={{ flex: stacked ? undefined : 1, width: stacked ? "100%" : undefined, paddingTop: 6, paddingBottom: 26 }}>
+        <View
+          style={{
+            flex: stacked ? undefined : 1,
+            width: stacked ? "100%" : undefined,
+            paddingTop: 6,
+            paddingBottom: 26,
+          }}
+        >
           <Text style={[type.metadata, { color: colors.emerald }]}>
             {active
               ? "YOU ARE HERE"

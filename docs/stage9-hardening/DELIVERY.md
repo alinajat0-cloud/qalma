@@ -87,5 +87,5 @@ Repository: https://github.com/alinajat0-cloud/qalma
 
 Branch: `codex/mobile-product-foundation`.
 
-Starting remotely verified Stage 8 commit: `852255866e17ce17e2ca9a93e2ce113a44ef423b`. Stage 9 changes are not yet committed/pushed; final remote SHA must be recorded on delivery.
+Starting remotely verified Stage 8 commit: `852255866e17ce17e2ca9a93e2ce113a44ef423b`. Hardening implementation checkpoint: `25e2922`. This report intentionally retains IN PROGRESS status; the final delivery message records the remotely verified branch tip. No Stage 10 work or launch sign-off is implied by committing these verified changes.
 

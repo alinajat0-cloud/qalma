@@ -6,7 +6,7 @@ import {
   handoffMessage,
   openGiveDonation,
   type GiveHandoffState,
-} from "../../../../../packages/giving/maturity/service";
+} from "../../../../../packages/giving/maturity/public";
 import { checkGiveHandoff } from "../../../../../packages/giving/maturity/remote";
 import { apiOrigin } from "../../api";
 import { ContextSheet } from "../../components/context-sheet";

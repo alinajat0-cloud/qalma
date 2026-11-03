@@ -19,6 +19,8 @@ import {
 } from "../packages/giving/maturity/policy";
 import { checkGiveHandoff } from "../packages/giving/maturity/remote";
 import { type GiveRegistry } from "../packages/giving/maturity/schema";
+import { buildGiveProjection } from "../packages/giving/maturity/projection";
+import * as publicGive from "../packages/giving/maturity/public";
 import { GET } from "../src/app/api/v2/give/route";
 const now = new Date("2026-10-30T12:00:00Z"),
   today = "2026-10-30",
@@ -74,6 +76,97 @@ function fixture() {
   };
   return d;
 }
+describe("Stage 9 device publication boundary", () => {
+  it("projects current data without changing any public surface", () => {
+    const d = buildGiveProjection(giveRegistry, now);
+    expect(publicGive.getGiveHomeModel(d, now)).toEqual(
+      getGiveHomeModel(giveRegistry, now),
+    );
+    for (const p of giveRegistry.places)
+      expect(publicGive.getGivePlaceModel(p.id, d, now)).toEqual(
+        getGivePlaceModel(p.id, giveRegistry, now),
+      );
+    for (const p of giveRegistry.projects)
+      expect(publicGive.getGiveProjectModel(p.id, d, now)).toEqual(
+        getGiveProjectModel(p.id, giveRegistry, now),
+      );
+  });
+  it("excludes review IDs and checklists even when synthetic approvals exist", () => {
+    const text = JSON.stringify(buildGiveProjection(fixture(), now));
+    for (const forbidden of [
+      '"reviewId"',
+      '"checks"',
+      '"approval"',
+      '"consentEvidenceId"',
+      '"imageEvidenceId"',
+      "test-partner-review",
+      "test-project-review",
+    ])
+      expect(text).not.toContain(forbidden);
+  });
+  it("expires precisely when the existing policy expires and never promotes records", () => {
+    const registry = fixture(),
+      d = buildGiveProjection(registry, now);
+    for (const at of [
+      now,
+      new Date("2026-11-05T23:59:59Z"),
+      new Date("2026-11-05T23:59:59.001Z"),
+      new Date("2026-12-01"),
+    ]) {
+      expect(publicGive.getGiveProjectModel(projectId, d, at)).toEqual(
+        getGiveProjectModel(projectId, registry, at),
+      );
+      expect(publicGive.getGiveHomeModel(d, at)).toEqual(
+        getGiveHomeModel(registry, at),
+      );
+    }
+    expect(
+      publicGive.getGiveProjectModel(projectId, d, new Date("invalid"))
+        ?.donation,
+    ).toBeNull();
+    expect(
+      publicGive.getGiveProjectModel(projectId, d, new Date("2026-10-29"))
+        ?.donation,
+    ).toBeNull();
+    expect(
+      publicGive.getGiveProjectModel(
+        projectId,
+        buildGiveProjection(giveRegistry, now),
+        now,
+      )?.donation,
+    ).toBeNull();
+    expect(publicGive.getGiveProjectModel("missing", d, now)).toBeNull();
+    expect(publicGive.getGivePlaceModel("missing", d, now)).toBeNull();
+  });
+  it("keeps browser failure/cancellation/offline separate from donation completion", async () => {
+    const registry = buildGiveProjection(fixture(), now),
+      open = vi.fn().mockResolvedValue(undefined);
+    const args = {
+      projectId,
+      registry,
+      now,
+      open,
+      confirmed: true,
+      online: true,
+    };
+    expect(
+      await publicGive.openGiveDonation({ ...args, confirmed: false }),
+    ).toBe("cancelled");
+    expect(await publicGive.openGiveDonation({ ...args, online: false })).toBe(
+      "offline",
+    );
+    expect(open).not.toHaveBeenCalled();
+    expect(await publicGive.openGiveDonation(args)).toBe("opened");
+    open.mockRejectedValueOnce(new Error("browser unavailable"));
+    expect(await publicGive.openGiveDonation(args)).toBe("failed");
+    expect(
+      await publicGive.openGiveDonation({
+        ...args,
+        now: new Date("2027-01-01"),
+      }),
+    ).toBe("unavailable");
+  });
+});
 describe("Give place and public models", () => {
   it("ships seven context-only places, two pending records and no active donation", () => {
     const h = getGiveHomeModel(giveRegistry, now);
@@ -517,14 +610,12 @@ describe("Give external handoff", () => {
   });
   it("requires fresh server agreement", async () => {
     const url = fixture().projects[0].donationUrl!;
-    const transport = vi
-      .fn()
-      .mockResolvedValue(
-        Response.json({
-          version: 2,
-          model: { id: projectId, donation: { url } },
-        }),
-      );
+    const transport = vi.fn().mockResolvedValue(
+      Response.json({
+        version: 2,
+        model: { id: projectId, donation: { url } },
+      }),
+    );
     expect(
       await checkGiveHandoff(
         "https://qalma.example.org",
@@ -541,14 +632,12 @@ describe("Give external handoff", () => {
         "https://qalma.example.org",
         projectId,
         fixture().projects[0].donationUrl!,
-        vi
-          .fn()
-          .mockResolvedValue(
-            Response.json({
-              version: 2,
-              model: { id: projectId, donation: null },
-            }),
-          ),
+        vi.fn().mockResolvedValue(
+          Response.json({
+            version: 2,
+            model: { id: projectId, donation: null },
+          }),
+        ),
       ),
     ).toBe("unavailable");
   });

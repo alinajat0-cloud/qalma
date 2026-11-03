@@ -1,6 +1,6 @@
 import { GiveTitle } from "../../../components/give-context";
 import { router, useLocalSearchParams } from "expo-router";
-import { getGiveHomeModel } from "../../../../../../packages/giving/maturity/service";
+import { getGiveHomeModel } from "../../../../../../packages/giving/maturity/public";
 import { Screen, Body, Kicker, Button } from "../../../components/ui";
 export default function GiveCause() {
   const { id } = useLocalSearchParams<{ id: string }>();

@@ -1,4 +1,4 @@
-import { safeHttps } from "./policy";
+import { safeHttps } from "./common";
 /** A live, no-store check is required before handing off a bundled project.
  * A server suspension therefore overrides an older app bundle. No identity is sent. */
 export async function checkGiveHandoff(

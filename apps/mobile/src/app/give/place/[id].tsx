@@ -1,6 +1,6 @@
 import { Text, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
-import { getGivePlaceModel } from "../../../../../../packages/giving/maturity/service";
+import { getGivePlaceModel } from "../../../../../../packages/giving/maturity/public";
 import {
   GiveTitle,
   GiveContextMark,

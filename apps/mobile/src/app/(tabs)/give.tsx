@@ -2,7 +2,7 @@ import { QalmaArt } from "../../visuals/art";
 import { getGiveAsset } from "../../../../../packages/visuals/registry";
 import { Text, View } from "react-native";
 import { router } from "expo-router";
-import { getGiveHomeModel } from "../../../../../packages/giving/maturity/service";
+import { getGiveHomeModel } from "../../../../../packages/giving/maturity/public";
 import { GiveTitle, GiveContextMark } from "../../components/give-context";
 import { Screen, Body, Kicker, Button, styles } from "../../components/ui";
 export default function Give() {

@@ -348,7 +348,7 @@ export function Immersive({
         marginVertical: 20,
       }}
     >
-      <Text style={[styles.kicker, { color: colors.gold }]}>{eyebrow}</Text>
+      <Text style={[styles.kicker, { color: colors.ivory }]}>{eyebrow}</Text>
       <Text
         accessibilityRole="header"
         style={[styles.title, { color: colors.ivory }]}

@@ -15,6 +15,9 @@ config.server.enhanceMiddleware = (middleware, server) => {
     ? upstreamMiddleware(middleware, server)
     : middleware;
   return (req, res, done) => {
+    // Only origin-form local requests belong to this workaround. Never rewrite
+    // an absolute/protocol-relative remote URL into a local asset request.
+    if (!req.url?.startsWith("/assets/?")) return next(req, res, done);
     try {
       const url = new URL(req.url, "http://localhost");
       const raw = url.searchParams.get("unstable_path");
@@ -22,7 +25,12 @@ config.server.enhanceMiddleware = (middleware, server) => {
         const decoded = decodeURIComponent(raw);
         if (
           decoded.startsWith("./assets/") &&
-          !decoded.split("/").includes("..")
+          !decoded.split("/").includes("..") &&
+          !decoded.includes("\\") &&
+          !Array.from(decoded).some(
+            (c) => c.charCodeAt(0) < 32 || c.charCodeAt(0) === 127,
+          ) &&
+          !/%(?:2e|2f|5c|25)/i.test(decoded)
         ) {
           url.searchParams.set("unstable_path", decoded);
           req.url = url.pathname + url.search;

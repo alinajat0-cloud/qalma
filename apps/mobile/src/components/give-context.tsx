@@ -5,7 +5,7 @@ import { Linking, Text, View, useWindowDimensions } from "react-native";
 import {
   openGiveSource,
   resolveGiveVisual,
-} from "../../../../packages/giving/maturity/service";
+} from "../../../../packages/giving/maturity/public";
 import { Button, Body, Kicker, styles } from "./ui";
 /** Stage 8 hook: typographic context, never documentary imagery. */
 export function GiveContextMark({

@@ -1,0 +1,174 @@
+{
+  "note": "File measurements, not installed-device memory or frame-rate measurements. Literal scan does not replace import-boundary review.",
+  "totalExportBytes": 98041648,
+  "bundles": [
+    {
+      "file": "_expo/static/js/android/entry-1e9d5500808643df1553ed2efd81b77e.hbc",
+      "bytes": 3143712,
+      "forbiddenMatches": []
+    },
+    {
+      "file": "_expo/static/js/ios/entry-f8702ca44ebd392f0d46f206f560d513.hbc",
+      "bytes": 3155988,
+      "forbiddenMatches": []
+    }
+  ],
+  "sourceMapAudit": [
+    {
+      "file": "_expo/static/js/android/entry-1e9d5500808643df1553ed2efd81b77e.hbc.map",
+      "forbiddenModules": [],
+      "largestSourceModules": [
+        {
+          "source": "/node_modules/react-native/Libraries/Renderer/implementations/ReactFabric-prod.js",
+          "sourceBytes": 404157
+        },
+        {
+          "source": "/node_modules/zod/v4/core/schemas.js",
+          "sourceBytes": 105968
+        },
+        {
+          "source": "/node_modules/zod/v4/core/compile.js",
+          "sourceBytes": 91611
+        },
+        {
+          "source": "/node_modules/react-native/Libraries/Components/ScrollView/ScrollView.js",
+          "sourceBytes": 73403
+        },
+        {
+          "source": "/node_modules/@react-native/virtualized-lists/Lists/VirtualizedList.js",
+          "sourceBytes": 68737
+        },
+        {
+          "source": "/node_modules/expo/virtual/streams.js",
+          "sourceBytes": 65886
+        },
+        {
+          "source": "/node_modules/whatwg-url-minimum/dist/whatwg-url-minimum.mjs",
+          "sourceBytes": 54940
+        },
+        {
+          "source": "/node_modules/zod/v4/classic/schemas.js",
+          "sourceBytes": 53354
+        },
+        {
+          "source": "/node_modules/zod/v4/classic/from-json-schema.js",
+          "sourceBytes": 38171
+        },
+        {
+          "source": "/node_modules/react-native/Libraries/Components/Touchable/Touchable.js",
+          "sourceBytes": 36467
+        }
+      ]
+    },
+    {
+      "file": "_expo/static/js/ios/entry-f8702ca44ebd392f0d46f206f560d513.hbc.map",
+      "forbiddenModules": [],
+      "largestSourceModules": [
+        {
+          "source": "/node_modules/react-native/Libraries/Renderer/implementations/ReactFabric-prod.js",
+          "sourceBytes": 404157
+        },
+        {
+          "source": "/node_modules/zod/v4/core/schemas.js",
+          "sourceBytes": 105968
+        },
+        {
+          "source": "/node_modules/zod/v4/core/compile.js",
+          "sourceBytes": 91611
+        },
+        {
+          "source": "/node_modules/react-native/Libraries/Components/ScrollView/ScrollView.js",
+          "sourceBytes": 73403
+        },
+        {
+          "source": "/node_modules/@react-native/virtualized-lists/Lists/VirtualizedList.js",
+          "sourceBytes": 68737
+        },
+        {
+          "source": "/node_modules/expo/virtual/streams.js",
+          "sourceBytes": 65886
+        },
+        {
+          "source": "/node_modules/whatwg-url-minimum/dist/whatwg-url-minimum.mjs",
+          "sourceBytes": 54940
+        },
+        {
+          "source": "/node_modules/zod/v4/classic/schemas.js",
+          "sourceBytes": 53354
+        },
+        {
+          "source": "/node_modules/zod/v4/classic/from-json-schema.js",
+          "sourceBytes": 38171
+        },
+        {
+          "source": "/node_modules/react-native/Libraries/Components/Touchable/Touchable.js",
+          "sourceBytes": 36467
+        }
+      ]
+    }
+  ],
+  "approvedAssetBytes": 75794208,
+  "largestApprovedAssets": [
+    {
+      "key": "brand:qalma-welcome-intro",
+      "bytes": 2806084,
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "key": "pathway:journey-completion-destination",
+      "bytes": 2307493,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "pathway:courtyard-arch",
+      "bytes": 2275563,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "streak:streak-major-milestone",
+      "bytes": 1945336,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "key": "pathway:well",
+      "bytes": 1850834,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "pathway:small-market-canopy",
+      "bytes": 1839304,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "pathway:courtyard-pavilion",
+      "bytes": 1811290,
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "key": "pathway:manuscript-stand",
+      "bytes": 1693368,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "pathway:small-library-doorway",
+      "bytes": 1665873,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "subject_cover:foundations-of-islam",
+      "bytes": 1601538,
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "duplicatedExportMedia": []
+}

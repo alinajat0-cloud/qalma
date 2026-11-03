@@ -61,7 +61,7 @@ export function GiveArt({ campaign }: { campaign: Fundraiser }) {
           top: -40,
         }}
       />
-      <Text style={[type.metadata, { color: "#C9A96B", marginBottom: 14 }]}>
+      <Text style={[type.metadata, { color: "#F7F3E9", marginBottom: 14 }]}>
         A PLACE. PEOPLE. POSSIBILITY.
       </Text>
       <Text style={[type.journey, { color: "#F7F3E9" }]}>
